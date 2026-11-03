@@ -1,6 +1,6 @@
-PWD c:\Users\mathe\OneDrive\Documentos\Projetos\Acadêmico\Apresentações\migra_labor
+PWD c:\Users\mathe\OneDrive\Documentos\Projetos\Acadêmico\Artigos\migra_labor\presentations\proposal
 INPUT C:\Users\mathe\AppData\Local\MiKTeX\miktex\data\le\pdftex\pdflatex.fmt
-INPUT c:\Users\mathe\OneDrive\Documentos\Projetos\Acadêmico\Apresentações\migra_labor\presentation.tex
+INPUT c:\Users\mathe\OneDrive\Documentos\Projetos\Acadêmico\Artigos\migra_labor\presentations\proposal\presentation.tex
 OUTPUT presentation.log
 INPUT C:\Users\mathe\AppData\Local\Programs\MiKTeX\tex\latex\beamer\beamer.cls
 INPUT C:\Users\mathe\AppData\Local\Programs\MiKTeX\tex\latex\beamer\beamer.cls
