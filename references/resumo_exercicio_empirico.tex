@@ -1,0 +1,139 @@
+% ============================================================================
+% Resumo da proposta de exercício empírico (até duas páginas)
+% Descasamento de capacidades? Migração interna, complexidade produtiva da
+% origem e mercados de trabalho de destino no Brasil (2010–2022)
+% Compilar com pdfLaTeX (duas passagens) ou latexmk -pdf
+% ============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% --- Idioma e fontes ----------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{mathptmx}
+\usepackage[scaled=0.90]{helvet}
+\renewcommand{\ttdefault}{txtt}
+\usepackage{amsmath,amssymb}
+
+% --- Página -------------------------------------------------------------------
+\usepackage[a4paper,top=2.0cm,bottom=2.0cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage{microtype}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+\linespread{1.02}
+
+% --- Tabelas e listas ----------------------------------------------------------
+\usepackage{booktabs,tabularx,array}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=endash,justification=centering,skip=4pt}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\usepackage{xcolor}
+
+% --- Títulos de seção (formato do mini-projeto) -------------------------------
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.2ex plus .4ex minus .2ex}{0.5ex plus .2ex}
+
+% --- Links ---------------------------------------------------------------------
+\definecolor{codecol}{RGB}{22,62,120}
+\usepackage[colorlinks=true,linkcolor=codecol,citecolor=codecol,urlcolor=codecol,
+  pdftitle={Resumo da proposta de exercício empírico},
+  pdfauthor={Matheus Souza da Rosa}]{hyperref}
+
+\newcommand{\ECI}{\mathrm{ECI}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ============================================================================
+\begin{center}
+{\large\bfseries Descasamento de capacidades? Migração interna, complexidade produtiva\\[1pt]
+da origem e mercados de trabalho de destino no Brasil (2010--2022)\par}
+\vspace{0.3em}
+{\itshape Resumo da proposta de exercício empírico}\\[2pt]
+Economia do Trabalho (PPGEco/UFSC) · Matheus Souza da Rosa
+\end{center}
+\vspace{-0.3em}
+
+% ============================================================================
+\section{Objetivo}
+
+O estudo pergunta se a \emph{estrutura produtiva de onde os migrantes vêm} importa para a forma como eles se inserem no destino e para o que acontece com os trabalhadores que já estavam lá. A hipótese de partida é a de \textbf{descasamento de capacidades}: parte do conhecimento produtivo é tácito e específico às atividades em que foi aprendido (Hidalgo e Hausmann, 2009; Neffke e Henning, 2013). Quem se formou numa economia pouco diversificada levaria capacidades pouco úteis num destino mais sofisticado. O resultado seria inserção em ocupações elementares e informais, maior pressão sobre os residentes menos qualificados e maior dependência de transferências.
+
+O exercício responde a duas perguntas distintas, que a formulação original tende a misturar:
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Custo de inserção}: migrantes de origens menos complexas se inserem pior que os de origens mais complexas, \emph{com a mesma escolaridade}?
+\item \textbf{Externalidade}: a chegada desses migrantes piora emprego, formalidade e rendimento dos \emph{residentes} do destino?
+\end{enumerate}
+As duas não precisam andar juntas. Se os migrantes têm capacidades muito diferentes, eles competem pouco com os residentes e o custo pode recair só sobre eles próprios (Peri e Sparber, 2009).
+
+% ============================================================================
+\section{Lacuna e contribuição}
+
+A literatura sobre efeitos locais da migração (Card, 2001; Borjas, 2003) caracteriza os migrantes por escolaridade e idade. A literatura brasileira sobre migração interna estuda sobretudo seleção e retornos individuais (Santos Júnior, Ferreira e Menezes-Filho, 2005) e raramente estima efeitos causais sobre os destinos. \textbf{Nenhuma delas classifica os fluxos pela complexidade produtiva da origem}, dimensão que a escolaridade não captura: dois trabalhadores com o mesmo diploma, vindos de estruturas produtivas distintas, carregam saberes distintos. A contribuição é (a) introduzir essa dimensão, (b) separar o custo de inserção da externalidade sobre os residentes e (c) fazê-lo com um instrumento construído só com dados censitários.
+
+% ============================================================================
+\section{Dados e medidas}
+
+\begin{itemize}
+\item \textbf{Fonte}: microdados da amostra dos Censos de 2010 (público) e 2022 (acesso controlado, que identifica municípios, ocupação e atividade).
+\item \textbf{Unidade}: as 558 microrregiões, tratadas como mercados de trabalho locais (Dix-Carneiro e Kovak, 2017); pessoas de 18 a 64 anos.
+\item \textbf{Fluxos}: os quesitos de “município anterior” e de “município há cinco anos” permitem reconstruir quem chegou a cada microrregião, vindo de onde, em 2000--05, 2005--10 e 2012--22.
+\item \textbf{Complexidade da origem}: índice de complexidade econômica (ECI) de cada microrregião, calculado com a estrutura de emprego por atividade em 2010. É alto onde a região faz muitas coisas, e coisas que poucas regiões fazem. As origens no terço inferior do ECI formam o grupo $L$ (baixa complexidade); as demais, o grupo $H$.
+\end{itemize}
+
+% ============================================================================
+\section{Metodologia econométrica (versão simplificada)}
+
+\textbf{Bloco A, efeito sobre os destinos (externalidade).} Para cada microrregião de destino $d$, compara-se a variação dos desfechos dos \emph{residentes estabelecidos} entre 2010 e 2022 com o tamanho dos influxos recebidos:
+\begin{equation}
+\Delta y_d=\beta_L\,m^L_d+\beta_H\,m^H_d+\text{controles de 2010}_d+\text{efeito fixo de UF}+\varepsilon_d ,
+\end{equation}
+em que $\Delta y_d$ é a variação de formalidade, ocupação, rendimento ou recebimento de transferências, e $m^L_d$ ($m^H_d$) é o número de migrantes chegados em 2012--22 vindos de origens $L$ ($H$), relativo à população de 2010. A hipótese de descasamento com externalidade prevê $\beta_L<0$ e $\beta_L<\beta_H$, sobretudo para os residentes de baixa escolaridade.
+
+\textbf{Bloco B, inserção dos migrantes (custo de inserção).} Com os dados individuais, compara-se, \emph{no mesmo mercado local}, migrantes e residentes de mesma escolaridade, idade, sexo e cor:
+\begin{equation}
+y_{idt}=\theta_L\,L_{i}+\theta_H\,H_{i}+\text{características}_i+\text{efeito fixo de microrregião}\times\text{censo}+e_{idt}.
+\end{equation}
+A diferença $\theta_L-\theta_H$ é a medida direta do descasamento. Para separar complexidade de identidade regional (o ECI é mais baixo no Norte e no Nordeste), uma variante compara apenas migrantes vindos de origens \emph{da mesma Grande Região} com complexidades diferentes.
+
+% ============================================================================
+\section{Estratégia de identificação}
+
+\textbf{O problema.} Migrantes não escolhem destinos ao acaso: vão para onde há emprego. Uma correlação positiva entre influxo e desempenho do destino pode refletir só isso, e a simples regressão de MQO tenderia a mascarar efeitos negativos.
+
+\textbf{A ideia do instrumento.} Busca-se uma variação no influxo que não dependa das condições do destino. Ela vem da combinação de dois elementos:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Redes antigas (o “share”)}: os destinos para onde cada origem enviava migrantes em 2005--10. Migrantes tendem a seguir quem veio antes (Card, 2001).
+\item \emph{Expulsão na origem (o “shift”)}: quanto cada origem passou a expulsar trabalhadores em 2012--22, previsto apenas por fatores da própria origem: o choque setorial previsto a partir de sua estrutura produtiva (Bartik, 1991) e o tamanho de sua coorte jovem (Hanson e McIntosh, 2010).
+\end{enumerate}
+O influxo previsto de $d$ é a soma, sobre as origens de cada grupo, de “participação de $d$ nas redes da origem” vezes “expulsão prevista da origem”. Exemplo intuitivo: se uma origem do Semiárido sofre um choque que expulsa trabalhadores, os destinos que historicamente recebiam gente dessa origem recebem mais migrantes, \emph{independentemente} de estarem crescendo ou não. Estima-se então o modelo por variáveis instrumentais (2SLS).
+
+\textbf{Principais ameaças e respostas.}
+\begin{itemize}
+\item \emph{Destinos expostos a certas origens já são diferentes.} O instrumento é recentralizado (Borusyak e Hull, 2023): subtrai-se o influxo previsto “médio” que o destino teria se os choques fossem sorteados entre origens da mesma região. Também se controla a exposição total às origens e o choque de demanda do próprio destino (Borusyak, Hull e Jaravel, 2022).
+\item \emph{Corredores migratórios persistentes misturam efeitos de curto e longo prazo.} Inclui-se o influxo de 2005--10, instrumentado com redes de 2000--05 (Jaeger, Ruist e Stuhler, 2018).
+\item \emph{Ausência de pré-período.} Com só dois censos, testa-se se o instrumento prevê os \emph{níveis} de 2010 dos desfechos, o que não deveria ocorrer.
+\item \emph{Inferência.} Erros-padrão que levam em conta que destinos expostos às mesmas origens têm choques correlacionados (Adão, Kolesár e Morales, 2019).
+\end{itemize}
+
+% ============================================================================
+\section{Leitura conjunta dos resultados}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}YY@{}}
+\toprule
+& \textbf{Residentes são prejudicados} ($\beta_L<0$) & \textbf{Residentes não são afetados} ($\beta_L\approx0$) \\
+\midrule
+\textbf{Migrantes $L$ se inserem pior} ($\theta_L<\theta_H$) & Hipótese original: descasamento com externalidade sobre os residentes & Custo concentrado nos próprios migrantes (substituição imperfeita) \\
+\textbf{Sem diferença de inserção} ($\theta_L\approx\theta_H$) & Competição por qualificação, não por complexidade & Inserção sem atrito: hipótese rejeitada \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\vspace{-0.6em}
+\noindent Desfechos primários: formalidade, ocupação, rendimento do trabalho (ajustado por composição) e uma \emph{proxy} de transferências focalizadas, validada em 2010 contra o indicador observado de Bolsa Família.
+
+\end{document}

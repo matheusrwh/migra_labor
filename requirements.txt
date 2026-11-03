@@ -1,0 +1,12 @@
+loguru
+mkdocs
+openpyxl
+pandas
+pip
+polars
+python-dotenv
+ruff
+tqdm
+typer
+xlrd
+-e .

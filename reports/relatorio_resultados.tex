@@ -1,0 +1,615 @@
+% ============================================================================
+% Relatório introdutório de resultados do exercício empírico
+% Descasamento de capacidades? Migração interna, complexidade produtiva da
+% origem e mercados de trabalho de destino no Brasil (2010–2022)
+% As tabelas em tabelas/ são geradas por `python -m migra_labor.report_tables`.
+% Compilar com pdfLaTeX (duas passagens) ou latexmk -pdf
+% ============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% --- Idioma e fontes ----------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{mathptmx}
+\usepackage[scaled=0.90]{helvet}
+\renewcommand{\ttdefault}{txtt}
+\usepackage{amsmath,amssymb}
+
+% --- Página -------------------------------------------------------------------
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.6cm,right=2.6cm]{geometry}
+\usepackage{microtype}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+\linespread{1.03}
+
+% --- Tabelas, figuras e listas -------------------------------------------------
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=endash,justification=centering,skip=5pt}
+\captionsetup[table]{position=top}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{1}
+\setcounter{totalnumber}{3}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\usepackage{xcolor}
+
+% --- Títulos de seção (formato do mini-projeto) -------------------------------
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.6ex plus .5ex minus .2ex}{0.7ex plus .2ex}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{1.2ex plus .4ex minus .2ex}{0.5ex plus .2ex}
+\setcounter{tocdepth}{2}
+
+% --- Links ---------------------------------------------------------------------
+\definecolor{codecol}{RGB}{22,62,120}
+\usepackage[colorlinks=true,linkcolor=codecol,citecolor=codecol,urlcolor=codecol,hypertexnames=false,
+  pdftitle={Resultados preliminares do exercício empírico},
+  pdfauthor={Matheus Souza da Rosa}]{hyperref}
+
+% --- Macros --------------------------------------------------------------------
+\newcommand{\vv}[1]{\textcolor{codecol}{\texttt{#1}}}
+\newcommand{\ECI}{\mathrm{ECI}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\makeatletter
+\newcommand{\tabin}[1]{\@@input #1 }  % input primitivo: funciona dentro de tabular
+\makeatother
+\newcommand{\nota}[1]{\par\smallskip\begin{minipage}{\textwidth}\scriptsize\textit{Notas}: #1\end{minipage}}
+
+\begin{document}
+
+% ============================================================================
+\begin{center}
+{\Large\bfseries Resultados preliminares do exercício empírico\par}
+\vspace{0.4em}
+{\large\itshape Descasamento de capacidades? Migração interna, complexidade produtiva\\
+da origem e mercados de trabalho de destino no Brasil (2010--2022)\par}
+\vspace{0.6em}
+Economia do Trabalho (PPGEco/UFSC)\\
+Matheus Souza da Rosa\\[3pt]
+{\small Relatório introdutório --- novembro de 2026}
+\end{center}
+\vspace{0.2em}
+
+{\small\tableofcontents}
+
+% ============================================================================
+\section{Síntese}
+
+Este relatório reúne a primeira rodada completa do exercício empírico descrito no mini-projeto e no guia de execução: a construção das bases a partir dos microdados da amostra dos Censos de 2010 e 2022, o Bloco A (efeito dos influxos sobre os residentes dos destinos, regressões A0 a A4 e diagnósticos) e o Bloco B (custo de inserção dos migrantes, regressões B1 a B3 e B5 a B7). Os dois blocos foram também reestimados pela lógica do descasamento em sentido estrito, com a distância entre as capacidades da origem e as do destino no lugar do nível de complexidade da origem (Seção~\ref{sec:desc}). Os resultados são preliminares: faltam as especificações A5 a A8, a grade de robustez e o ajuste para múltiplos desfechos. Em linhas gerais:
+
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{Há evidência de descasamento na qualidade da inserção (Bloco B).} Com a mesma escolaridade e no mesmo mercado local, migrantes vindos de origens menos complexas ($L$) ganham de 8\% a 10\% menos que os vindos de origens mais complexas ($H$), estão de 3 a 5 pontos percentuais mais em ocupações elementares e cerca de 3 pontos mais sobre-educados. O hiato persiste entre origens da mesma Grande Região e cresce com a distância entre as estruturas produtivas de origem e destino.
+\item \textbf{O descasamento não aparece na quantidade da inserção.} Migrantes $L$ têm taxas de ocupação e de formalidade iguais ou superiores às dos residentes e dos migrantes $H$.
+\item \textbf{Não há evidência robusta de externalidade negativa sobre os residentes (Bloco A).} As estimativas pontuais de $\beta_L$ vão no sentido oposto ao da hipótese (mais rendimento e ocupação, menos transferências), mas nenhuma é estatisticamente significativa com os erros de Adão, Kolesár e Morales (2019), recomendados para desenhos \emph{shift-share}.
+\item \textbf{Os migrantes são positivamente selecionados, nos dois grupos,} e o retorno à origem é maior justamente nos corredores de origem menos complexa, destino mais complexo e maior distância de capacidades, o que sugere que o hiato do Bloco B é um limite inferior.
+\item \textbf{O mecanismo de substituição imperfeita não se confirma (B7).} O salário relativo dos migrantes não cai com sua oferta relativa, e os grupos $L$ e $H$ não diferem.
+\item \textbf{O descasamento em sentido estrito tem efeito próprio sobre a inserção, mas não sobre os residentes.} A distância de capacidades é quase ortogonal ao ECI da origem. Migrantes de pares distantes ganham de 7\% a 8\% menos que os de pares próximos, mesmo comparando migrantes da mesma origem em destinos diferentes, e a penalidade não se reduz com o tempo. Os influxos de pares distantes não têm efeito robusto sobre os residentes.
+\end{enumerate}
+
+A leitura conjunta mais defensável, detalhada na Seção~\ref{sec:leitura}, é a de um \textbf{custo de inserção concentrado nos próprios migrantes}, sem transmissão detectável aos residentes, com a ressalva de que o efeito sobre os residentes é estimado com imprecisão e de que a identificação do efeito dos fluxos de origem $H$ é frágil. Esse custo depende tanto do nível de complexidade da origem quanto da distância entre origem e destino.
+
+% ============================================================================
+\section{Dados, construção e decisões}
+
+\subsection{Bases individuais}
+
+Foram lidos os microdados da amostra de 2010 (20,6 milhões de registros de pessoas) e do acesso controlado de 2022 (21,5 milhões), com as variáveis mapeadas no mini-projeto. A soma dos pesos reproduz exatamente a população oficial dos dois censos (190.755.799 e 203.080.756 pessoas). A harmonização segue a Tabela 4 do guia: entre as pessoas de 18 a 64 anos, 11,3\% (2010) e 11,2\% (2022) são migrantes internos recentes, isto é, chegaram ao município há menos de dez anos vindos de outra microrregião; 0,8\% e 0,4\% chegaram de origem desconhecida. Os rendimentos de 2010 foram levados a preços de julho de 2022 pelo INPC (fator 2,0768).
+
+\subsection{Complexidade e grupos de origem}
+
+O índice de complexidade econômica (ECI) foi calculado para as 558 microrregiões com o emprego de 2010 por classe da CNAE-Domiciliar (217 atividades, excluídas as mal definidas e os serviços domésticos). O índice se comporta como esperado: correlação de 0,83 com o log da renda domiciliar per capita, de 0,95 com a versão por grupos de 3 dígitos (Spearman) e de 0,95 com o ECI ocupacional. As origens no tercil inferior do ECI, ponderado pela população, formam o grupo $L$ (391 microrregiões, 40,1 milhões de pessoas de 18 a 64 anos); as demais, o grupo $H$ (167 microrregiões, 80,3 milhões). Complexidade e região se sobrepõem fortemente: 89\% das microrregiões do Norte e 91\% das do Nordeste estão no grupo $L$, contra 41\% das do Sudeste.
+
+\subsection{Instrumentos e transferências}
+
+O instrumento de assentamento prévio de Card (2001) --- redes de 2005--10 multiplicadas pelas saídas de 2012--22, com \emph{leave-one-out} --- é forte. O instrumento de expulsão prevista, preferido no mini-projeto, mostrou-se fraco: no estágio zero, a pressão demográfica prevê bem as saídas de cada origem (coeficiente 0,38, erro 0,09), mas o choque setorial previsto (Bartik) não (coeficiente $-$0,09, erro 0,07), e depois de controlar a exposição total e recentralizar sobra pouca variação entre destinos ($F$ entre 2 e 7). A correlação entre o instrumento atual e o defasado é de 0,91, acima do limiar de 0,9 do guia, o que impede a correção dinâmica de Jaeger, Ruist e Stuhler (2018). A \emph{proxy} de transferências focalizadas (TF) foi validada em 2010 contra o indicador observado de Bolsa Família: com teto de um salário mínimo e linha de meio salário mínimo, o índice de Youden é 0,75 e a correlação regional, 0,996, acima dos limiares do guia (0,5 e 0,8).
+
+\subsection{Decisões que se afastam do guia}
+
+A Tabela~\ref{tab:decisoes} resume as escolhas tomadas durante a execução que não estavam previstas ou que alteram o plano original.
+
+\begin{table}[!htbp]
+\centering
+\caption{Decisões de execução}\label{tab:decisoes}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}L{4.4cm}Y@{}}
+\toprule
+\textbf{Decisão} & \textbf{Motivo} \\
+\midrule
+Instrumento de Card como especificação principal & expulsão prevista fraca depois de controlar a exposição e recentralizar ($F$ de 2 a 7) \\
+Produção para o próprio consumo fora da ocupação em 2010 & o CD 2022 adota o conceito da 19ª CIET, que não a conta como trabalho \\
+Divisões CNAE agregadas no Bartik (41--43; 81 e 97; 49, 52 e 53) & quebras de codificação entre os censos (a divisão 41 cresce 397\%, a 43 cai 29\%) \\
+Conta própria informal com contribuição só no trabalho principal (2010) & compatibilidade com o quesito de 2022 \\
+Mudanças dentro da microrregião contam como residente estabelecido & refinamento previsto no guia (seção 4.3) \\
+Unidade espacial: 558 microrregiões & agregações metropolitanas por pendularidade não alteram os resultados (Seção~\ref{sec:unidade}) \\
+Descasamento também pela distância de capacidades de cada par (setorial e ocupacional); ``distante'' é o terço superior dos migrantes de 2012--22 & o ECI da origem mede nível, não afinidade entre origem e destino (Seção~\ref{sec:desc}) \\
+Hiato $(\mathrm{ECI}_d-\mathrm{ECI}_o)^+$ fora das regressões com EF de origem e de destino & a parte linear é absorvida pelos efeitos fixos \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Bloco A: efeitos sobre os residentes dos destinos}
+
+\subsection{Tratamento e primeiro estágio}
+
+Em média, os migrantes chegados em 2012--22 equivalem a 4,9\% da população de 18 a 64 anos de 2010 do destino quando vêm de origens $L$ e a 7,4\% quando vêm de origens $H$, e os dois influxos são praticamente não correlacionados. A Tabela~\ref{tab:fs} mostra os primeiros estágios: coeficientes próprios grandes, cruzados pequenos e $F$ condicionais de Sanderson e Windmeijer (2016) de 26 e 38, bem acima do limiar de 10.
+
+\begin{table}[!htbp]
+\centering
+\caption{Primeiros estágios (A2): instrumento de Card}\label{tab:fs}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Endógena} & $Z^L_d$ & $Z^H_d$ & \textbf{$F$ instrumentos} & \textbf{$F$ Sanderson--Windmeijer} & \textbf{$R^2$ parcial} \\
+\midrule
+\tabin{tabelas/tab_primeiro_estagio.tex}
+\bottomrule
+\end{tabular}
+\nota{558 microrregiões, ponderadas pela população de 18 a 64 anos de 2010; efeitos fixos de UF; controles de 2010 (log da população, urbanização, participação com superior e sem fundamental, emprego em agropecuária, transformação e serviços modernos, informalidade, ECI, choque de Bartik e exposições totais $W^L_d$ e $W^H_d$). Erros agrupados por mesorregião entre parênteses. $^{*}$, $^{**}$ e $^{***}$: 10\%, 5\% e 1\%.}
+\end{table}
+
+\subsection{Resultados}
+
+A Tabela~\ref{tab:a} traz, para os quatro desfechos primários, o MQO (A1), a forma reduzida (A3) e o 2SLS (A4). Em todos os casos a forma reduzida tem o mesmo sinal do 2SLS. Com erros agrupados por mesorregião, os influxos de origens $L$ aparecem associados a \emph{aumento} do rendimento ajustado (1,71) e da ocupação (0,98) e a \emph{redução} da TF ($-$1,53) entre os residentes; os de origens $H$, a redução da ocupação ($-$0,44) e da formalidade e ao aumento da TF (0,74). Um desvio-padrão de $m^L_d$ (3,7 pontos) corresponderia a $+$6,3\% no rendimento, $+$3,6 pontos na ocupação e $-$5,7 pontos na TF. O padrão se repete entre os residentes de baixa escolaridade (Painel B).
+
+Esses efeitos, porém, não resistem à inferência apropriada ao desenho. Os erros de Adão, Kolesár e Morales (2019), que levam em conta que destinos expostos às mesmas origens recebem choques correlacionados, são duas a quatro vezes maiores que os agrupados, e nenhum coeficiente é significativo com eles (penúltima coluna). Além disso, as estimativas de $\beta_L$ caem de um terço a metade quando o instrumento usa o choque comum, sem \emph{leave-one-out}. Os intervalos de Anderson e Rubin (1949) excluem o zero em alguns casos, mas usam a mesma variância agrupada e herdam sua limitação.
+
+\begin{table}[!htbp]
+\centering
+\caption{Bloco A: MQO, forma reduzida e 2SLS (variação 2010--2022 entre os residentes estabelecidos)}\label{tab:a}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Desfecho} & & \textbf{MQO (A1)} & \textbf{Forma reduzida (A3)} & \textbf{2SLS (A4)} & \textbf{2SLS, ep AKM} & \textbf{AR 95\%} \\
+\midrule
+\tabin{tabelas/tab_bloco_a.tex}
+\bottomrule
+\end{tabular}
+\nota{Especificação da Tabela~\ref{tab:fs}. Na forma reduzida, os coeficientes referem-se a $Z^L_d$ e $Z^H_d$. A4: instrumento com \emph{leave-one-out}, erros agrupados por mesorregião (137 grupos). ``2SLS, ep AKM'': instrumento com o choque comum (sem \emph{leave-one-out}), erros de Adão, Kolesár e Morales (2019). AR: projeção do conjunto de confiança de Anderson--Rubin, com variância agrupada. Rendimento ajustado por composição (Dix-Carneiro e Kovak, 2017).}
+\end{table}
+
+\subsection{Diagnósticos}
+
+\textbf{Quem dirige a estimativa.} Os pesos de Rotemberg (Goldsmith-Pinkham, Sorkin e Swift, 2020) mostram que a identificação do efeito de $H$ depende de poucas origens metropolitanas: Brasília (peso 0,53) e São Paulo (0,39), acima do limite de 0,3 do guia, seguidas de Porto Alegre (0,30) (Tabela~\ref{tab:rot}). Os fluxos que pesam são de espraiamento metropolitano, como Brasília $\rightarrow$ Entorno e São Paulo $\rightarrow$ vizinhas, e não de migração entre mercados de trabalho distintos. No grupo $L$ os pesos são mais dispersos, mas há grandes pesos negativos (soma de $-$3,2), sinal de estimativas por origem que se compensam.
+
+\begin{table}[!htbp]
+\centering
+\caption{Pesos de Rotemberg: cinco maiores origens por grupo (desfecho: ocupação)}\label{tab:rot}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Código} & \textbf{Microrregião (município mais populoso)} & \textbf{ECI$_o$} & \textbf{Peso $\alpha_o$} & \textbf{$\hat\beta_o$} \\
+\midrule
+\tabin{tabelas/tab_rotemberg.tex}
+\bottomrule
+\end{tabular}
+\nota{Modelo exatamente identificado de $m^k_d$ com $Z^k_d$ (o instrumento do outro grupo entra como controle). $\hat\beta_o$ é a estimativa com a participação da origem $o$ como instrumento único.}
+\end{table}
+
+\textbf{Balanceamento.} Com apenas duas datas censitárias, o teste disponível é se o instrumento prevê os níveis de 2010 dos desfechos, condicional aos controles (Tabela~\ref{tab:bal}). Conjuntamente, ele não prevê rendimento, ocupação, TF ou pobreza, mas prevê a desocupação de 2010, a emigração dos residentes em 2005--10 e, com efeito pequeno, a formalidade. O influxo de 2005--10 também é previsto, como esperado pela persistência dos corredores.
+
+\begin{table}[!htbp]
+\centering
+\caption{Balanceamento: características de 2010 dos destinos regredidas nos instrumentos}\label{tab:bal}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Característica} & \textbf{$Z^L_d$ (dp)} & \textbf{$Z^H_d$ (dp)} & \textbf{$p$ conjunto} \\
+\midrule
+\tabin{tabelas/tab_balanceamento.tex}
+\bottomrule
+\end{tabular}
+\nota{Coeficientes em desvios-padrão da característica por desvio-padrão do instrumento, com os controles e efeitos fixos da Tabela~\ref{tab:fs}; erros agrupados por mesorregião.}
+\end{table}
+
+\textbf{Regras de decisão.} O guia prescreve reestimar sem as origens dominantes e incluir nos controles as características desbalanceadas (Tabela~\ref{tab:regras}). Sem Brasília e São Paulo, o modelo deixa de ser identificado (os $F$ de Sanderson--Windmeijer caem para 0,1 a 0,2 e os erros explodem): toda a variação útil do instrumento $H$ vem da periferização dessas duas metrópoles. Com os controles adicionais, os sinais dos efeitos de $L$ se mantêm, com magnitudes menores (rendimento 1,30; ocupação 0,69; TF $-$1,34), e a formalidade troca de sinal sem significância.
+
+\begin{table}[!htbp]
+\centering
+\caption{Regras de decisão do guia (2SLS de Card)}\label{tab:regras}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Desfecho} & & \textbf{Principal} & \textbf{Sem Brasília e São Paulo} & \textbf{+ controles desbalanceados} \\
+\midrule
+\tabin{tabelas/tab_regras.tex}
+\bottomrule
+\end{tabular}
+\nota{Coeficiente (erro agrupado por mesorregião). Controles desbalanceados: formalidade e desocupação de 2010 e emigração dos residentes em 2005--10.}
+\end{table}
+
+% ============================================================================
+\section{Bloco B: inserção dos migrantes}
+
+As regressões são individuais, com efeitos fixos de microrregião de destino estimados em cada censo, e comparam migrantes recentes (pela última etapa) a residentes estabelecidos de mesma escolaridade, idade, sexo, cor ou raça, condição no domicílio e situação urbana. Os erros são agrupados por destino.
+
+\subsection{Hiatos de inserção (B1)}
+
+A Tabela~\ref{tab:b1} mostra o padrão central do relatório. Migrantes $L$ se inserem em \emph{quantidade}: sua ocupação e sua formalidade são próximas às dos residentes e superiores às dos migrantes $H$ (que, nos primeiros anos, se ocupam menos). A diferença está na \emph{qualidade} dos postos. Em relação aos migrantes $H$, os migrantes $L$ ganham cerca de 10\% menos em 2010 e 8\% menos em 2022 (diferenças de $-$0,104 e $-$0,076 no log), estão 5,0 e 3,5 pontos mais em ocupações elementares e 3,8 e 3,2 pontos mais sobre-educados. A dependência de transferências praticamente não difere entre os grupos (menos de 0,5 ponto).
+
+\begin{table}[!htbp]
+\centering
+\caption{B1: hiatos de inserção em relação aos residentes estabelecidos}\label{tab:b1}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{2010}} & \multicolumn{3}{c}{\textbf{2022}} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\textbf{Desfecho} & $\theta_L$ & $\theta_H$ & $\theta_L-\theta_H$ & $\theta_L$ & $\theta_H$ & $\theta_L-\theta_H$ \\
+\midrule
+\tabin{tabelas/tab_b1.tex}
+\bottomrule
+\end{tabular}
+\nota{Modelo linear de probabilidade nos desfechos binários. Residentes estabelecidos e migrantes internos recentes de 18 a 64 anos; efeitos fixos de microrregião de destino; controles: escolaridade (4 dummies), idade e seu quadrado, sexo, cor ou raça, condição no domicílio e situação urbana; peso amostral; erros agrupados por destino. Sobre-educação: escolaridade acima da moda da ocupação (COD de 4 dígitos) entre os estabelecidos de 25 a 64 anos.}
+\end{table}
+
+\subsection{Complexidade dentro da região de origem (B2)}
+
+Como o ECI se confunde com a Grande Região, a especificação B2 compara apenas migrantes vindos de origens da mesma região (Tabela~\ref{tab:b2}). O efeito da complexidade sobrevive: um desvio-padrão a mais no ECI da origem eleva o rendimento em 3,6\% (2010) e 2,8\% (2022) e reduz a ocupação elementar e a sobre-educação em cerca de 1 ponto. A distância de capacidades entre origem e destino ($D_{od}$, complemento do cosseno entre as estruturas setoriais) tem efeito próprio: um desvio-padrão (0,16) reduz o rendimento em 3,0\% e 4,1\% e aumenta a sobre-educação em cerca de 1 ponto. Pela regra de decisão do guia, o hiato é de complexidade, e não apenas de identidade regional.
+
+\begin{table}[!htbp]
+\centering
+\caption{B2: complexidade e distância de capacidades, só migrantes, com efeitos fixos de Grande Região de origem}\label{tab:b2}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{2010}} & \multicolumn{2}{c}{\textbf{2022}} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\textbf{Desfecho} & ECI$_o$ & $D_{od}$ & ECI$_o$ & $D_{od}$ \\
+\midrule
+\tabin{tabelas/tab_b2.tex}
+\bottomrule
+\end{tabular}
+\nota{Controles e efeitos fixos de destino como na Tabela~\ref{tab:b1}, mais efeitos fixos de Grande Região de origem. ECI$_o$ padronizado entre as microrregiões; $D_{od}$ varia de 0 a 1 (média 0,18 e desvio-padrão 0,16 entre os migrantes). Os resultados não mudam com erros agrupados por origem.}
+\end{table}
+
+\subsection{Assimilação (B3)}
+
+A penalidade ocupacional dos migrantes $L$ se reduz com o tempo no destino: a sobrerrepresentação em ocupações elementares cai de 6,4 pontos no primeiro ano para 2,6 pontos após cinco a nove anos (2010; de 4,9 para 2,0 em 2022), e a sobre-educação segue o mesmo caminho (Tabela~\ref{tab:b3}). O hiato salarial em relação aos migrantes $H$ não se fecha: o prêmio destes fica entre 8\% e 13\% em todas as faixas, e o dos migrantes $L$, perto de zero. Como o perfil é transversal, assimilação e qualidade das coortes de chegada não se separam (Borjas, 1985).
+
+\begin{table}[!htbp]
+\centering
+\caption{B3: hiatos por tempo desde a chegada}\label{tab:b3}
+\tiny
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{\textbf{Migrantes $L$, anos desde a chegada}} & \multicolumn{3}{c}{\textbf{Migrantes $H$, anos desde a chegada}} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+\textbf{Desfecho} & \textbf{Ano} & 0--1 & 2--4 & 5--9 & 0--1 & 2--4 & 5--9 \\
+\midrule
+\tabin{tabelas/tab_b3.tex}
+\bottomrule
+\end{tabular}
+\nota{Especificação da Tabela~\ref{tab:b1}, com os indicadores de grupo interagidos com faixas de tempo desde a chegada.}
+\end{table}
+
+\subsection{Seleção (B5) e retorno (B6)}
+
+\textbf{Seleção.} O salário previsto na origem --- com a equação de rendimentos dos residentes estabelecidos da Grande Região de origem --- é de 8\% a 10\% maior para os emigrantes do que para os que ficam, em 96\% a 98\% das origens e nos dois grupos (Tabela~\ref{tab:b5}). A seleção salarial não se relaciona com a complexidade da origem; a seleção por escolaridade é mais forte nas origens menos complexas, sobretudo em 2022. Os migrantes $L$, portanto, não são piores na seleção por atributos observáveis, o que torna mais difícil atribuir o hiato do B1 a quem migra.
+
+\begin{table}[!htbp]
+\centering
+\caption{B5: seleção dos migrantes em relação aos não migrantes da origem}\label{tab:b5}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Ano} & \textbf{Grupo} & \textbf{Origens} & \textbf{Seleção salarial (log)} & \textbf{Dif. em médio ou mais} & \textbf{Seleção positiva} \\
+\midrule
+\tabin{tabelas/tab_b5.tex}
+\bottomrule
+\end{tabular}
+\nota{Parte superior: médias ponderadas pelo número de emigrantes. Parte inferior: coeficiente do ECI da origem em regressões da seleção salarial (duas primeiras colunas) e da diferença em escolaridade (duas últimas), sem e com efeitos fixos de Grande Região, ponderadas pelos emigrantes, erros robustos. Emigrantes: migrantes recentes de 25 a 64 anos que chegaram com 25 anos ou mais.}
+\end{table}
+
+\textbf{Retorno.} A taxa de retorno --- naturais que voltaram ao município de origem em 2012--22 sobre o fluxo da origem para o destino em 2000--10 --- é de 25,1\% nos corredores de origem $L$ e de 19,7\% nos de origem $H$ (Tabela~\ref{tab:b6}). Por corredor, o retorno é maior quando a origem é menos complexa, o destino é mais complexo e a distância de capacidades é maior: um desvio-padrão de $D_{od}$ eleva a taxa em cerca de 1,3 ponto. É o padrão esperado se a inserção falha com mais frequência nesses corredores. Como os que permanecem tendem a ser os mais bem-sucedidos, o hiato do B1 é provavelmente um limite inferior do custo de inserção.
+
+\begin{table}[!htbp]
+\centering
+\caption{B6: retorno por corredor origem--destino}\label{tab:b6}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& \textbf{Sem EF de região} & \textbf{EF de região de origem} \\
+\midrule
+\tabin{tabelas/tab_b6.tex}
+\bottomrule
+\end{tabular}
+\nota{Corredores com pelo menos 10 observações em 2010. Regressões da taxa de retorno ponderadas pelo fluxo de 2000--10, erros agrupados por origem. Retorno medido apenas ao município natal.}
+\end{table}
+
+\subsection{Substituição entre migrantes e residentes (B7)}
+
+A especificação B7 estima, em células de destino, escolaridade, faixa etária e censo, como o salário relativo dos migrantes responde à sua oferta relativa, instrumentada pelo influxo previsto da célula. A previsão do guia era $\sigma_L<\sigma_H$: migrantes $L$ seriam piores substitutos dos residentes. O coeficiente estimado ($-1/\sigma_k$) é pequeno e \emph{positivo} nos dois grupos, e eles não diferem (Tabela~\ref{tab:b7}). Os dados são compatíveis com substituição praticamente perfeita dentro das células; o sinal positivo sugere endogeneidade residual (migrantes indo para células de demanda mais forte), viés de divisão ou erro de medida em células pequenas.
+
+\begin{table}[!htbp]
+\centering
+\caption{B7: resposta do salário relativo à oferta relativa ($-1/\sigma_k$)}\label{tab:b7}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \textbf{Células} & \textbf{MQO} & \textbf{2SLS} & \textbf{$F$ Sanderson--Windmeijer} \\
+\midrule
+\tabin{tabelas/tab_b7.tex}
+\bottomrule
+\end{tabular}
+\nota{Células de destino $\times$ escolaridade $\times$ faixa etária (18--29, 30--44, 45--64) $\times$ censo, com ao menos 5 migrantes e 20 residentes ocupados. Efeitos fixos de destino $\times$ escolaridade e de idade $\times$ censo; ponderação pelos migrantes ocupados; erros agrupados por destino. Instrumento: participações históricas dos destinos vezes as saídas da origem na célula, com \emph{leave-one-out}.}
+\end{table}
+
+% ============================================================================
+\section{Descasamento: a distância entre as capacidades da origem e do destino}\label{sec:desc}
+
+A hipótese do projeto fala de \emph{afinidade} entre capacidades: o conhecimento tácito do migrante é útil ou não dependendo das atividades do destino (Neffke e Henning, 2013). O ECI da origem mede outra coisa, o \emph{nível} de complexidade, e uma origem pouco complexa pode ser próxima de um destino agrícola e distante de uma metrópole. Esta seção reestima os dois blocos com a distância de capacidades de cada par origem--destino no lugar dos grupos $L$ e $H$.
+
+\subsection{Medidas}
+
+Para cada par, com o emprego de 18 a 64 anos de 2010, calculam-se duas distâncias: a setorial, $D^{set}_{od}=1-\cos(\omega_o,\omega_d)$ sobre as participações por divisão CNAE (a mesma $D_{od}$ do B2 e do B6), e a ocupacional, $D^{ocup}_{od}$, sobre as participações por ocupação (COD de 4 dígitos), mais próxima da ideia de saber incorporado ao trabalhador. São \emph{distantes} os pares no terço superior da distância entre os migrantes de 2012--22, com o mesmo corte para todos os destinos. A Tabela~\ref{tab:dmed} mostra o ponto de partida: as duas distâncias andam juntas (correlação de 0,90), mas são quase ortogonais ao ECI da origem ($-$0,10 e $-$0,22). Descasamento e nível de complexidade são, portanto, dimensões distintas. Migrantes de origens $L$ estão só um pouco mais em pares distantes que os de origens $H$ (38\% contra 30\% na medida setorial).
+
+\begin{table}[!htbp]
+\centering
+\caption{Distância de capacidades entre origem e destino}\label{tab:dmed}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\tabin{tabelas/tab_desc_medidas.tex}
+\bottomrule
+\end{tabular}
+\nota{Pares de microrregiões ($558\times557$), estruturas de emprego de 2010. Ponderação pelos migrantes da última etapa de 2022 chegados em 2012--22. ``Distante'': distância igual ou superior ao corte (terço superior dos migrantes).}
+\end{table}
+
+\subsection{Bloco A: influxos de pares distantes e próximos}
+
+O tratamento passa a ser o influxo de 2012--22 vindo de pares distantes ($m^{dist}_d$) e de pares próximos ($m^{prox}_d$), instrumentados por Card com a mesma partição dos pares. Os controles são os do Bloco A, com a exposição da nova partição no lugar de $W^L_d$ e $W^H_d$ e a distância média do destino às demais regiões, para comparar destinos igualmente atípicos. Uma versão contínua acrescenta ao influxo total o influxo ponderado pela distância, $mD_d=\sum_o D_{od}M_{od}/P_d$: o efeito de um migrante vindo a distância $D$ é $\beta+\gamma D$, e $\gamma<0$ seria a externalidade do descasamento. Os primeiros estágios da versão dicotômica são adequados ($F$ de Sanderson--Windmeijer de 12 e 126 na medida setorial e de 10 e 51 na ocupacional), mas a versão contínua ocupacional tem instrumento fraco ($F$ de 6,8).
+
+O resultado repete o do Bloco A original (Tabela~\ref{tab:da}): nenhum coeficiente é significativo com erros AKM, e o efeito dos influxos distantes não se distingue do dos próximos (valores-$p$ de 0,36 a 0,99 na medida setorial). Com erros agrupados, os influxos próximos elevam o rendimento dos residentes (0,43), e os distantes em ocupações, a formalidade (0,85, com $p$ de igualdade de 0,05), na direção da complementaridade e não da competição. O hiato de complexidade $(\mathrm{ECI}_d-\mathrm{ECI}_o)^+$ também não tem efeito robusto. Entre os residentes de baixa escolaridade o padrão é o mesmo.
+
+\begin{table}[!htbp]
+\centering
+\caption{Bloco A pela distância de capacidades: 2SLS, todos os residentes estabelecidos}\label{tab:da}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Distância setorial}} & \multicolumn{2}{c}{\textbf{Distância ocupacional}} & \multicolumn{2}{c}{\textbf{Hiato de complexidade}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+\textbf{Desfecho} & & 2SLS & $p$ AKM & 2SLS & $p$ AKM & 2SLS & $p$ AKM \\
+\midrule
+\tabin{tabelas/tab_desc_a.tex}
+\bottomrule
+\end{tabular}
+\nota{Especificação da Tabela~\ref{tab:fs}, com a exposição da partição correspondente no lugar de $W^L_d$ e $W^H_d$ e a distância média do destino às demais regiões (exceto no hiato). 2SLS com \emph{leave-one-out} e erros agrupados por mesorregião (entre parênteses); $p$ AKM: instrumento com o choque comum e erros de Adão, Kolesár e Morales (2019), com os dois instrumentos expostos às mesmas origens. Painel B: só o coeficiente de $mD_d$ (ou do influxo ponderado pelo hiato); o influxo total entra na mesma regressão.}
+\end{table}
+
+\subsection{Bloco B: hiatos por distância}
+
+No Bloco B, o descasamento aparece com força. Com a mesma escolaridade e no mesmo destino, migrantes de pares distantes ganham de 7\% a 8\% menos que os de pares próximos, nos dois censos e nas duas medidas, uma diferença da mesma ordem que a de $L$ para $H$ (Tabela~\ref{tab:db1}). Estão também mais em ocupações elementares (2 a 4 pontos) e mais sobre-educados (2 a 3 pontos). Como no caso $L$/$H$, a penalidade é de qualidade, não de quantidade: os migrantes distantes se ocupam um pouco \emph{mais}.
+
+\begin{table}[!htbp]
+\centering
+\caption{B1 pela distância: migrantes de pares distantes menos próximos, ao lado do hiato $L-H$}\label{tab:db1}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{2010}} & \multicolumn{3}{c}{\textbf{2022}} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\textbf{Desfecho} & Setorial & Ocupacional & $\theta_L-\theta_H$ & Setorial & Ocupacional & $\theta_L-\theta_H$ \\
+\midrule
+\tabin{tabelas/tab_desc_b1.tex}
+\bottomrule
+\end{tabular}
+\nota{Especificação da Tabela~\ref{tab:b1}, com os migrantes recentes divididos em pares distantes e próximos (corte da Tabela~\ref{tab:dmed}). ``Setorial'' e ``Ocupacional'': diferença entre os coeficientes dos migrantes distantes e próximos. $\theta_L-\theta_H$: Tabela~\ref{tab:b1}.}
+\end{table}
+
+A Tabela~\ref{tab:db1x} cruza nível e distância, com quatro grupos de migrantes. No rendimento de 2022 os dois efeitos se somam: ser de par distante custa cerca de 6,5\% tanto para os migrantes $L$ quanto para os $H$, e ser de origem $L$ custa cerca de 7\% tanto nos pares próximos quanto nos distantes. Em ocupação elementar e sobre-educação, a distância pesa mais entre os migrantes $L$, e o pior grupo é o de origem $L$ em par distante. Em 2010, a penalidade da distância no rendimento concentra-se nos migrantes $L$ ($-$9\%, contra $-$2\% entre os $H$).
+
+\begin{table}[!htbp]
+\centering
+\caption{Nível de complexidade e distância juntos: contrastes entre quatro grupos de migrantes}\label{tab:db1x}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Desfecho} & \textbf{Ano} & \textbf{$L$: distante $-$ próximo} & \textbf{$H$: distante $-$ próximo} & \textbf{Próximos: $L-H$} & \textbf{Distantes: $L-H$} \\
+\midrule
+\tabin{tabelas/tab_desc_b1x.tex}
+\bottomrule
+\end{tabular}
+\nota{Especificação da Tabela~\ref{tab:b1}, com quatro indicadores de migrante (origem $L$ ou $H$ $\times$ par distante ou próximo, distância setorial). Diferenças entre coeficientes, erros agrupados por destino.}
+\end{table}
+
+\subsection{Bloco B: migrantes da mesma origem}
+
+O teste mais exigente compara apenas migrantes, com efeitos fixos de destino \emph{e de origem}. O nível da origem fica inteiramente absorvido, e a distância é identificada por migrantes da mesma origem que foram para destinos diferentes, comparados aos demais migrantes do mesmo destino. A penalidade sobrevive (Tabela~\ref{tab:db2}): um desvio-padrão de distância (cerca de 0,16) reduz o rendimento em 2,3\% a 3,2\% em 2010 e em 4,1\% a 4,3\% em 2022 e eleva a ocupação elementar em 0,5 a 0,9 ponto e a sobre-educação em cerca de 1 ponto. Ocupação, formalidade e TF ficam perto de zero em 2022. Quando ECI da origem e distâncias entram juntos, com efeitos fixos de Grande Região de origem, o nível e a distância setorial mantêm efeitos próprios e de magnitude parecida no rendimento (em 2022, $+$4,0\% e $-$3,7\% por desvio-padrão); a distância ocupacional perde força, o que reflete sua alta correlação com a setorial mais do que um canal distinto.
+
+O hiato (ECI$_d-$ECI$_o)^+$ não entra nessas regressões: com efeitos fixos de origem e de destino, sua parte linear é absorvida e só restaria o lado em que o destino é \emph{menos} complexo.
+
+\begin{table}[!htbp]
+\centering
+\caption{B2 pela distância: só migrantes, distâncias e ECI padronizados}\label{tab:db2}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{EF de origem e de destino}} & \multicolumn{3}{c}{\textbf{EF de destino e de Grande Região de origem}} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+\textbf{Desfecho} & $D^{set}_{od}$ & $D^{ocup}_{od}$ & ECI$_o$ & $D^{set}_{od}$ & $D^{ocup}_{od}$ \\
+\midrule
+\tabin{tabelas/tab_desc_b2.tex}
+\bottomrule
+\end{tabular}
+\nota{Migrantes recentes de 18 a 64 anos, controles da Tabela~\ref{tab:b1}. Medidas divididas pelo desvio-padrão ponderado entre os migrantes de cada censo. Duas primeiras colunas: uma regressão para cada distância, efeitos fixos de origem e de destino estimados por projeções alternadas. Três últimas: uma regressão com as três medidas. Erros agrupados por origem.}
+\end{table}
+
+\subsection{Assimilação, seleção, retorno e substituição}
+
+\textbf{Assimilação.} A penalidade salarial dos migrantes distantes não se reduz com o tempo no destino: a diferença em relação aos próximos fica entre $-$6,6\% e $-$9\% do primeiro ao nono ano, nos dois censos (Tabela~\ref{tab:db3}). A sobrerrepresentação em ocupações elementares diminui (de 4,4 para 2,0 pontos em 2010; de 2,6 para 1,5 em 2022), e a sobre-educação persiste em 2022.
+
+\begin{table}[!htbp]
+\centering
+\caption{B3 pela distância: hiatos em relação aos residentes por tempo desde a chegada}\label{tab:db3}
+\tiny
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{\textbf{Migrantes de pares distantes}} & \multicolumn{3}{c}{\textbf{Migrantes de pares próximos}} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+\textbf{Desfecho} & \textbf{Ano} & 0--1 & 2--4 & 5--9 & 0--1 & 2--4 & 5--9 \\
+\midrule
+\tabin{tabelas/tab_desc_b3.tex}
+\bottomrule
+\end{tabular}
+\nota{Especificação da Tabela~\ref{tab:b3}, com a partição por distância setorial no lugar dos grupos $L$ e $H$.}
+\end{table}
+
+\textbf{Seleção.} Aqui a distância se afasta do caso $L$/$H$ (Tabela~\ref{tab:db567}, Painel A). Entre os migrantes de uma mesma origem, os que vão para destinos mais distantes têm salário previsto \emph{menor}, de 4,5\% a 7\% por desvio-padrão: são menos selecionados em escolaridade, idade, sexo e cor. As regressões do Bloco B controlam esses atributos, mas, se a seleção nos não observados for no mesmo sentido, parte da penalidade da distância refletirá quem migra para longe, e não o descasamento. Para os grupos $L$ e $H$, a seleção era positiva e não pior entre os $L$, e o viés corria no sentido oposto.
+
+\textbf{Retorno.} Dentro da mesma origem e do mesmo destino, a taxa de retorno cresce com a distância: 0,8 ponto por desvio-padrão, sobre uma média de 22\% (Painel B). Os corredores mais distantes devolvem mais migrantes, o que é coerente com inserção malsucedida e indica sobrevivência seletiva também aqui.
+
+\textbf{Substituição.} Nas células do B7 com a partição por distância (Painel C), o coeficiente 2SLS é nulo para os migrantes distantes e positivo para os próximos, com diferença significativa. O sinal positivo repete o problema do B7 original, e o resultado não informa sobre a substituibilidade.
+
+\begin{table}[!htbp]
+\centering
+\caption{Seleção, retorno e substituição pela distância}\label{tab:db567}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\tabin{tabelas/tab_desc_b567.tex}
+\bottomrule
+\end{tabular}
+\nota{Painel A: salário previsto pela equação de rendimentos dos estabelecidos da Grande Região de origem (Tabela~\ref{tab:b5}), migrantes de 25 a 64 anos chegados com 25 anos ou mais; distâncias padronizadas; erros agrupados por origem. Painel B: taxa de retorno da Tabela~\ref{tab:b6}, ponderada pelo fluxo de 2000--10, erros agrupados por origem. Painel C: células e especificação da Tabela~\ref{tab:b7}; a oferta prevista usa as saídas totais da origem na célula, porque a partição é por par.}
+\end{table}
+
+% ============================================================================
+\section{Sensibilidade à unidade espacial}\label{sec:unidade}
+
+Os corredores metropolitanos que dominam o instrumento $H$ motivaram um teste da unidade espacial. Além das 558 microrregiões, os Blocos A e B foram reestimados com microrregiões agregadas quando ao menos 10\% (537 unidades) ou 5\% (502 unidades) dos ocupados de uma trabalham na outra (pendularidade do CD 2010). Antes da comparação, fixou-se como diferença relevante a mudança de sinal ou de significância a 5\% de algum resultado-chave, na inferência principal de cada bloco.
+
+Dos 63 resultados-chave, apenas dois mudam de significância e nenhum muda de sinal (Tabela~\ref{tab:var}). Os dois se referem à TF no Bloco B em 2022, com coeficientes economicamente desprezíveis (menos de 1 ponto percentual) e valores-$p$ que oscilam em torno do limite. Todas as conclusões permanecem: nenhum efeito do Bloco A é significativo com erros AKM em qualquer unidade; os hiatos do Bloco B, os efeitos da complexidade e da distância, o padrão de retorno e o resultado do B7 são praticamente idênticos. A agregação reduz as estimativas pontuais de $\beta_L$ (em até cerca de um erro-padrão), mas não resolve a dependência do instrumento $H$ em relação a São Paulo e Porto Alegre, cujos fluxos para polos vizinhos persistem mesmo com 5\%. Por isso, o trabalho segue com as 558 microrregiões; as duas agregações ficam como testes de robustez. Como a regra de comparação acionou dois casos marginais, a escolha envolve julgamento e é registrada aqui; nenhuma conclusão do relatório depende dela.
+
+\begin{table}[!htbp]
+\centering
+\caption{Resultados-chave por unidade espacial: coeficiente [valor-$p$]}\label{tab:var}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Bloco} & \textbf{Resultado} & \textbf{558 microrregiões} & \textbf{Pendularidade 10\%} & \textbf{Pendularidade 5\%} & \textbf{Muda?} \\
+\midrule
+\tabin{tabelas/tab_variantes.tex}
+\bottomrule
+\end{tabular}
+\nota{A4: 2SLS sem \emph{leave-one-out} com erros AKM. B1 e B2: erros agrupados por destino. B6: com efeitos fixos de região de origem. B7: 2SLS. ``Muda?'': mudança de sinal ou de significância a 5\% entre as unidades. A comparação completa (63 resultados) está em \texttt{reports/variantes/comparacao.csv}.}
+\end{table}
+
+% ============================================================================
+\section{Leitura conjunta}\label{sec:leitura}
+
+O guia organiza a leitura cruzando o hiato de inserção (Bloco B) com a externalidade sobre os residentes (Bloco A). A Tabela~\ref{tab:hip} retoma as hipóteses do mini-projeto à luz dos resultados.
+
+\begin{table}[!htbp]
+\centering
+\caption{Hipóteses do mini-projeto e evidência preliminar}\label{tab:hip}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}L{3.3cm}YL{2.6cm}@{}}
+\toprule
+\textbf{Hipótese} & \textbf{Evidência} & \textbf{Leitura} \\
+\midrule
+H1. Descasamento (inserção) & $\theta_L<\theta_H$ em rendimento, ocupação elementar e sobre-educação, nos dois censos e dentro da mesma região de origem; o mesmo vale para migrantes de pares distantes, inclusive dentro da mesma origem, com penalidade salarial persistente; não em ocupação nem formalidade & apoiada, na qualidade da inserção \\
+H2. Externalidade sobre residentes & $\hat\beta_L$ com sinal oposto ao previsto e não significativo com erros AKM; nenhum efeito robusto dos influxos de pares distantes & não apoiada \\
+H3. Margem de ajuste & sem externalidade identificada; desfechos de mecanismo (A7, A8) ainda não estimados & não avaliada \\
+H4. Dependência de transferências & Bloco A: nada robusto; Bloco B: diferença inferior a 0,5 ponto & não apoiada \\
+H5. Sofisticação do destino & $\Delta S_d$ construído, mas não estimado; possível quebra de codificação na CNAE & não avaliada \\
+H6. Seleção positiva & seleção salarial positiva em 96\% a 98\% das origens, sem relação com o ECI; menor entre os que vão para destinos distantes & apoiada \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{O que os resultados permitem dizer.} Pela Tabela 15 do guia, a combinação $\theta_L<\theta_H$ com \mbox{$\beta_L\approx0$} corresponde ao cenário de \emph{custo concentrado nos próprios migrantes}. Migrantes formados em estruturas produtivas menos complexas encontram trabalho, mas em postos piores do que sua escolaridade permitiria, e esse hiato não se explica pela região de origem nem por seleção pior em atributos observáveis. Ao mesmo tempo, não se detecta efeito adverso sobre os residentes dos destinos. Essa combinação é coerente com a ideia de que parte do conhecimento produtivo é específica às atividades em que foi adquirido (Neffke e Henning, 2013): o que não se transporta é penalizado no próprio migrante. A Seção~\ref{sec:desc} reforça essa leitura com uma medida mais fiel à hipótese. A penalidade cresce com a distância entre as estruturas produtivas de origem e destino, que é quase ortogonal ao nível de complexidade da origem e soma-se a ele. Ela aparece mesmo entre migrantes da mesma origem e não se transmite aos residentes.
+
+\textbf{O que eles não permitem dizer.}
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Que os influxos $L$ beneficiam os residentes.} As estimativas pontuais positivas não são significativas com a inferência adequada, encolhem com controles de balanceamento e com a agregação espacial, e o instrumento prevê parte das condições de 2010 dos destinos. O resultado defensável é a ausência de evidência de dano, estimada com imprecisão.
+\item \emph{Qual é o efeito dos influxos $H$.} Sua identificação depende quase inteiramente da desconcentração de Brasília, São Paulo e Porto Alegre, um fenômeno distinto da migração de trabalhadores qualificados que a pergunta tem em mente.
+\item \emph{Por que o descasamento não se transmite aos residentes.} O mecanismo proposto no guia, a substituição imperfeita ($\sigma_L<\sigma_H$), não se confirma. Restam explicações compatíveis com os dados, ainda não testadas: a escala dos influxos (cerca de 5\% da população em dez anos) é pequena para mover preços locais; o ajuste ocorre por realocação dos migrantes para ocupações piores, e não por queda de salários médios; e o retorno maior nos corredores difíceis retira do destino justamente quem se insere pior.
+\item \emph{Que o hiato do B1 é causal.} A comparação é condicional a atributos observáveis e ao mercado local; seleção em atributos não observados não é medida, e o viés de sobrevivência (B6) atua no sentido de subestimar o hiato.
+\item \emph{Que a penalidade da distância seja só descasamento.} Os migrantes que vão para destinos distantes são menos selecionados em atributos observáveis do que os que partem da mesma origem para destinos próximos. Se a seleção nos não observados seguir esse sentido, parte da penalidade refletirá quem migra para longe; o retorno maior nos corredores distantes atua no sentido oposto. Também não é possível separar o canal setorial do ocupacional, porque as duas distâncias são muito correlacionadas.
+\end{itemize}
+
+\textbf{Limitações gerais.} Há apenas duas datas censitárias e nenhum teste de tendências prévias; a janela 2012--22 inclui a recessão de 2014--16 e a pandemia; o acesso controlado de 2022 adiciona ruído aos corredores pequenos; a CNAE-Domiciliar mistura emprego formal e informal e tem quebras de codificação entre os censos; não há horas trabalhadas em 2022, de modo que o rendimento mensal mistura salário-hora e jornada; e a \emph{proxy} de TF, validada em 2010, pode não se transportar integralmente para as regras do Auxílio Brasil.
+
+% ============================================================================
+\section{Próximos passos}
+
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{Completar o Bloco A:} heterogeneidade por escolaridade, complexidade do destino e sexo (A7), população e deslocamento (A8) e a expulsão prevista com forma reduzida e intervalos de Anderson--Rubin (A5), possivelmente reforçada por um choque de seca no Semiárido.
+\item \textbf{Completar o Bloco B:} decomposição de Oaxaca--Blinder (B4) e índices de tarefas das ocupações (Mihaylov e Tijdens, 2019), que dependem de uma tabela externa.
+\item \textbf{Robustez e inferência:} grade da Seção 8.5 do guia (regiões imediatas, data fixa 2017--22, exclusão de retornados, origem pela UF de nascimento, ECI ocupacional) e valores-$p$ ajustados para múltiplos desfechos.
+\item \textbf{Aprofundar o descasamento:} testar outros cortes de ``distante'' (mediana, quintil superior) e as agregações espaciais da Seção~\ref{sec:unidade}; medir a proximidade de habilidades a partir de quem transita entre ocupações, e não só da semelhança de estruturas; e testar a direção inversa --- se os migrantes levam capacidades das origens para os destinos, medindo o surgimento de vantagem comparativa em atividades nas quais as origens eram especializadas.
+\end{enumerate}
+
+% ============================================================================
+\begin{center}\large\bfseries Referências\end{center}
+\vspace{-0.4em}
+{\footnotesize
+\begin{list}{}{\setlength{\leftmargin}{1.4em}\setlength{\itemindent}{-1.4em}%
+  \setlength{\itemsep}{2.2pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}}
+\raggedright
+
+\item \textsc{Adão}, R.; \textsc{Kolesár}, M.; \textsc{Morales}, E. Shift-share designs: theory and inference. \textbf{Quarterly Journal of Economics}, v.~134, n.~4, p.~1949--2010, 2019.
+
+\item \textsc{Anderson}, T. W.; \textsc{Rubin}, H. Estimation of the parameters of a single equation in a complete system of stochastic equations. \textbf{Annals of Mathematical Statistics}, v.~20, n.~1, p.~46--63, 1949.
+
+\item \textsc{Borjas}, G. J. Assimilation, changes in cohort quality, and the earnings of immigrants. \textbf{Journal of Labor Economics}, v.~3, n.~4, p.~463--489, 1985.
+
+\item \textsc{Card}, D. Immigrant inflows, native outflows, and the local labor market impacts of higher immigration. \textbf{Journal of Labor Economics}, v.~19, n.~1, p.~22--64, 2001.
+
+\item \textsc{Dix-Carneiro}, R.; \textsc{Kovak}, B. K. Trade liberalization and regional dynamics. \textbf{American Economic Review}, v.~107, n.~10, p.~2908--2946, 2017.
+
+\item \textsc{Goldsmith-Pinkham}, P.; \textsc{Sorkin}, I.; \textsc{Swift}, H. Bartik instruments: what, when, why, and how. \textbf{American Economic Review}, v.~110, n.~8, p.~2586--2624, 2020.
+
+\item \textsc{Jaeger}, D. A.; \textsc{Ruist}, J.; \textsc{Stuhler}, J. \textbf{Shift-share instruments and the impact of immigration}. Cambridge, MA: NBER, 2018. (NBER Working Paper, n.~24285).
+
+\item \textsc{Mihaylov}, E.; \textsc{Tijdens}, K. \textbf{Measuring the routine and non-routine task content of 427 four-digit ISCO-08 occupations}. Amsterdam: Tinbergen Institute, 2019. (Discussion Paper, TI 2019-035/V).
+
+\item \textsc{Neffke}, F.; \textsc{Henning}, M. Skill relatedness and firm diversification. \textbf{Strategic Management Journal}, v.~34, n.~3, p.~297--316, 2013.
+
+\item \textsc{Sanderson}, E.; \textsc{Windmeijer}, F. A weak instrument $F$-test in linear IV models with multiple endogenous variables. \textbf{Journal of Econometrics}, v.~190, n.~2, p.~212--221, 2016.
+
+\end{list}
+}
+
+\end{document}

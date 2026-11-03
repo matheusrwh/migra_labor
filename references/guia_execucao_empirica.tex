@@ -1,0 +1,1249 @@
+% ============================================================================
+% Guia de execução do exercício empírico
+% Complemento ao mini-projeto "Descasamento de capacidades? Migração interna,
+% complexidade produtiva da origem e mercados de trabalho de destino no Brasil
+% (2010–2022)" — Economia do Trabalho (PPGEco/UFSC)
+% Compilar com pdfLaTeX (duas passagens) ou latexmk -pdf
+% ============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% --- Idioma e fontes ----------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{mathptmx}
+\usepackage[scaled=0.90]{helvet}
+\renewcommand{\ttdefault}{txtt}
+\usepackage{amsmath,amssymb}
+
+% --- Página -------------------------------------------------------------------
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.6cm,right=2.6cm]{geometry}
+\usepackage{microtype}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+\linespread{1.03}
+
+% --- Tabelas, figuras, caixas, listas e código --------------------------------
+\usepackage{booktabs,tabularx,array,multirow,xltabular,needspace}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=endash,justification=centering,skip=5pt}
+\captionsetup[table]{position=top}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{1}
+\setcounter{totalnumber}{3}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\usepackage{xcolor}
+\definecolor{cA}{RGB}{31,78,121}
+\definecolor{cB}{RGB}{176,74,52}
+\definecolor{codecol}{RGB}{22,62,120}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{listings}
+
+% --- Títulos de seção (formato do mini-projeto) -------------------------------
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.6ex plus .5ex minus .2ex}{0.7ex plus .2ex}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{1.2ex plus .4ex minus .2ex}{0.5ex plus .2ex}
+\setcounter{tocdepth}{2}
+
+% --- Links ---------------------------------------------------------------------
+\usepackage[colorlinks=true,linkcolor=codecol,citecolor=codecol,urlcolor=codecol,hypertexnames=false,
+  pdftitle={Guia de execução do exercício empírico},
+  pdfauthor={Matheus Souza da Rosa}]{hyperref}
+
+% --- Macros --------------------------------------------------------------------
+\newcommand{\vv}[1]{\textcolor{codecol}{\texttt{#1}}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ECI}{\mathrm{ECI}}
+\newcommand{\PCI}{\mathrm{PCI}}
+\newcommand{\per}[1]{\text{#1}}
+\newcommand{\fld}[1]{\textbf{#1.}~}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Caixa de cada regressão (ficha técnica)
+\newtcolorbox{ficha}[1]{breakable,enhanced,colback=cA!3,colframe=cA!60,
+  boxrule=0.5pt,arc=1.5pt,left=6pt,right=6pt,top=3pt,bottom=4pt,
+  fonttitle=\bfseries\small,colbacktitle=cA!82,coltitle=white,
+  title={#1},before skip=8pt,after skip=8pt,fontupper=\small}
+
+% Código
+\lstset{language=R,basicstyle=\ttfamily\scriptsize,columns=fullflexible,
+  keepspaces=true,breaklines=true,frame=single,rulecolor=\color{cA!35},
+  backgroundcolor=\color{cA!3},keywordstyle=\color{cA}\bfseries,
+  commentstyle=\color{black!55},stringstyle=\color{cB!85!black},
+  showstringspaces=false,xleftmargin=3pt,xrightmargin=3pt,
+  aboveskip=6pt,belowskip=6pt}
+
+\begin{document}
+
+% ============================================================================
+\begin{center}
+{\Large\bfseries Guia de execução do exercício empírico\par}
+\vspace{0.4em}
+{\large\itshape Descasamento de capacidades? Migração interna, complexidade produtiva\\
+da origem e mercados de trabalho de destino no Brasil (2010--2022)\par}
+\vspace{0.6em}
+Economia do Trabalho (PPGEco/UFSC)\\
+Matheus Souza da Rosa\\[3pt]
+{\small Documento complementar ao mini-projeto: expansão didática da Seção 4 (Estratégia econométrica)}
+\end{center}
+\vspace{0.2em}
+
+{\small\tableofcontents}
+
+% ============================================================================
+\section{Como usar este guia}
+
+Este guia converte a Seção 4 do mini-projeto num roteiro de execução. Para cada equação, ele detalha as variáveis que entram, de onde vêm nos microdados, por que entram e que referência sustenta a escolha. Para cada regressão, define o que se estima, o que observar no resultado e como esse resultado alimenta a etapa seguinte. As equações reproduzidas do mini-projeto mantêm a numeração original, com o prefixo P (de \eqref{P1} a \eqref{P9}); as equações auxiliares introduzidas aqui recebem numeração simples.
+
+\textbf{Percurso.} A Figura~\ref{fig:pipeline} resume o fluxo de trabalho. A Etapa~0 (Seção~\ref{sec:e0}) organiza o projeto e lê os microdados; a Etapa~1 (Seção~\ref{sec:e1}) harmoniza as bases individuais; a Etapa~2 (Seção~\ref{sec:e2}) constrói os blocos de que as regressões dependem~--- matrizes origem--destino, complexidade, choques, \emph{proxy} de transferências, desfechos e instrumentos. As Seções~\ref{sec:A} e~\ref{sec:B} descrevem, regressão a regressão, os Blocos A e B; a Seção~\ref{sec:inf} reúne inferência, diagnósticos e robustez; a Seção~\ref{sec:con} mostra como os resultados se encadeiam e como lê-los em conjunto; as Seções~\ref{sec:prod} e~\ref{sec:arm} trazem produtos, cronograma, armadilhas e o \emph{checklist} final. Os apêndices trazem pseudocódigo em R e ferramentas para R e Stata.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  bx/.style={draw=cA!70,fill=cA!7,rounded corners=2pt,align=center,inner sep=3pt,minimum height=7mm},
+  hd/.style={draw=cB!70,fill=cB!10,rounded corners=2pt,align=center,inner sep=3pt,minimum height=7mm},
+  ar/.style={-{Latex[length=1.5mm]},semithick,cA!75}]
+  \node[hd,text width=3.4cm] (d10) at (4.2,0) {\textbf{CD 2010}\\microdados públicos};
+  \node[hd,text width=3.4cm] (d22) at (11.3,0) {\textbf{CD 2022}\\acesso controlado};
+  \node[bx,text width=12.9cm] (e0) at (7.75,-1.25) {\textbf{Etapa 0} · organização, leitura e validações (Seção~\ref{sec:e0})};
+  \node[bx,text width=12.9cm] (e1) at (7.75,-2.3) {\textbf{Etapa 1} · harmonização individual: geografia, status migratório, trabalho e renda (Seção~\ref{sec:e1})};
+  \node[font=\scriptsize\itshape,text=cA] at (7.75,-3.05) {Etapa 2 · blocos de construção (Seção~\ref{sec:e2})};
+  \node[bx,text width=2.5cm] (od) at (1.55,-3.85) {Matrizes O--D\\(quatro janelas)};
+  \node[bx,text width=2.5cm] (eci) at (4.65,-3.85) {ECI, PCI e $D_{od}$\\(2010)};
+  \node[bx,text width=2.5cm] (ch) at (7.75,-3.85) {Choques\\$B_d$, $B_o$, $J_o$};
+  \node[bx,text width=2.5cm] (tf) at (10.85,-3.85) {\emph{Proxy} TF\\(validada em 2010)};
+  \node[bx,text width=2.5cm] (dy) at (13.95,-3.85) {Desfechos\\$\Delta y_d$ e $y_{idt}$};
+  \node[bx,text width=6.5cm] (iv) at (4.65,-5.05) {Instrumentos: $Z$ (Card) · $\check Z^{\mathrm{exp}}$ (expulsão prevista, recentrado) · $\tilde Z$ (defasado)};
+  \node[hd,text width=4.3cm] (A) at (4.65,-6.55) {\textbf{Bloco A} · regressões A0--A8\\efeitos sobre os destinos (Seção~\ref{sec:A})};
+  \node[hd,text width=4.3cm] (B) at (12.0,-6.55) {\textbf{Bloco B} · regressões B1--B7\\inserção dos migrantes (Seção~\ref{sec:B})};
+  \node[bx,text width=4.3cm] (dg) at (4.65,-7.85) {Inferência, diagnósticos\\e robustez (Seção~\ref{sec:inf})};
+  \node[bx,text width=4.3cm] (lc) at (12.0,-7.85) {Ponte (B7) e leitura conjunta\\(Seção~\ref{sec:con})};
+  \node[hd,text width=10.6cm] (pr) at (8.3,-9.1) {\textbf{Produtos} · tabelas e figuras do artigo (Seção~\ref{sec:prod})};
+  \draw[ar] (d10) -- (d10 |- e0.north);
+  \draw[ar] (d22) -- (d22 |- e0.north);
+  \draw[ar] (e0) -- (e1);
+  \foreach \n in {od,eci,ch,tf,dy} \draw[ar] (\n |- e1.south) -- (\n.north);
+  \foreach \n in {od,eci,ch} \draw[ar] (\n.south) -- (\n.south |- iv.north);
+  \draw[ar] (iv) -- (A);
+  \draw[semithick,cA!75] (dy.south) -- (13.95,-5.75);
+  \draw[ar] (13.95,-5.75) -| (6.45,-6.08);
+  \draw[ar] (13.95,-5.75) -- (13.95,-6.08);
+  \draw[ar] (tf.south) -- (10.85,-6.08);
+  \draw[ar] (A) -- (dg);
+  \draw[ar] (B) -- (lc);
+  \draw[{Latex[length=1.5mm]}-{Latex[length=1.5mm]},semithick,dashed,cB!80] (A.east) -- (B.west)
+    node[midway,above,font=\tiny\itshape,text=cB!90!black] {leitura conjunta};
+  \draw[ar] (dg.south) -- (dg.south |- pr.north);
+  \draw[ar] (lc.south) -- (lc.south |- pr.north);
+\end{tikzpicture}
+\caption{Fluxo de execução do exercício empírico}
+\label{fig:pipeline}
+\end{figure}
+
+\textbf{Cinco regras de execução.} (i) \emph{Pré-determinação}: \emph{shares}, controles, classificação das origens e medidas de complexidade são medidos em 2010 ou em janelas anteriores ao tratamento; do lado direito das equações, só o tratamento e os choques pertencem ao período 2010--22. (ii) \emph{Coerência}: a mesma partição espacial, a mesma faixa etária (18 a 64 anos) e os mesmos pesos em todas as etapas; primeiro e segundo estágios com exatamente os mesmos controles. (iii) \emph{Plano antes dos resultados}: desfechos primários, especificação principal e regras de decisão (Seção~\ref{sec:con}) são fixados antes da primeira estimação, como num plano de pré-análise (Christensen e Miguel, 2018). (iv) \emph{Diário de decisões}: toda escolha não prevista aqui~--- um código ambíguo, um limiar~--- é registrada com data, motivo e alternativa descartada. (v) \emph{Comece por 2010}: complexidade, \emph{shares}, instrumentos defasados e a validação da \emph{proxy} de transferências dependem só do Censo de 2010 e podem ser construídos enquanto o acesso controlado de 2022 é processado.
+
+\textbf{Desfechos primários.} Para conter o problema de múltiplas comparações (Seção~\ref{subsec:mult}), quatro desfechos são declarados primários: \emph{formalidade}, \emph{rendimento do trabalho ajustado por composição}, \emph{taxa de ocupação} e \emph{proxy de transferências} (TF). Desocupação, conta própria informal, ocupações elementares, pobreza, emigração dos residentes e sofisticação produtiva são secundários ou de mecanismo.
+
+\textbf{O que muda em relação ao mini-projeto.} Quatro refinamentos, todos justificados adiante: (a) mudanças dentro da mesma microrregião deixam de contar como migração na definição de residentes estabelecidos (Seção~\ref{subsec:status}); (b) a exposição total às origens, $W^k_d$, entra como controle (Borusyak, Hull e Jaravel, 2022); (c) o nível inicial do desfecho passa dos controles principais para a robustez; (d) no Bloco B, os grupos de migrantes passam a ser definidos pela última etapa, coerente com o tratamento do Bloco A, e a data fixa vira robustez.
+
+% ============================================================================
+\section{Notação e convenções}
+
+\begin{table}[!htbp]
+\centering
+\caption{Notação}\label{tab:notacao}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}L{2.9cm}YL{5.2cm}@{}}
+\toprule
+\textbf{Símbolo} & \textbf{Significado} & \textbf{Construção ou fonte} \\
+\midrule
+$i$, $t$ & indivíduo; censo, $t\in\{2010,2022\}$ & --- \\
+$d$, $o$, $r$ & microrregião de destino, de origem e genérica & 558 microrregiões compatibilizadas \\
+$u(d)$, $g(o)$ & UF do destino; Grande Região da origem & \vv{V0001}, \vv{P0020} \\
+$j$ & atividade (CNAE-Domiciliar 2.0) & \vv{V6471}; \vv{P0980} \\
+$k\in\{L,H\}$; $\mathcal O_k$ & grupo de complexidade da origem; conjunto de origens do grupo & tercil inferior do $\ECI_o$ de 2010 ($L$) e demais ($H$) \\
+$\omega_i$ & peso amostral & \vv{V0010}; \vv{P0111} \\
+$\tau$ & janela de chegada & 00--05, 05--10, 12--22, 17--22 (Tabela~\ref{tab:janelas}) \\
+$M^\tau_{od}$ & fluxo ponderado de 18 a 64 anos de $o$ para $d$ na janela $\tau$ & eq.~\eqref{eq:fluxo} \\
+$P^{2010}_d$; $\tilde P^{2005}_d$ & população de 18 a 64 anos em 2010; população de 2005 reconstruída & \vv{V6036}, \vv{V0010}; \vv{V6264} \\
+$m^k_d$; $\tilde m^k_d$ & influxo do grupo $k$ em 2012--22; em 2005--10 & \eqref{P3}; \eqref{P8} \\
+$s^\tau_{od}$ & participação de $d$ entre os emigrantes de $o$ na janela $\tau$ & \eqref{P5} \\
+$O^\tau_o$; $O^\tau_{o,-d}$ & saídas de $o$; saídas exceto para $d$ & \eqref{P5} \\
+$w_{od}$; $g_o$; $W^k_d$ & peso de exposição; taxa de saída da origem; exposição total ao grupo $k$ & eq.~\eqref{eq:exposicao} \\
+$Z^k_d$; $\check Z^{k,\mathrm{exp}}_d$; $\tilde Z^k_d$ & instrumentos de Card, de expulsão prevista (recentrado) e defasado & \eqref{P5}, eqs.~\eqref{eq:zexp}--\eqref{eq:recentra}, \eqref{P8} \\
+$\ECI_r$; $\PCI_j$; $D_{od}$; $S_d$ & complexidade da região; da atividade; distância de capacidades; sofisticação & \eqref{P2}, eqs.~\eqref{eq:rca}--\eqref{eq:dist} \\
+$B_r$; $J_o$ & choque de demanda previsto; pressão demográfica & eqs.~\eqref{eq:bartik}--\eqref{eq:jo} \\
+$\mathrm{OF}_i$; $\mathrm{TF}_i$ & valor de outras fontes; \emph{proxy} de transferências & \eqref{P1} \\
+$\Delta y_d$; $y_{idt}$ & desfecho regional (variação 2010--22); desfecho individual & Seção~\ref{subsec:desf} \\
+$\mathbf x_d$; $\mathbf w_{it}$ & controles regionais; controles individuais & Tabelas~\ref{tab:fichaA} e~\ref{tab:fichaB} \\
+$\alpha_{u(d)}$; $\mu_{dt}$ & efeitos fixos de UF; de microrregião $\times$ censo & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+As variáveis dos microdados aparecem em \vv{azul monoespaçado}. Faixas como “18--64” incluem os extremos. Os valores monetários de 2010 são convertidos a preços de julho de 2022 (Seção~\ref{subsec:defl}); limiares de programas sociais são aplicados em valores nominais do próprio ano.
+
+% ============================================================================
+\section{Etapa 0: organização do projeto e leitura dos microdados}\label{sec:e0}
+
+\subsection{Estrutura de pastas e scripts}
+
+Um projeto reprodutível separa dados brutos (nunca alterados), intermediários e finais, e executa tudo a partir de um script mestre que chama os demais em ordem.
+
+{\small
+\begin{verbatim}
+projeto/
+  dados/brutos/      microdados CD2010 (por UF) e CD2022 (acesso controlado)
+  dados/aux/         correspondencias municipio-AMC-microrregiao, INPC, parametros
+  dados/intermed/    bases harmonizadas (parquet), matrizes O-D, ECI, choques
+  dados/final/       base do Bloco A (uma linha por d) e do Bloco B (pessoas)
+  codigo/            scripts 00 a 16 (Tabela 2) e mestre.R
+  resultados/        tabelas, figuras e logs
+  diario_decisoes.md
+\end{verbatim}
+}
+
+\begin{table}[!htbp]
+\centering
+\caption{Scripts, entradas e saídas}\label{tab:scripts}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}YL{2.9cm}L{3.0cm}@{}}
+\toprule
+\textbf{Script} & \textbf{Função} & \textbf{Entrada} & \textbf{Saída} \\
+\midrule
+\texttt{00\_config} & caminhos, parâmetros (Tabela~\ref{tab:param}) e sementes & --- & --- \\
+\texttt{01\_ler\_2010} & lê pessoas e domicílios de 2010 e seleciona variáveis & brutos 2010 & \texttt{p10} \\
+\texttt{02\_ler\_2022} & lê pessoas, domicílios e famílias de 2022 & brutos 2022 & \texttt{p22} \\
+\texttt{03\_geografia} & correspondência município $\to$ AMC $\to$ microrregião & recortes do IBGE & \texttt{xw\_mun} \\
+\texttt{04\_harmonizar} & variáveis derivadas (Tabela~\ref{tab:receitas}) & \texttt{p10}, \texttt{p22}, \texttt{xw\_mun} & \texttt{h10}, \texttt{h22} \\
+\texttt{05\_fluxos} & matrizes O--D das quatro janelas & \texttt{h10}, \texttt{h22} & \texttt{f0005} \dots{} \texttt{f1722} \\
+\texttt{06\_complexidade} & RCA, ECI, PCI, $D_{od}$ e tercis & \texttt{h10} & \texttt{eci}, \texttt{pci}, \texttt{dist} \\
+\texttt{07\_choques} & $B_d$, $B_o$ e $J_o$ & \texttt{h10}, \texttt{h22} & \texttt{choques} \\
+\texttt{08\_proxy\_tf} & validação em 2010 e aplicação em 2022 & \texttt{h10}, \texttt{h22} & \texttt{tf} \\
+\texttt{09\_desfechos} & $\Delta y_d$ brutos e ajustados & \texttt{h10}, \texttt{h22} & \texttt{desf\_d} \\
+\texttt{10\_instrumentos} & $Z$, $\check Z^{\mathrm{exp}}$, $\tilde Z$, $W_d$ e permutações & 05 a 07 & \texttt{inst\_d} \\
+\texttt{11\_blocoA} & regressões A0--A8 & \texttt{dados/final} & tabelas T1--T6 \\
+\texttt{12\_diagnosticos} & Rotemberg, choques, AKM e randomização & 10, 11 & apêndice \\
+\texttt{13\_blocoB} & regressões B1--B4 & \texttt{h10}, \texttt{h22}, 06, 08 & tabela T7 \\
+\texttt{14\_selecao\_retorno} & regressões B5--B6 & \texttt{h10}, \texttt{h22} & tabela T8 \\
+\texttt{15\_ponte} & regressão B7 & \texttt{h10}, \texttt{h22} & tabela T9 \\
+\texttt{16\_robustez} & grade da Seção~\ref{subsec:rob} & todos & apêndice \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Leitura}
+
+\textbf{2010.} Os microdados públicos vêm em arquivos por UF, com registros de domicílios e de pessoas descritos num \emph{layout} de posições. Três cuidados: (i) ler códigos geográficos e de migração como texto, preservando zeros à esquerda; (ii) conferir no \emph{layout} as casas decimais implícitas dos pesos e dos rendimentos; (iii) a chave domicílio--pessoa é a variável de controle do \emph{layout} (\vv{V0300}), que não consta do dicionário anexado ao mini-projeto. Ler só as variáveis das Tabelas 1 e 2 do mini-projeto reduz o volume; salvar em formato colunar (parquet) acelera as etapas seguintes.
+
+\textbf{2022.} No acesso controlado, os arquivos de pessoas, domicílios, famílias e mortalidade vêm em CSV ou em formato posicional (IBGE, 2026). As chaves são \vv{P0100} (igual a \vv{D0100}) para o domicílio, \vv{P0101} para a pessoa e \vv{P0115} (igual a \vv{F0101}) para a família. O peso é \vv{P0111}; usar por engano \vv{P0110} (público) ou \vv{P0112} (restrito) altera as expansões. A renda domiciliar per capita (\vv{D0360}) está no arquivo de domicílios e exige a junção pela chave.
+
+\subsection{Validações de leitura}
+
+Antes de qualquer construção: (i) população total e por UF, ponderada, contra as tabulações oficiais da amostra; (ii) número de registros por UF contra a documentação; (iii) proporção de brancos e de códigos “não sabe” e “ignorado” nas variáveis de migração; (iv) distribuição dos pesos (mínimo, máximo e soma por área de ponderação). Divergências nesta etapa quase sempre indicam erro de \emph{layout} ou de tipo de variável.
+
+% ============================================================================
+\section{Etapa 1: harmonização das bases individuais}\label{sec:e1}
+
+\subsection{Populações e amostras}
+
+Três recortes são usados: (a) a \emph{população total}, para normalizações, para $J_o$ e para a população de 2005 reconstruída; (b) a \emph{amostra de trabalho}, pessoas de 18 a 64 anos, para desfechos, fluxos e complexidade; e (c) a \emph{amostra do Bloco B}, a amostra de trabalho restrita a residentes estabelecidos e migrantes internos recentes. Moradores de domicílios coletivos (2010: \vv{V4001}\,=\,6, no registro de domicílios; 2022: \vv{P0130}\,=\,6) ficam na amostra principal e saem num teste de robustez, porque alojamentos de trabalhadores concentram migrantes recentes.
+
+\subsection{Geografia e compatibilização}
+
+(1) \emph{Código municipal de 7 dígitos}: em 2010, a UF (\vv{V0001}) concatenada ao município (\vv{V0002}); em 2022, \vv{P0080}. Os municípios dos quesitos de migração (\vv{V6254}, \vv{V6264}; \vv{P0500}, \vv{P0580}, \vv{P0620}) seguem as tabelas de codificação de cada censo: verificar se trazem 7 dígitos ou se precisam ser combinados com a UF correspondente (\vv{V6252}, \vv{V6262}; \vv{P0570}, \vv{P0610}; o dicionário de 2022 grafa “P570”, a conferir no \emph{layout}). (2) \emph{Áreas mínimas comparáveis}: os cinco municípios instalados em 2013~--- Mojuí dos Campos (PA), Balneário Rincão e Pescaria Brava (SC), Pinto Bandeira (RS) e Paraíso das Águas (MS)~--- são reagregados aos municípios de que foram desmembrados (Ehrl, 2017); Paraíso das Águas resulta do desmembramento de mais de um município e deve ser atribuído a uma única microrregião, com registro no diário. (3) \emph{Microrregião}: aplicar a mesma correspondência município $\to$ microrregião aos dois censos, inclusive aos códigos de origem, a partir do arquivo de recortes territoriais de 2022 (\texttt{Municipios\_BR\_Recortes\_Territoriais\_2022.xlsx}); conferir \vv{V1003} de 2010 contra ela. Microrregiões são a unidade usual de mercado de trabalho local no Brasil (Costa, Garred e Pessoa, 2016; Dix-Carneiro e Kovak, 2017). (4) Regiões geográficas imediatas (IBGE, 2017) e arranjos populacionais (IBGE, 2016) entram apenas na robustez.
+
+\subsection{Status migratório}\label{subsec:status}
+
+Toda pessoa da amostra de trabalho recebe exatamente um status:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+\item \emph{Migrante interno recente}: chegou ao município há menos de dez anos (\vv{V0624}\,$\le$\,9; \vv{P0550}\,$\le$\,9) vindo de município de \emph{outra} microrregião (\vv{V6254}; \vv{P0580}). Recebe o grupo $k$ da origem, a janela de chegada e uma marca de retorno quando é natural do município (2010: \vv{V0618}\,=\,2; 2022: \vv{P0480}\,=\,1 e \vv{P0530}\,=\,1).
+\item \emph{Migrante internacional recente}: residência anterior no exterior (\vv{V0625}\,=\,2; \vv{P0560}\,=\,2).
+\item \emph{Origem desconhecida}: chegou há menos de dez anos, mas o município anterior é “não sabe” ou “ignorado”. Fica fora dos fluxos e dentro dos totais; reportar sua participação por UF.
+\item \emph{Residente estabelecido}: todos os demais~--- naturais que nunca moraram fora (\vv{V0618}\,=\,1; \vv{P0480}\,=\,1 e \vv{P0530}\,=\,2), residentes há dez anos ou mais e quem chegou há menos de dez anos de município da \emph{mesma} microrregião. Este último caso refina a definição do mini-projeto: uma mudança dentro da microrregião não altera o mercado de trabalho da pessoa.
+\end{enumerate}
+Para a robustez, define-se em paralelo o status pela data fixa: migrante quem vivia, cinco anos antes, em outra microrregião (\vv{V6264}; \vv{P0620}).
+
+\subsection{Receitas das variáveis derivadas}
+
+A Tabela~\ref{tab:receitas} dá a receita de cada variável derivada nos dois censos. Ela é a especificação do script \texttt{04\_harmonizar}.
+
+\begingroup\footnotesize\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\textwidth}{@{}L{2.75cm}YYL{3.1cm}@{}}
+\caption{Receitas das variáveis derivadas}\label{tab:receitas}\\
+\toprule
+\textbf{Variável} & \textbf{CD 2010} & \textbf{CD 2022} & \textbf{Nota} \\
+\midrule
+\endfirsthead
+\caption[]{Receitas das variáveis derivadas (continuação)}\\
+\toprule
+\textbf{Variável} & \textbf{CD 2010} & \textbf{CD 2022} & \textbf{Nota} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{4}{@{}l}{\textit{Identificação e geografia}}\\
+\texttt{peso} & \vv{V0010} & \vv{P0111} & conferir decimais \\
+\texttt{mun\_res} & \vv{V0001} + \vv{V0002} & \vv{P0080} & texto, 7 dígitos \\
+\texttt{d} & microrregião de \texttt{mun\_res} & idem & correspondência única \\
+\texttt{urbano} & \vv{V1006}\,=\,1 & \vv{P0140}\,=\,1 & --- \\
+\texttt{coletivo} & \vv{V4001}\,=\,6 (domicílios) & \vv{P0130}\,=\,6 & robustez \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textit{Migração}}\\
+\texttt{natural\_fixo} & \vv{V0618}\,=\,1 & \vv{P0480}\,=\,1 e \vv{P0530}\,=\,2 & nunca morou fora \\
+\texttt{retornado} & \vv{V0618}\,=\,2 & \vv{P0480}\,=\,1 e \vv{P0530}\,=\,1 & --- \\
+\texttt{anos\_mun} & \vv{V0624} & \vv{P0550} & tempo desde a chegada \\
+\texttt{mun\_ant} & \vv{V6254} se \vv{V0625}\,=\,1 & \vv{P0580} se \vv{P0560}\,=\,1 & especiais $\to$ ausente \\
+\texttt{mun\_5anos} & \vv{V6264} se \vv{V0626}\,=\,1; senão \texttt{mun\_res} & \vv{P0620} se \vv{P0600}\,=\,2; senão \texttt{mun\_res} & só 5 anos ou mais de idade \\
+\texttt{intern\_rec} & \vv{V0625}\,=\,2 & \vv{P0560}\,=\,2 & controle \\
+\texttt{migr\_rec} & \texttt{anos\_mun}\,$\le$\,9 e micro(\texttt{mun\_ant})\,$\neq$\,\texttt{d} & idem & Seção~\ref{subsec:status} \\
+\texttt{estab} & demais casos & idem & Seção~\ref{subsec:status} \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textit{Trabalho}}\\
+\texttt{ocupado} & \vv{V6920}\,=\,1 & \vv{P0960}\,=\,1 & sobre a população \\
+\texttt{forca\_trab} & \vv{V6900}\,=\,1 & \vv{P0930}\,=\,1 & --- \\
+\texttt{desocupado} & \vv{V6910}\,=\,2 & \vv{P0950}\,=\,0 & sobre a força de trabalho \\
+\texttt{formal} & \vv{V6930}\,$\in\{1,2\}$ ou \vv{V0650}\,=\,1 & \vv{P1020}\,$\in\{1,3,5,7\}$ ou \vv{P0940}\,=\,1 & entre ocupados \\
+\texttt{cp\_informal} & \vv{V6930}\,=\,4 e \vv{V0650}\,=\,3 & \vv{P1020}\,=\,9 e \vv{P0940}\,=\,0 & entre ocupados \\
+\texttt{rend\_trab} & \vv{V6525} $\times$ fator INPC & \vv{P1080} & preços de jul./2022 \\
+\texttt{cod\_ocup} & \vv{V6461} & \vv{P0970} & COD, 4 dígitos \\
+\texttt{gg\_ocup} & 1º dígito de \vv{V6461} & \vv{P1040} & 9\,=\,elementar \\
+\texttt{ativ} & \vv{V6471} & \vv{P0980} & divisão\,=\,2 dígitos \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textit{Renda e transferências}}\\
+\texttt{OF} & \vv{V6591} & \vv{P1100} & valor de outras fontes \\
+\texttt{BF} & \vv{V0657}\,=\,1 & --- & só 2010 (validação) \\
+\texttt{ypc\_dom} & \vv{V6531} & \vv{D0360} (via \vv{P0100}\,=\,\vv{D0100}) & real; pobreza e TF \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textit{Controles individuais}}\\
+\texttt{idade} & \vv{V6036} & \vv{P0181} & --- \\
+\texttt{educ5} & \vv{V6400} & \vv{P0770} & 5 (não determinado) $\to$ ausente \\
+\texttt{mulher} & \vv{V0601}\,=\,2 & \vv{P0160}\,=\,2 & --- \\
+\texttt{raca} & \vv{V0606} & \vv{P0210} & 9 $\to$ ausente \\
+\texttt{cond\_dom} & \vv{V0502} & \vv{P0170} & responsável; cônjuge; filho; outro \\
+\end{xltabular}
+\endgroup
+
+\subsection{Deflação e parâmetros monetários}\label{subsec:defl}
+
+Os rendimentos de 2010 são levados a preços de julho de 2022 pela razão entre os números-índice do INPC de julho de 2022 e de julho de 2010, seguindo a prática de usar o INPC para rendimentos de pesquisas domiciliares do IBGE (Corseuil e Foguel, 2002). A Tabela~\ref{tab:param} reúne os parâmetros que entram em limiares; todos ficam em \texttt{00\_config}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Parâmetros monetários}\label{tab:param}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}YYL{2.9cm}@{}}
+\toprule
+\textbf{Parâmetro} & \textbf{2010} & \textbf{2022} & \textbf{Uso} \\
+\midrule
+Mês de referência dos rendimentos & julho & julho & deflação \\
+Salário mínimo & R\$\,510 & R\$\,1.212 & teto de OF na TF \\
+Linhas do programa (extrema pobreza; pobreza), per capita & R\$\,70; R\$\,140 (Bolsa Família, Decreto nº 6.917/2009) & R\$\,105; R\$\,210 (Auxílio Brasil) & filtro $z_t$ da TF \\
+Benefícios & básico R\$\,68; variável R\$\,22 (até 3); jovem R\$\,33 (até 2); máximo R\$\,200 & piso de R\$\,400 por família & calibração da TF \\
+Linha de pobreza do desfecho & meio salário mínimo de 2010 (R\$\,255) & mesmo valor real & pobreza \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Etapa 2: blocos de construção}\label{sec:e2}
+
+\subsection{Matrizes origem--destino}
+
+Todos os fluxos seguem a mesma definição:
+\begin{equation}\label{eq:fluxo}
+M^\tau_{od}=\sum_i\omega_i\,\ind[\,d(i)=d\,]\,\ind[\,o(i)=o\,]\,\ind[\,\text{chegada}_i\in\tau\,]\,\ind[\,18\le\text{idade}_i\le64\,],\qquad o\neq d,
+\end{equation}
+em que $d(i)$ é a microrregião de residência na data do censo e $o(i)$, a de origem na janela. A Tabela~\ref{tab:janelas} define as quatro janelas.
+
+\begin{table}[!htbp]
+\centering
+\caption{Janelas de fluxo}\label{tab:janelas}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}L{1.4cm}L{1.2cm}L{3.1cm}L{3.4cm}Y@{}}
+\toprule
+\textbf{Janela} & \textbf{Censo} & \textbf{Origem} & \textbf{Filtro de chegada} & \textbf{Uso} \\
+\midrule
+00--05 & 2010 & \vv{V6254} (última etapa) & \vv{V0624} entre 5 e 9 & \emph{shares} defasados $s^{\,\per{00--05}}_{od}$, em \eqref{P8} \\
+05--10 & 2010 & \vv{V6264} (data fixa) & residência em 31/07/2005 em outra microrregião & \emph{shares} $s^{\,\per{05--10}}_{od}$, em \eqref{P5}; influxo defasado $\tilde m^k_d$; \emph{shift} defasado \\
+12--22 & 2022 & \vv{P0580} (última etapa) & \vv{P0550}\,$\le$\,9 & tratamento $m^k_d$, em \eqref{P3}; \emph{shift} $O^{\,\per{12--22}}_o$, em \eqref{P5} \\
+17--22 & 2022 & \vv{P0620} (data fixa) & \vv{P0600}\,=\,2 & robustez do tratamento \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Passo a passo.} (1) Atribuir $d$ e $o$ pela correspondência da Seção~4.2. (2) Excluir origem desconhecida, origem no exterior e $o=d$. (3) Somar os pesos por par $(o,d)$ e guardar a matriz em formato longo $(o,d,M)$, com o número de observações não ponderadas por par. (4) Calcular entradas $M^\tau_{\cdot d}$ e saídas $M^\tau_{o\cdot}$. \textbf{Checagens:} totais interestaduais da data fixa contra as tabelas de migração publicadas pelo IBGE; participação de origens desconhecidas por UF; os maiores corredores devem ser os conhecidos; pares com poucas observações não ponderadas são ruidosos e sensíveis ao controle de confidencialidade do acesso controlado.
+
+\subsection{Complexidade produtiva: ECI, PCI e distância de capacidades}
+
+\textbf{Passo 1~--- matriz de emprego.} $E_{rj}$ soma os pesos dos ocupados de 18 a 64 anos em 2010 por microrregião $r$ e atividade $j$ (\vv{V6471}). Versão principal: todas as atividades, exceto as mal definidas e os serviços domésticos; robustez: apenas atividades transacionáveis (agropecuária, indústrias extrativas e de transformação). Usar a classe de 5 dígitos com um mínimo nacional de ocupados, a calibrar; agregar a grupos de 3 dígitos como robustez.
+
+\textbf{Passo 2~--- vantagem comparativa revelada} (Balassa, 1965):
+\begin{equation}\label{eq:rca}
+\mathrm{RCA}_{rj}=\frac{E_{rj}\big/\sum_{j'}E_{rj'}}{\sum_{r'}E_{r'j}\big/\sum_{r',j'}E_{r'j'}},\qquad M_{rj}=\ind[\mathrm{RCA}_{rj}\ge1].
+\end{equation}
+
+\textbf{Passo 3~--- ECI.} Com a diversidade $k_{r,0}=\sum_jM_{rj}$ e a ubiquidade $k_{j,0}=\sum_rM_{rj}$ (removendo linhas e colunas nulas), o ECI é o autovetor associado ao segundo maior autovalor da matriz de \eqref{P2}; o maior autovalor é igual a 1 e não traz informação (Hausmann \emph{et al.}, 2014):
+\begin{equation}\tag{P2}\label{P2}
+\tilde M_{rr'}=\sum_j\frac{M_{rj}\,M_{r'j}}{k_{r,0}\,k_{j,0}},\qquad\ECI_r=\frac{K_r-\bar K}{\mathrm{dp}(K)}.
+\end{equation}
+Mealy, Farmer e Teytelboym (2019) mostram que esse autovetor ordena as regiões pela similaridade de suas cestas produtivas~--- uma leitura útil para interpretar o índice. O sinal do autovetor é arbitrário: normalizá-lo para que o ECI se correlacione positivamente com a diversidade.
+
+\textbf{Passo 4~--- PCI.} Simetricamente, para as atividades:
+\begin{equation}\label{eq:pci}
+\tilde N_{jj'}=\sum_r\frac{M_{rj}\,M_{rj'}}{k_{j,0}\,k_{r,0}},\qquad\PCI_j=\frac{Q_j-\bar Q}{\mathrm{dp}(Q)},
+\end{equation}
+com $Q$ o autovetor do segundo maior autovalor e o sinal normalizado para que o PCI se correlacione negativamente com a ubiquidade.
+
+\textbf{Passo 5~--- grupos de origem.} Tercis do $\ECI$ de 2010 ponderados pela população; $\mathcal O_L$ é o tercil inferior e $\mathcal O_H$, os demais.
+
+\textbf{Passo 6~--- distância de capacidades.} Com $\omega_{rj}$ a participação da divisão $j$ no emprego de $r$ em 2010, a distância é o complemento da proximidade de cosseno (Jaffe, 1986), que operacionaliza a proximidade de habilidades entre estruturas (Neffke e Henning, 2013):
+\begin{equation}\label{eq:dist}
+D_{od}=1-\frac{\sum_j\omega_{oj}\,\omega_{dj}}{\sqrt{\sum_j\omega^2_{oj}}\,\sqrt{\sum_j\omega^2_{dj}}}.
+\end{equation}
+
+\textbf{Passo 7~--- sofisticação do destino.} $S^t_d=\sum_j\omega^t_{dj}\,\PCI^{2010}_j$, com o PCI fixo em 2010, para que a variação $\Delta S_d$ reflita mudança de composição e não renormalização do índice.
+
+\textbf{Checagens.} O ECI deve se correlacionar positivamente com a renda per capita; a ordenação deve ser estável entre níveis de agregação (correlação de Spearman entre versões); o ECI ocupacional (\vv{V6461}) deve se correlacionar com o setorial; o mapa deve ser plausível.
+
+\subsection{Choques de demanda e de expulsão}
+
+\textbf{Choque de demanda previsto} (Bartik, 1991; Blanchard e Katz, 1992), calculado para destinos e origens:
+\begin{equation}\label{eq:bartik}
+B_r=\sum_j\omega^{2010}_{rj}\,g^{\,\per{10--22}}_{j,-g(r)},\qquad g^{\,\per{10--22}}_{j,-g}=\frac{E^{2022}_{j,-g}-E^{2010}_{j,-g}}{E^{2010}_{j,-g}},
+\end{equation}
+em que $E_{j,-g}$ é o emprego de 18 a 64 anos na divisão $j$ fora da Grande Região $g$ (\emph{leave-region-out}). Usar divisões CNAE (2 dígitos) reduz o ruído. $B_d$ entra nos controles do Bloco A; $B_o$ alimenta \eqref{P7}. A construção e a interpretação seguem Goldsmith-Pinkham, Sorkin e Swift (2020).
+
+\textbf{Pressão demográfica} (Hanson e McIntosh, 2010):
+\begin{equation}\label{eq:jo}
+J_o=\frac{P^{2010}_{o,\,15\text{--}24}}{P^{2010}_{o,\,15\text{--}64}},
+\end{equation}
+calculada com \vv{V6036} e \vv{V0010}. Coortes jovens maiores elevam a oferta local de trabalho no período e, com ela, a propensão a emigrar. Como $J_o$ se correlaciona com a transição demográfica e, portanto, com o desenvolvimento, a exposição a origens de alta pressão não é aleatória~--- daí a recentralização da Seção~\ref{subsec:inst}.
+
+\subsection{\texorpdfstring{\emph{Proxy}}{Proxy} de transferências focalizadas}
+
+A regra do mini-projeto é
+\begin{equation}\tag{P1}\label{P1}
+\mathrm{TF}_i=\ind\!\left[\,0<\mathrm{OF}_i<\mathrm{SM}_t\,\right]\cdot\ind\!\left[\,\tilde y_{h(i)}\le z_t\,\right].
+\end{equation}
+\textbf{Passo 1 (2010).} Para cada domicílio $h$: $\mathrm{BF}_h=\max_{i\in h}\ind[\vv{V0657}_i=1]$ e $\mathrm{TF}_h=\max_{i\in h}\mathrm{TF}_i$, com $\tilde y_h$ a renda domiciliar per capita líquida das outras fontes. \textbf{Passo 2~--- calibração.} Em grade, teto de $\mathrm{OF}\in\{$R\$\,200 (benefício máximo); R\$\,510 (1 SM)$\}$ e linha $z\in\{$R\$\,140 (linha do programa); R\$\,255 (meio SM)$\}$; escolher o par que maximiza o índice de Youden, $J=\text{sensibilidade}+\text{especificidade}-1$ (Youden, 1950), no nível do domicílio. \textbf{Passo 3~--- validação regional.} Correlação entre as participações microrregionais de domicílios com BF e com TF e razão entre os totais. \textbf{Passo 4~--- transporte para 2022.} Aplicar a regra escolhida com os parâmetros de 2022 (Tabela~\ref{tab:param}): teto de 1 SM (R\$\,1.212); linha do programa (R\$\,210) ou meio SM (R\$\,606), conforme a regra vencedora. \textbf{Passo 5 (opcional).} Comparar o total de famílias com TF em 2022 ao total administrativo de famílias beneficiárias em julho de 2022. O método segue a lógica dos “valores típicos” de Souza, Osorio e Soares (2011). Se a validação falhar, a TF sai dos desfechos primários (regra de decisão na Tabela~\ref{tab:regras}).
+
+\subsection{Desfechos no nível da microrregião}\label{subsec:desf}
+
+\textbf{Versão bruta.} Média ponderada do desfecho entre os residentes estabelecidos de 18 a 64 anos em $d$ no censo $t$; $\Delta y_d=\bar y_{d,2022}-\bar y_{d,2010}$.
+
+\textbf{Versão ajustada por composição} (Dix-Carneiro e Kovak, 2017). Em cada censo, entre os residentes estabelecidos,
+\begin{equation}\label{eq:ajuste}
+y_{idt}=\phi_{dt}+\mathbf w_{it}'\mathbf b_t+e_{idt},
+\end{equation}
+com $\mathbf w_{it}$ formado por escolaridade, idade e seu quadrado, sexo, cor ou raça e situação urbana; o desfecho é $\Delta y_d=\hat\phi_{d,2022}-\hat\phi_{d,2010}$. É a versão principal para o rendimento e a robustez para as taxas. O erro de estimação de $\hat\phi$ entra no erro da regressão regional sem viesá-la, mas a torna heterocedástica.
+
+\textbf{Por escolaridade.} Repetir para $e\in\{\text{baixa: \vv{V6400}/\vv{P0770}}\in\{1,2\};\ \text{alta}: \in\{3,4\}\}$, gerando $\Delta y_{d,e}$.
+
+\textbf{Desfechos de população e estrutura.} (i) Variação da população de 18 a 64 anos, $(P^{2022}_d-P^{2010}_d)/P^{2010}_d$; (ii) taxa de emigração quinquenal dos residentes (data fixa: pessoas em outras microrregiões que viviam em $d$ cinco anos antes, sobre a população de $d$), em 2005--10 e 2017--22; (iii) $\Delta S_d$. Microrregiões pequenas têm médias imprecisas: verificar o número de observações por célula e ponderar por $P^{2010}_d$.
+
+\subsection{Instrumentos}\label{subsec:inst}
+
+\textbf{(a) Assentamento prévio (Card, 2001).} O instrumento do mini-projeto é
+\begin{equation}\tag{P5}\label{P5}
+Z^k_d=\frac{1}{P^{2010}_d}\sum_{o\in\mathcal O_k}s^{\,\per{05--10}}_{od}\,O^{\,\per{12--22}}_{o,-d},\qquad
+s^{\,\per{05--10}}_{od}=\frac{M^{\,\per{05--10}}_{od}}{\sum_{d'\neq o}M^{\,\per{05--10}}_{od'}},\qquad
+O^{\,\per{12--22}}_{o,-d}=\sum_{d'\notin\{o,d\}}M^{\,\per{12--22}}_{od'}.
+\end{equation}
+O \emph{leave-one-out} retira de cada \emph{shift} as saídas para o próprio destino e evita a correlação mecânica entre o instrumento e o tratamento (Goldsmith-Pinkham, Sorkin e Swift, 2020; Borusyak, Hull e Jaravel, 2022). Ignorando o \emph{leave-one-out}, o instrumento se decompõe em exposições e choques:
+\begin{equation}\label{eq:exposicao}
+Z^k_d\approx\sum_{o\in\mathcal O_k}w_{od}\,g_o,\qquad
+w_{od}=\frac{s^{\,\per{05--10}}_{od}\,P^{2010}_o}{P^{2010}_d},\qquad
+g_o=\frac{O^{\,\per{12--22}}_o}{P^{2010}_o},\qquad
+W^k_d=\sum_{o\in\mathcal O_k}w_{od}.
+\end{equation}
+O instrumento é, portanto, a exposição do destino às origens do grupo $k$ multiplicada pela taxa média de saída dessas origens. Como as exposições não somam um entre destinos (\emph{shares} incompletos), a identificação pelos choques exige controlar por $W^k_d$ (Borusyak, Hull e Jaravel, 2022).
+
+\textbf{(b) Expulsão prevista.} O estágio zero, no nível da origem, é
+\begin{equation}\tag{P7}\label{P7}
+\frac{O^{\,\per{12--22}}_o}{P^{2010}_o}=\phi_1B_o+\phi_2J_o+\alpha_{g(o)}+e_o,
+\end{equation}
+e o choque previsto usa só os fatores de expulsão, sem o efeito fixo: $\hat g_o=\hat\phi_1B_o+\hat\phi_2J_o$. Duas versões de instrumento:
+\begin{equation}\label{eq:zexp}
+Z^{k,\mathrm{exp}}_d=\sum_{o\in\mathcal O_k}w_{od}\,\hat g_o\ \ \text{(índice)};\qquad
+Z^{k,B}_d=\sum_{o\in\mathcal O_k}w_{od}\,B_o,\quad Z^{k,J}_d=\sum_{o\in\mathcal O_k}w_{od}\,J_o\ \ \text{(choques separados)}.
+\end{equation}
+A versão-índice, a do mini-projeto, usa um instrumento gerado, que não exige correção dos erros-padrão quando o primeiro passo é consistente e depende só de variáveis exógenas (Wooldridge, 2010). A versão com choques separados evita o instrumento gerado e, sobreidentificada, permite o teste $J$ de Hansen. Reportar ambas.
+
+\textbf{(c) Recentralização} (Borusyak e Hull, 2023). Com $\pi_s$ uma permutação dos choques entre origens da mesma Grande Região,
+\begin{equation}\label{eq:recentra}
+\mu^k_d=\frac1S\sum_{s=1}^{S}Z^k_d\big(\pi_s(\mathbf g)\big),\qquad\check Z^k_d=Z^k_d-\mu^k_d,
+\end{equation}
+com $S=1.000$ e semente fixa. As mesmas $S$ permutações servem à inferência por randomização (Seção~\ref{subsec:ss}). Aplicar a $\hat g_o$, $B_o$ e $J_o$.
+
+\textbf{(d) Instrumento defasado} (Jaeger, Ruist e Stuhler, 2018). Ver \eqref{P8}: \emph{shares} de 2000--05 vezes saídas de 2005--10, normalizados por $\tilde P^{2005}_d$, a soma dos pesos das pessoas de 23 a 69 anos em 2010, residentes em qualquer microrregião, que viviam em $d$ em 2005 (sobreviventes de 18 a 64 anos em 2005).
+
+\textbf{Checagens.} Correlação alta entre $Z^k_d$ e $m^k_d$; distribuição e valores extremos de $Z$; correlação entre $Z^k_d$ e $\tilde Z^k_d$ (quanto mais alta, mais difícil a correção dinâmica); maior participação de um único destino nas saídas de cada origem, $\max_d s_{od}$ (se alta, o \emph{leave-one-out} importa).
+
+% ============================================================================
+\section{Bloco A: sequência de regressões}\label{sec:A}
+
+O Bloco A estima o efeito dos influxos sobre os destinos. Todas as regressões são no nível da microrregião ($N\approx558$), ponderadas por $P^{2010}_d$, com efeitos fixos de UF e o mesmo vetor de controles. O tratamento e a equação principal do mini-projeto são
+\begin{gather}
+m^k_d=\frac{1}{P^{2010}_d}\sum_{o\in\mathcal O_k}M^{\,\per{12--22}}_{od},\qquad k\in\{L,H\},\tag{P3}\label{P3}\\[3pt]
+\Delta y_d=\beta_L\,m^L_d+\beta_H\,m^H_d+\mathbf x_d'\delta+\alpha_{u(d)}+\varepsilon_d,\tag{P4}\label{P4}\\[3pt]
+m^k_d=\pi^L_k\,Z^L_d+\pi^H_k\,Z^H_d+\mathbf x_d'\gamma_k+\alpha_{u(d)}+v^k_d,\qquad k\in\{L,H\}.\tag{P6}\label{P6}
+\end{gather}
+A Tabela~\ref{tab:fichaA} detalha cada elemento de \eqref{P4}; as caixas A0--A8 descrevem as regressões na ordem de execução.
+
+\begin{table}[!htbp]
+\centering
+\caption{Ficha da equação \eqref{P4}: elementos, construção, justificativa e referência}\label{tab:fichaA}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}L{2.3cm}YYL{2.95cm}@{}}
+\toprule
+\textbf{Elemento} & \textbf{Construção} & \textbf{Por que entra} & \textbf{Referência} \\
+\midrule
+$\Delta y_d$ & média (ou efeito fixo ajustado) entre residentes estabelecidos de 18 a 64 anos, 2022 menos 2010 & a diferença longa elimina atributos fixos do destino; doze anos captam o ajuste de médio prazo & Autor, Dorn e Hanson (2013); Dix-Carneiro e Kovak (2017) \\
+$m^L_d$, $m^H_d$ & \eqref{P3}: chegadas de 2012--22 (\vv{P0550}, \vv{P0580}) por grupo, divididas por $P^{2010}_d$ & tratamento; a normalização pela população inicial impede que o denominador reaja ao choque & Card (2001); Card e Peri (2016) \\
+$\ln P^{2010}_d$ & log da população de 18 a 64 anos & escala do mercado e economias de aglomeração afetam trajetórias & Moretti (2011) \\
+Urbanização & participação urbana (\vv{V1006}) & a absorção urbana condiciona o ajuste por informalidade & Harris e Todaro (1970) \\
+Composição educacional & \% com superior completo e \% sem instrução ou fundamental incompleto (\vv{V6400}) & trajetórias diferem por qualificação inicial, que também atrai migrantes & Card (2001); Autor, Dorn e Hanson (2013) \\
+Estrutura setorial & \% do emprego em agropecuária, indústria de transformação e serviços modernos (\vv{V6471}) & absorve trajetórias setoriais, como o ciclo de \emph{commodities} & Autor, Dorn e Hanson (2013); Costa, Garred e Pessoa (2016) \\
+Informalidade inicial & 1 menos a formalidade de 2010 & margem de ajuste e convergência & Dix-Carneiro e Kovak (2019) \\
+$\ECI_d$ & \eqref{P2}, 2010 & a complexidade prevê crescimento; sem ela, $\beta_L$ mistura influxo e trajetória do destino & Hausmann \emph{et al.} (2014) \\
+$B_d$ & eq.~\eqref{eq:bartik} & choques de demanda correlacionados com os corredores são a principal ameaça & Bartik (1991); Jaeger, Ruist e Stuhler (2018) \\
+$W^L_d$, $W^H_d$ & eq.~\eqref{eq:exposicao} & com \emph{shares} incompletos, a identificação pelos choques exige controlar a exposição total & Borusyak, Hull e Jaravel (2022) \\
+$y^{2010}_d$ (robustez) & nível inicial do desfecho & reversão à média; é pós-tratamento para os fluxos de 2005--10, daí ficar fora da principal & Angrist e Pischke (2009) \\
+$\alpha_{u(d)}$ & 27 dummies de UF & tendências e políticas estaduais & Autor, Dorn e Hanson (2013) \\
+Peso & $P^{2010}_d$ & estimativa representativa da população; reportar também sem peso & Solon, Haider e Wooldridge (2015) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{ficha}{A0 · Descritivas e mapas}
+\fld{Objetivo} Conhecer a variação que identifica o efeito antes de estimar.\par
+\fld{Produtos} Distribuições de $m^L_d$, $m^H_d$ e $Z^k_d$; mapas do $\ECI_d$ e de $m^L_d$; dispersão de $m^L_d$ contra $\ECI_d$; correlações entre $m$, $Z$, $W$ e $B_d$.\par
+\fld{O que observar} Concentração do tratamento em poucos destinos; colinearidade entre $m^L_d$ e $m^H_d$; quanto da variação de $m$ sobra depois dos controles e dos efeitos fixos (R² parcial).\par
+\fld{Liga-se a} A2: a força do instrumento depende da variação residual.
+\end{ficha}
+
+\begin{ficha}{A1 · MQO de referência}
+\fld{Equação} \eqref{P4} por MQO.\par
+\fld{Dependente} $\Delta y_d$, começando pelos desfechos primários.\par
+\fld{Regressores} $m^L_d$, $m^H_d$; controles $\mathbf x_d$ (Tabela~\ref{tab:fichaA}); efeitos fixos de UF; peso $P^{2010}_d$.\par
+\fld{Erros-padrão} Agrupados por mesorregião; erros de Conley (1999) como alternativa.\par
+\fld{Referências} Altonji e Card (1991); Card (2001).\par
+\fld{O que observar} Sinal e magnitude. Como migrantes escolhem destinos em expansão, o viés esperado do MQO é para cima: efeitos menos negativos do que os causais.\par
+\fld{Liga-se a} A4 e A5, pela comparação MQO $\times$ VI e pelo teste de Durbin--Wu--Hausman (Hausman, 1978).
+\end{ficha}
+
+\begin{ficha}{A2 · Primeiro estágio com o instrumento de Card}
+\fld{Equação} \eqref{P6}, uma regressão para cada endógena.\par
+\fld{Dependentes} $m^L_d$ e $m^H_d$. \fld{Instrumentos} $Z^L_d$ e $Z^H_d$, de \eqref{P5}, com \emph{leave-one-out}.\par
+\fld{Controles} Idênticos aos do segundo estágio, inclusive $W^L_d$ e $W^H_d$; efeitos fixos de UF; peso $P^{2010}_d$.\par
+\fld{Estatísticas} Coeficientes próprios ($\pi^L_L$, $\pi^H_H$) positivos e cruzados pequenos; $F$ de Sanderson e Windmeijer (2016) por endógena; $F$ de Kleibergen e Paap (2006) conjunto, comparado aos valores críticos de Stock e Yogo (2005); R² parcial.\par
+\fld{Referências} Card (2001); Sanderson e Windmeijer (2016).\par
+\fld{Regra} $F$ de Sanderson--Windmeijer abaixo de 10 em alguma endógena: priorizar a forma reduzida (A3) e os intervalos de Anderson--Rubin (Seção~\ref{subsec:fracos}).\par
+\fld{Liga-se a} A3 e A4.
+\end{ficha}
+
+\begin{ficha}{A3 · Forma reduzida}
+\fld{Equação} $\Delta y_d=\lambda_LZ^L_d+\lambda_HZ^H_d+\mathbf x_d'\delta+\alpha_{u(d)}+e_d$.\par
+\fld{Por que} Não sofre o viés de instrumentos fracos, e seu sinal antecipa o do 2SLS: com uma endógena e um instrumento, $\hat\beta=\hat\lambda/\hat\pi$.\par
+\fld{Referências} Angrist e Pischke (2009); Andrews, Stock e Sun (2019).\par
+\fld{O que observar} Sinal e significância de $\lambda_L$. Sinal da forma reduzida diferente do sinal do 2SLS indica erro de construção.\par
+\fld{Liga-se a} A4.
+\end{ficha}
+
+\begin{ficha}{A4 · 2SLS com o instrumento de Card}
+\fld{Equação} \eqref{P4} instrumentada por \eqref{P5}--\eqref{P6}.\par
+\fld{Endógenas} $m^L_d$, $m^H_d$. \fld{Instrumentos} $Z^L_d$, $Z^H_d$. \fld{Controles} $\mathbf x_d$; efeitos fixos de UF; peso $P^{2010}_d$.\par
+\fld{Erros-padrão} Adão, Kolesár e Morales (2019), robustos à correlação entre destinos expostos às mesmas origens (para essa inferência, usar o choque comum $O_o$, sem \emph{leave-one-out}); intervalos de Anderson--Rubin.\par
+\fld{Testes} $\beta_L=\beta_H$ (Wald); Durbin--Wu--Hausman contra A1.\par
+\fld{Leitura} Identificação pela exogeneidade dos \emph{shares} (Goldsmith-Pinkham, Sorkin e Swift, 2020): válida se os corredores de 2005--10 não se correlacionam com choques não observados dos destinos em 2010--22, condicional a $\mathbf x_d$.\par
+\fld{Liga-se a} A5 (se os pesos de Rotemberg se concentram em poucas origens, a leitura pelos \emph{shares} é frágil e A5 ganha precedência) e A6.
+\end{ficha}
+
+\begin{ficha}{A5 · 2SLS com expulsão prevista (especificação preferida)}
+\fld{A5.0 · estágio zero} Regressão \eqref{P7} no nível da origem ($N\approx558$): dependente $O^{\,\per{12--22}}_o/P^{2010}_o$; regressores $B_o$ e $J_o$; efeitos fixos de Grande Região; peso $P^{2010}_o$; erros robustos. Esperado: $\phi_1<0$ (demanda mais forte na origem retém trabalhadores) e $\phi_2>0$ (coortes jovens maiores expulsam). Reportar o $F$ conjunto de $B_o$ e $J_o$.\par
+\fld{A5.1 · instrumentos} Construir \eqref{eq:zexp} e recentralizar por \eqref{eq:recentra}.\par
+\fld{A5.2 · 2SLS} Endógenas $m^L_d$, $m^H_d$; instrumentos $\check Z^{L,\mathrm{exp}}_d$ e $\check Z^{H,\mathrm{exp}}_d$ (índice) ou $\check Z^{k,B}_d$ e $\check Z^{k,J}_d$ (choques separados, com teste $J$ de Hansen); controles $\mathbf x_d$, inclusive $B_d$ e $W^k_d$; efeitos fixos de UF; peso $P^{2010}_d$.\par
+\fld{Erros-padrão} Robustos e no nível dos choques (equivalência de Borusyak, Hull e Jaravel, 2022); valores-p de randomização com as $S$ permutações.\par
+\fld{Extensão} Com dados climáticos externos, choques de seca na origem~--- como a seca plurianual iniciada em 2012 no Semiárido (Marengo, Torres e Alves, 2017)~--- entram em \eqref{P7} como fator adicional de expulsão.\par
+\fld{Referências} Boustan, Fishback e Kantor (2010); Derenoncourt (2022); Hanson e McIntosh (2010); Borusyak, Hull e Jaravel (2022); Borusyak e Hull (2023).\par
+\fld{Liga-se a} A6 a A8. É o resultado principal do artigo.
+\end{ficha}
+
+\begin{ficha}{A6 · Correção dinâmica (Jaeger, Ruist e Stuhler, 2018)}
+\fld{Equação} A especificação do mini-projeto é
+\begin{equation}\tag{P8}\label{P8}
+\Delta y_d=\sum_{k\in\{L,H\}}\big(\beta_k\,m^k_d+\rho_k\,\tilde m^k_d\big)+\mathbf x_d'\delta+\alpha_{u(d)}+\varepsilon_d,\qquad
+\tilde Z^k_d=\frac{1}{\tilde P^{2005}_d}\sum_{o\in\mathcal O_k}s^{\,\per{00--05}}_{od}\,O^{\,\per{05--10}}_{o,-d}.
+\end{equation}
+\fld{Endógenas} $m^L_d$, $m^H_d$, $\tilde m^L_d$, $\tilde m^H_d$. \fld{Instrumentos} $Z^L_d$, $Z^H_d$, $\tilde Z^L_d$, $\tilde Z^H_d$. \fld{Controles} $\mathbf x_d$ sem $y^{2010}_d$.\par
+\fld{Diagnósticos} Correlação entre $Z^k_d$ e $\tilde Z^k_d$; $F$ de Sanderson--Windmeijer para as quatro endógenas.\par
+\fld{Alternativa} Se os instrumentos forem fracos, agregar o influxo defasado ($\tilde m_d=\tilde m^L_d+\tilde m^H_d$, instrumentado por $\tilde Z^L_d+\tilde Z^H_d$), com três endógenas.\par
+\fld{O que observar} Se $\beta_k$ muda muito entre A4/A5 e A6, a especificação básica misturava a resposta corrente com o ajuste a fluxos passados.\par
+\fld{Liga-se a} Interpretação de A4 e A5.
+\end{ficha}
+
+\begin{ficha}{A7 · Heterogeneidade}
+\fld{(i) Escolaridade dos residentes} Estimar \eqref{P4} com $\Delta y_{d,e}$ para $e\in\{\text{baixa},\text{alta}\}$, separadamente ou empilhado com interações (o empilhamento permite testar $\beta_{L,\text{baixa}}=\beta_{L,\text{alta}}$, com erros agrupados por $d$).\par
+\fld{(ii) Complexidade do destino} Com $T_d=\ind[\ECI_d$ no tercil superior de 2010$]$,
+\begin{equation}\label{eq:het}
+\Delta y_d=\beta_L\,m^L_d+\beta^{+}_L\,(m^L_d\times T_d)+\beta_H\,m^H_d+\gamma\,T_d+\mathbf x_d'\delta+\alpha_{u(d)}+\varepsilon_d,
+\end{equation}
+instrumentada por $Z^L_d$, $Z^L_d\times T_d$ e $Z^H_d$. O parâmetro $\beta_L+\beta^{+}_L$~--- efeito de fluxos de origens menos complexas sobre destinos mais complexos~--- responde diretamente à pergunta original.\par
+\fld{(iii) Sexo} Desfechos calculados separadamente para homens e mulheres.\par
+\fld{Referências} Card (2001); Peri e Sparber (2009).
+\end{ficha}
+
+\begin{ficha}{A8 · População e deslocamento}
+\fld{Equação} Com o influxo total $m_d=m^L_d+m^H_d$, instrumentado como em A5:
+\begin{equation}\label{eq:desloc}
+\frac{P^{2022}_d-P^{2010}_d}{P^{2010}_d}=b\,m_d+\mathbf x_d'\delta+\alpha_{u(d)}+\varepsilon_d.
+\end{equation}
+\fld{Leitura} $b=1$: cada migrante acrescenta um residente (sem deslocamento); $b<1$: saída de residentes ou desvio de outros fluxos. Complementar com a taxa de emigração dos residentes (data fixa, 2017--22, controlando a de 2005--10).\par
+\fld{Referências} Card (2001); Borjas (2006); Peri e Sparber (2011).\par
+\fld{Liga-se a} Interpretação geral: com $b<1$, os efeitos sobre salários e emprego subestimam o impacto sobre os trabalhadores, que se dissipa no espaço (Borjas, 2006).
+\end{ficha}
+
+% ============================================================================
+\section{Bloco B: sequência de regressões}\label{sec:B}
+
+O Bloco B mede o custo de inserção dos migrantes no mesmo mercado local dos residentes. As regressões são individuais, com efeitos fixos de microrregião $\times$ censo. A equação do mini-projeto é
+\begin{equation}\tag{P9}\label{P9}
+y_{idt}=\theta_L\,L_{it}+\theta_H\,H_{it}+\mathbf w_{it}'\varphi+\mu_{dt}+e_{idt},
+\end{equation}
+com $L_{it}$ e $H_{it}$ definidos agora pela última etapa: migrante interno recente (chegada há menos de dez anos, de outra microrregião) cuja origem pertence a $\mathcal O_L$ ou $\mathcal O_H$. A Tabela~\ref{tab:fichaB} detalha os elementos.
+
+\begin{table}[!htbp]
+\centering
+\caption{Ficha da equação \eqref{P9}: elementos, construção, justificativa e referência}\label{tab:fichaB}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}L{2.3cm}YYL{2.95cm}@{}}
+\toprule
+\textbf{Elemento} & \textbf{Construção} & \textbf{Por que entra} & \textbf{Referência} \\
+\midrule
+$y_{idt}$ binário & ocupado; formal; ocupação elementar; sobre-educação; TF; BF (2010) & o modelo linear de probabilidade dá efeitos marginais diretos e convive com muitos efeitos fixos & Angrist e Pischke (2009) \\
+$y_{idt}$ contínuo & log do rendimento do trabalho; intensidades de tarefas da ocupação & especificação semilogarítmica de rendimentos; tarefas captam o que a escolaridade não capta & Mincer (1974); Autor, Levy e Murnane (2003); Mihaylov e Tijdens (2019) \\
+Sobre-educação & escolaridade acima da moda da ocupação (COD de 4 dígitos) entre estabelecidos de 25 a 64 anos & mede inserção abaixo da qualificação (\emph{downgrading}) & Kiker, Santos e Mendes de Oliveira (1997); Hartog (2000) \\
+$L_{it}$, $H_{it}$ & última etapa (\vv{V0624}/\vv{P0550}\,$\le$\,9; \vv{V6254}/\vv{P0580}) e grupo da origem & coerência com o tratamento do Bloco A; data fixa como robustez & Chiswick (1978) \\
+Escolaridade & 4 dummies de \texttt{educ5} & retorno da educação & Mincer (1974) \\
+Idade & quadrática; quártica como robustez & perfil de experiência & Mincer (1974); Murphy e Welch (1990) \\
+Sexo; cor ou raça & \texttt{mulher}; dummies de \texttt{raca} & diferenciais de rendimento e inserção & Oaxaca (1973) \\
+Condição no domicílio; urbano & \texttt{cond\_dom}; \texttt{urbano} & responsabilidades familiares e localização & --- \\
+$\mu_{dt}$ & microrregião $\times$ censo & compara migrantes e residentes no mesmo mercado e absorve salários, preços e demanda locais & Card (2001); Dustmann, Frattini e Preston (2013) \\
+Erros-padrão & agrupados por destino; bidirecionais com a origem & dependência dentro do mercado e do corredor & Cameron, Gelbach e Miller (2011) \\
+Peso & $\omega_i$ & representatividade & Solon, Haider e Wooldridge (2015) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{ficha}{B1 · Hiatos de inserção}
+\fld{Equação} \eqref{P9}, empilhando 2010 e 2022 com coeficientes $\theta$ específicos por censo (ou em separado).\par
+\fld{Amostra} Residentes estabelecidos e migrantes internos recentes de 18 a 64 anos.\par
+\fld{Desfechos} Ocupação; formalidade entre ocupados e formalidade na população; log do rendimento; ocupação elementar; sobre-educação; tarefas; TF e, em 2010, BF.\par
+\fld{Estimador} MQO (modelo linear de probabilidade nos binários); efeitos fixos $\mu_{dt}$; peso $\omega_i$; erros agrupados por destino.\par
+\fld{Teste} $\theta_L=\theta_H$: a diferença, condicional à escolaridade, é a medida direta do descasamento.\par
+\fld{Cuidado} Formalidade e rendimento só existem para ocupados, que são uma amostra selecionada (Heckman, 1979); reportar também as versões incondicionais (por exemplo, ocupado formal sobre a população).\par
+\fld{Liga-se a} B2 a B4 e à leitura conjunta.
+\end{ficha}
+
+\begin{ficha}{B2 · Complexidade dentro da região de origem}
+\fld{Equação} Só migrantes:
+\begin{equation}\label{eq:dentro}
+y_{idt}=\theta\,\ECI_{o(i)}+\kappa\,D_{o(i)d}+\mathbf w_{it}'\varphi+\mu_{dt}+\eta_{g(o(i))t}+e_{idt}.
+\end{equation}
+\fld{Por que} O efeito fixo de Grande Região de origem $\times$ censo, $\eta$, faz $\theta$ ser identificado por diferenças de complexidade entre origens da mesma região, separando estrutura produtiva de identidade regional; $\kappa$ mede o descasamento em sentido estrito.\par
+\fld{Previsão} $\theta>0$ e $\kappa<0$.\par
+\fld{Referências} Neffke e Henning (2013); Bahar e Rapoport (2018).\par
+\fld{Liga-se a} Regra de decisão sobre H1 (Tabela~\ref{tab:regras}).
+\end{ficha}
+
+\begin{ficha}{B3 · Assimilação}
+\fld{Equação} Com faixas de tempo desde a chegada $b\in\{0\text{--}1,\ 2\text{--}4,\ 5\text{--}9\}$:
+\begin{equation}\label{eq:assim}
+y_{idt}=\sum_{k\in\{L,H\}}\sum_b\theta_{kb}\,\ind[k_i=k,\ \texttt{anos\_mun}_i\in b]+\mathbf w_{it}'\varphi+\mu_{dt}+e_{idt}.
+\end{equation}
+\fld{Leitura} Penalidade que cai com o tempo indica atrito transitório; penalidade estável indica descasamento persistente.\par
+\fld{Cuidado} O perfil transversal mistura assimilação e qualidade das coortes de chegada (Borjas, 1985). Comparar a mesma coorte nos dois censos só é possível pela UF de nascimento, porque a origem municipal é perdida após dez anos.\par
+\fld{Referências} Chiswick (1978); Borjas (1985).
+\end{ficha}
+
+\begin{ficha}{B4 · Decomposição de Oaxaca--Blinder}
+\fld{Equação} Para migrantes $M$ (do grupo $L$ ou $H$) e residentes $N$ do mesmo destino, com coeficientes agrupados $\mathbf b^*$ estimados com $\mu_{dt}$:
+\begin{equation}\label{eq:oaxaca}
+\bar y_M-\bar y_N=\underbrace{(\bar{\mathbf w}_M-\bar{\mathbf w}_N)'\mathbf b^*}_{\text{explicado}}+\underbrace{\bar{\mathbf w}_M'(\mathbf b_M-\mathbf b^*)+\bar{\mathbf w}_N'(\mathbf b^*-\mathbf b_N)}_{\text{não explicado}}.
+\end{equation}
+\fld{Leitura} A parcela não explicada é um limite superior para o descasamento que a escolaridade não capta.\par
+\fld{Referências} Oaxaca (1973); Blinder (1973).
+\end{ficha}
+
+\begin{ficha}{B5 · Seleção dos migrantes}
+\fld{Procedimento} (1) Entre os residentes estabelecidos de 25 a 64 anos de cada Grande Região (ou UF) de origem, estimar $\ln w_{it}=\mathbf w_{it}'\mathbf b_{g,t}+e_{it}$ por censo. (2) Prever o salário de origem $\hat w$ dos emigrantes de $o$, observados em qualquer destino, restritos a quem tinha 25 anos ou mais ao chegar (\texttt{idade} menos \texttt{anos\_mun}). (3) Calcular
+\begin{equation}\label{eq:sel}
+\mathrm{Sel}_o=\overline{\hat w}_{\,\text{emigrantes de }o}-\overline{\hat w}_{\,\text{não migrantes de }o},
+\end{equation}
+comparar as densidades de $\hat w$ por grupo $L$ e $H$ e regredir $\mathrm{Sel}_o$ no $\ECI_o$, ponderando pelo número de emigrantes.\par
+\fld{Leitura} $\mathrm{Sel}_o>0$ indica seleção positiva e enfraquece a premissa de que os migrantes de origens menos complexas são os menos qualificados.\par
+\fld{Referências} Borjas (1987); Chiquiar e Hanson (2005); Santos Júnior, Ferreira e Menezes-Filho (2005).
+\end{ficha}
+
+\begin{ficha}{B6 · Retorno}
+\fld{Construção} No corredor $(o,d)$, a taxa de retorno é
+\begin{equation}\label{eq:ret}
+r_{od}=\frac{R^{\,\per{12--22}}_{od}}{M^{\,\per{00--10}}_{od}},
+\end{equation}
+em que $R$ são os residentes de $o$ em 2022 naturais do município que moraram fora e voltaram há menos de dez anos vindos de $d$ (\vv{P0480}\,=\,1, \vv{P0530}\,=\,1, \vv{P0550}\,$\le$\,9 e \vv{P0580} em $d$) e $M^{\,\per{00--10}}_{od}$ é o fluxo de $o$ para $d$ registrado na última etapa de 2010 (\vv{V6254}; \vv{V0624}\,$\le$\,9).\par
+\fld{Regressão} $r_{od}$ sobre $\ECI_o$, $\ECI_d$ e $D_{od}$, ponderada por $M^{\,\per{00--10}}_{od}$, com erros agrupados por origem.\par
+\fld{Leitura} Retorno maior nos corredores de origem $L$ indica inserção malsucedida e viés de sobrevivência em B1, que subestima o custo de inserção.\par
+\fld{Referência} Borjas e Bratsberg (1996).
+\end{ficha}
+
+\begin{ficha}{B7 · Ponte entre os blocos: substituição entre migrantes e residentes}
+\fld{Equação} Em células de destino $d$, escolaridade $e$, faixa etária $a$ e censo $t$:
+\begin{equation}\label{eq:subst}
+\ln\frac{\bar w^{M_k}_{deat}}{\bar w^{N}_{deat}}=\psi_{de}+\psi_{at}-\frac{1}{\sigma_k}\ln\frac{L^{M_k}_{deat}}{L^{N}_{deat}}+u_{deat},
+\end{equation}
+com $M_k$ os migrantes recentes do grupo $k$ e $N$ os residentes estabelecidos. A oferta relativa é endógena: instrumentá-la com influxos previstos por célula (\emph{shares} por origem e escolaridade).\par
+\fld{Leitura} $\sigma_L<\sigma_H$: migrantes de origens menos complexas são piores substitutos dos residentes, o que é coerente com o descasamento e desloca o custo para os próprios migrantes.\par
+\fld{Referências} Card (2009); Ottaviano e Peri (2012); Manacorda, Manning e Wadsworth (2012).
+\end{ficha}
+
+% ============================================================================
+\section{Inferência, diagnósticos e robustez}\label{sec:inf}
+
+\subsection{Erros-padrão}
+
+\begin{table}[!htbp]
+\centering
+\caption{Erros-padrão por regressão}\label{tab:ep}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}YYL{3.4cm}@{}}
+\toprule
+\textbf{Regressão} & \textbf{Principal} & \textbf{Alternativas} & \textbf{Referência} \\
+\midrule
+A1 (MQO) & agrupados por mesorregião & Conley; robustos & Conley (1999) \\
+A2--A8 (VI \emph{shift-share}) & AKM, com choque comum & no nível dos choques; Conley; Anderson--Rubin & Adão, Kolesár e Morales (2019); Borusyak, Hull e Jaravel (2022) \\
+A5 (expulsão prevista) & as anteriores mais valores-p de randomização & --- & Borusyak e Hull (2023) \\
+B1--B4 (individuais) & agrupados por destino & bidirecionais destino $\times$ origem & Cameron, Gelbach e Miller (2011) \\
+B5--B6 (origem e corredor) & robustos; agrupados por origem & --- & --- \\
+B7 (células) & agrupados por destino & --- & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Instrumentos fracos}\label{subsec:fracos}
+
+Com duas ou mais endógenas, a estatística relevante é o $F$ condicional de Sanderson e Windmeijer (2016), uma por endógena; o $F$ de Kleibergen e Paap (2006) resume a identificação conjunta, e os valores críticos de Stock e Yogo (2005) são apenas indicativos sob heterocedasticidade. Nas especificações com uma única endógena (A8 e os casos colapsados), usar o $F$ efetivo de Montiel Olea e Pflueger (2013) e o procedimento $tF$ de Lee \emph{et al.} (2022). Em qualquer caso, reportar intervalos de Anderson e Rubin (1949), válidos com instrumentos fracos; Andrews, Stock e Sun (2019) resumem a prática recomendada.
+
+\subsection{Diagnósticos de \texorpdfstring{\emph{shift-share}}{shift-share}}\label{subsec:ss}
+
+\textbf{Leitura pelos \emph{shares}} (Goldsmith-Pinkham, Sorkin e Swift, 2020). Calcular os pesos de Rotemberg, que dizem quais origens dirigem a estimativa; para as cinco maiores, reportar o peso, a estimativa com o \emph{share} daquela origem como instrumento único e a correlação desse \emph{share} com as características de 2010 dos destinos. Testes de sobreidentificação com os \emph{shares} por origem como instrumentos indicam se origens diferentes contam a mesma história.
+
+\textbf{Leitura pelos choques} (Borusyak, Hull e Jaravel, 2022). Com os pesos de importância dos choques $\hat s_o\propto\sum_dP^{2010}_d\,w_{od}$, calcular o número efetivo de choques, $1/\sum_o\hat s^{\,2}_o$; testar o balanceamento regredindo $g_o$, $B_o$ e $J_o$ em características das origens com pesos $\hat s_o$; e estimar a regressão equivalente no nível dos choques (agregação \texttt{ssaggregate}).
+
+\textbf{Randomização} (Borusyak e Hull, 2023). Para cada permutação $s$, recalcular a forma reduzida com os choques permutados; o valor-p é a proporção de permutações com $|\hat\lambda_s|\ge|\hat\lambda|$.
+
+\textbf{Balanceamento no destino.} Regredir características de 2010 dos destinos (inclusive os níveis dos desfechos) no instrumento, com os controles e os efeitos fixos. Com apenas duas datas censitárias, esse é o substituto disponível para o teste de tendências prévias.
+
+\subsection{Múltiplos desfechos}\label{subsec:mult}
+
+Para os quatro desfechos primários, reportar valores-p ajustados de Romano e Wolf (2005); para as famílias de desfechos secundários, \emph{q}-valores de Anderson (2008); e um índice-síntese dos desfechos primários~--- média dos escores padronizados, com sinais alinhados~--- como em Kling, Liebman e Katz (2007).
+
+\subsection{Grade de robustez}\label{subsec:rob}
+
+\begin{table}[!htbp]
+\centering
+\caption{Grade de robustez}\label{tab:rob}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}YYL{3.1cm}@{}}
+\toprule
+\textbf{Dimensão} & \textbf{Variante} & \textbf{Motivo} & \textbf{Referência} \\
+\midrule
+Unidade espacial & regiões imediatas (\vv{P0060}); arranjos populacionais & sensibilidade à partição; mercados definidos pela pendularidade & IBGE (2016, 2017) \\
+Janela do tratamento & data fixa 2017--22 (\vv{P0620}) & menor viés de sobrevivência & --- \\
+Retornados & excluir naturais que voltaram & origem das capacidades ambígua & Borjas e Bratsberg (1996) \\
+Origem & UF de nascimento (\vv{V6222}; \vv{P0490}) & capacidades formadas antes da migração & --- \\
+Complexidade & ECI ocupacional (\vv{V6461}/\vv{P0970}); \% de COD 1 a 3; só transacionáveis & sensibilidade da medida & Hausmann \emph{et al.} (2014) \\
+Classificação & grupo relativo ($\ECI_o<\ECI_d$); influxo contínuo ponderado por $(\ECI_d-\ECI_o)^{+}$ ou por $D_{od}$ & definição dos grupos & Jaffe (1986); Neffke e Henning (2013) \\
+Amostra & sem as regiões metropolitanas de São Paulo e do Rio de Janeiro; sem fronteira agrícola; sem domicílios coletivos & influência de grandes destinos e de frentes agrícolas & --- \\
+Pesos & sem pesos & efeitos heterogêneos & Solon, Haider e Wooldridge (2015) \\
+Vizinhança & influxo nas microrregiões contíguas & arbitragem espacial & Borjas (2006) \\
+Nível inicial & com $y^{2010}_d$ & reversão à média & Angrist e Pischke (2009) \\
+Desfechos & brutos \emph{versus} ajustados & composição & Dix-Carneiro e Kovak (2017) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Como as regressões se conectam}\label{sec:con}
+
+\subsection{Encadeamento}
+
+A Tabela~\ref{tab:cadeia} mostra, para cada regressão, a pergunta que responde, o que usa e o que alimenta. A lógica do Bloco A é a de uma escada de credibilidade: MQO, primeiro estágio, forma reduzida, 2SLS com dois conjuntos de hipóteses de identificação e, por fim, a correção dinâmica. A do Bloco B é a de uma decomposição: o hiato existe (B1)? É de complexidade ou de região (B2)? Dissipa-se (B3)? Quanto é explicado (B4)? Quem migra (B5) e quem volta (B6)? A ponte (B7) conecta os dois blocos.
+
+\begin{table}[!htbp]
+\centering
+\caption{Encadeamento das regressões}\label{tab:cadeia}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}L{1.25cm}YL{3.6cm}Y@{}}
+\toprule
+\textbf{Etapa} & \textbf{Pergunta} & \textbf{Usa $\to$ alimenta} & \textbf{Se o resultado for\dots{} então\dots} \\
+\midrule
+A1 & Qual a associação condicional? & $\Delta y$, $m$, $\mathbf x$ $\to$ A4, A5 & VI abaixo do MQO: migrantes escolhem destinos em expansão \\
+A2 & O instrumento prevê o influxo? & $Z$, $m$ $\to$ A3--A6 & $F$ baixo: Anderson--Rubin e forma reduzida \\
+A3 & O choque previsto move o desfecho? & $Z$, $\Delta y$ $\to$ A4 & sinal diferente do 2SLS: erro de construção \\
+A4 & Efeito sob \emph{shares} exógenos? & A2, A3 $\to$ A5, A6 & Rotemberg concentrado: A5 ganha precedência \\
+A5 & Efeito sob choques exógenos? & estágio zero, permutações $\to$ A6--A8 & $J$ rejeita: reportar $B$ e $J$ em separado \\
+A6 & O efeito mistura curto e longo prazo? & $Z$, $\tilde Z$ $\to$ leitura de A4, A5 & $\beta$ muda muito: priorizar A6 \\
+A7 & Quem e onde? & A5 $\to$ leitura conjunta & $\beta_L+\beta^+_L$ responde à pergunta original \\
+A8 & Os residentes saem? & população, emigração $\to$ interpretação & $b<1$: efeitos locais são limite inferior \\
+B1 & Há penalidade de inserção? & $y_{idt}$ $\to$ leitura conjunta & $\theta_L<\theta_H$: indício de descasamento \\
+B2 & Complexidade ou região? & B1 $\to$ H1 & $\theta$ some com $\eta$: efeito regional, não de complexidade \\
+B3 & A penalidade se dissipa? & B1 $\to$ interpretação & dissipa: atrito transitório \\
+B4 & Quanto do hiato é explicado? & B1 $\to$ interpretação & parcela não explicada alta: descasamento não observado \\
+B5 & Quem migra? & residentes da origem, emigrantes $\to$ premissa & $\mathrm{Sel}_o>0$: premissa enfraquecida \\
+B6 & Quem volta? & corredores $\to$ viés de B1 & retorno alto em $L$: $\theta_L$ atenuado \\
+B7 & Migrantes substituem residentes? & células $\to$ ponte A--B & $\sigma_L$ baixo: custo concentrado nos migrantes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Leitura conjunta}
+
+O cruzamento entre o hiato de inserção (Bloco B) e a externalidade sobre os residentes (Bloco A) define quatro cenários (Tabela~\ref{tab:leitura}). O diagnóstico de B7 desempata o cenário do canto superior direito, o mais provável segundo Ottaviano e Peri (2012).
+
+\begin{table}[!htbp]
+\centering
+\caption{Leitura conjunta dos Blocos A e B}\label{tab:leitura}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}L{3.3cm}YY@{}}
+\toprule
+& \textbf{$\beta_L<0$ (externalidade sobre residentes)} & \textbf{$\beta_L\approx0$} \\
+\midrule
+\textbf{$\theta_L<\theta_H$ (descasamento)} & Hipótese original: descasamento com externalidade sobre os residentes de baixa escolaridade & Custo concentrado nos migrantes; B7 deve mostrar $\sigma_L<\sigma_H$ (substituição imperfeita) \\
+\textbf{$\theta_L\approx\theta_H$} & Competição por qualificação, não por descasamento: o efeito passa pela escolaridade (Borjas, 2003) & Inserção sem atrito: hipótese original rejeitada \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Regras de decisão}
+
+Fixadas antes das estimações (regra iii da Seção~1), as regras da Tabela~\ref{tab:regras} evitam decisões tomadas à luz dos resultados. Os limiares são indicativos e devem constar do plano de análise.
+
+\begin{table}[!htbp]
+\centering
+\caption{Regras de decisão}\label{tab:regras}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}YYL{1.6cm}@{}}
+\toprule
+\textbf{Condição} & \textbf{Ação} & \textbf{Onde} \\
+\midrule
+$F$ de Sanderson--Windmeijer abaixo de 10 em alguma endógena & reportar Anderson--Rubin e forma reduzida; considerar um único influxo $m_d$ com interação de composição & A2, A5 \\
+Correlação entre $Z$ e $\tilde Z$ acima de 0,9, ou $F$ baixo na correção dinâmica & correção não identificada: registrar como limitação; A5 permanece a principal & A6 \\
+Youden abaixo de 0,5, ou correlação regional abaixo de 0,8, na validação da TF & TF sai dos desfechos primários; renda de outras fontes abaixo de 1 SM vira apenas descritiva & 5.4 \\
+Número efetivo de choques abaixo de 20, ou uma origem com peso de Rotemberg acima de 0,3 & identificação concentrada: reportar estimativas sem a origem dominante & 8.3 \\
+O instrumento prevê níveis de 2010, condicional aos controles & incluir as características desbalanceadas em $\mathbf x_d$ e reportar as duas versões & 8.3 \\
+Teste $J$ de Hansen rejeita na versão com choques separados & $B$ e $J$ identificam efeitos locais distintos: reportar em separado & A5 \\
+$b$ significativamente abaixo de 1 & ler os efeitos salariais como limite inferior; destacar a emigração dos residentes & A8 \\
+$\theta$ desaparece com efeitos fixos de região de origem & o hiato é regional, não de complexidade: reformular a leitura de H1 & B2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Produtos e cronograma}\label{sec:prod}
+
+\begin{table}[!htbp]
+\centering
+\caption{Tabelas e figuras do artigo}\label{tab:produtos}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}L{1.5cm}YL{3.0cm}@{}}
+\toprule
+\textbf{Item} & \textbf{Conteúdo} & \textbf{Origem} \\
+\midrule
+T1 & Descritivas dos destinos e das origens por tercil de ECI & Etapa 2, A0 \\
+T2 & Primeiros estágios (Card e expulsão prevista) e estágio zero & A2, A5 \\
+T3 & Resultado principal para os desfechos primários: MQO, forma reduzida, 2SLS (Card), 2SLS (expulsão prevista) & A1, A3, A4, A5 \\
+T4 & Correção dinâmica & A6 \\
+T5 & Heterogeneidade por escolaridade, complexidade do destino e sexo & A7 \\
+T6 & População e deslocamento & A8 \\
+T7 & Hiatos de inserção, complexidade dentro da região e decomposição & B1, B2, B4 \\
+T8 & Seleção e retorno & B5, B6 \\
+T9 & Elasticidades de substituição & B7 \\
+F1--F2 & Mapas do ECI de 2010 e de $m^L_d$ & Etapa 2, A0 \\
+F3 & Perfis de assimilação por grupo de origem & B3 \\
+F4 & Densidades de salários previstos na origem & B5 \\
+F5--F6 & Pesos de Rotemberg; distribuição de randomização & Seção~\ref{subsec:ss} \\
+Apêndice & Validação da TF; diagnósticos de \emph{shift-share}; grade de robustez & 5.4, 8.3, 8.5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Cronograma indicativo (16 semanas)}\label{tab:crono}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}L{1.6cm}YL{4.0cm}@{}}
+\toprule
+\textbf{Semanas} & \textbf{Atividade} & \textbf{Entrega} \\
+\midrule
+1--2 & Etapa 0 para 2010; solicitação do acesso controlado de 2022 & bases de 2010 lidas e validadas \\
+3--4 & Etapa 1 para 2010; ECI, PCI, $D_{od}$ e $J_o$ & base harmonizada de 2010; complexidade \\
+5 & Fluxos 2000--05 e 2005--10; \emph{shares}; validação da TF & matrizes; relatório de validação \\
+6--7 & Etapas 0 e 1 para 2022 (após o acesso) & base harmonizada de 2022 \\
+8 & Fluxos 2012--22 e 2017--22; $B_d$, $B_o$; desfechos; instrumentos & base final do Bloco A \\
+9--11 & Bloco A (A0--A8) e diagnósticos & T1--T6 \\
+12--13 & Bloco B (B1--B7) & T7--T9 \\
+14 & Robustez e múltiplos testes & apêndice \\
+15--16 & Redação & versão do artigo \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Armadilhas comuns e \texorpdfstring{\emph{checklist}}{checklist}}\label{sec:arm}
+
+\textbf{Armadilhas.}
+\begin{enumerate}[leftmargin=1.6em]
+\item Usar o peso errado em 2022 (\vv{P0110} ou \vv{P0112} no lugar de \vv{P0111}).
+\item Ler códigos municipais como número e perder zeros à esquerda; misturar códigos de 6 e 7 dígitos.
+\item Ignorar casas decimais implícitas em pesos e rendimentos nos arquivos posicionais.
+\item Tratar os códigos especiais (UF 88/99; município 8888888/9999999) como municípios válidos.
+\item Contar mudanças dentro da microrregião como migração.
+\item Esquecer o \emph{leave-one-out} no \emph{shift} e criar correlação mecânica com o tratamento.
+\item Normalizar o influxo pela população de 2022 e introduzir viés de denominador.
+\item Usar controles medidos em 2022 ou afetados pelo tratamento (maus controles).
+\item Misturar data fixa e última etapa no mesmo indicador de fluxo.
+\item Não decidir como tratar os retornados e mudar a decisão no meio do caminho.
+\item Comparar ocupação de 2010 (10 anos ou mais) com a de 2022 (14 anos ou mais) sem restringir a 18 a 64 anos.
+\item Tomar o log de rendimentos nulos.
+\item Não deflacionar 2010 (INPC de julho a julho).
+\item Esquecer a normalização do sinal do autovetor no ECI.
+\item Omitir $W^k_d$ quando a identificação é pelos choques.
+\item Usar choques com \emph{leave-one-out} na inferência AKM, que pressupõe um vetor comum.
+\item Permutar choques sem semente fixa, ou com \texttt{sample(x)} em grupos de um elemento (em R, \texttt{sample} de um número $n$ sorteia de $1{:}n$).
+\item Esquecer o agrupamento por destino nas regressões individuais.
+\end{enumerate}
+
+\textbf{\emph{Checklist} antes de redigir.}
+\begin{itemize}[leftmargin=1.6em,label=$\square$]
+\item Totais populacionais e de migrantes conferidos com as publicações do IBGE.
+\item ECI com sinal normalizado, estável entre agregações e correlacionado com a renda.
+\item \emph{Proxy} TF validada em 2010, com o relatório arquivado.
+\item Primeiro e segundo estágios com controles idênticos.
+\item Diagnósticos de \emph{shares} e de choques executados e arquivados.
+\item Valores-p ajustados para os desfechos primários.
+\item Todas as tabelas reproduzidas do zero pelo script mestre.
+\item Diário de decisões atualizado.
+\end{itemize}
+
+% ============================================================================
+\appendix
+
+\section{Pseudocódigo em R}
+
+O pseudocódigo ilustra as etapas mais propensas a erro. Nomes de arquivos e colunas são indicativos; adaptar ao \emph{layout} efetivo.
+
+\needspace{8\baselineskip}
+\textbf{A.1 Harmonização (2022).}
+\begin{lstlisting}
+library(data.table); library(arrow)
+vars22 <- c("P0080","P0100","P0101","P0111","P0130","P0140","P0160","P0170",
+            "P0181","P0210","P0480","P0530","P0550","P0560","P0580","P0600",
+            "P0620","P0770","P0930","P0940","P0950","P0960","P0970","P0980",
+            "P1020","P1040","P1080","P1100")
+p22 <- as.data.table(read_parquet("dados/intermed/p22.parquet", col_select = vars22))
+esp <- c("8888888", "9999999")                       # codigos especiais
+p22[, mun_ant := fifelse(P0560 == 1 & !(P0580 %in% esp), P0580, NA_character_)]
+p22[, `:=`(idade = P0181, peso = P0111, mun_res = P0080,
+           ocupado = as.integer(P0960 == 1),
+           formal  = fifelse(P0960 == 1,
+                             as.integer(P1020 %in% c(1, 3, 5, 7) | P0940 == 1),
+                             NA_integer_),
+           ln_w    = fifelse(P1080 > 0, log(P1080), NA_real_))]
+\end{lstlisting}
+
+\needspace{8\baselineskip}
+\textbf{A.2 Status migratório e fluxos.}
+\begin{lstlisting}
+xw <- fread("dados/aux/xw_mun_micro.csv", colClasses = "character")  # mun -> micro
+setkey(xw, mun)
+p22[, d := xw[.(mun_res), micro]]
+p22[, o := xw[.(mun_ant), micro]]
+p22[, migr_rec := !is.na(o) & o != d & P0550 <= 9]
+f1222 <- p22[migr_rec & idade %between% c(18, 64), .(M = sum(peso)), by = .(o, d)]
+\end{lstlisting}
+
+\needspace{8\baselineskip}
+\textbf{A.3 Complexidade (ECI).}
+\begin{lstlisting}
+eci_calc <- function(E) {                  # E: matriz regiao x atividade (emprego)
+  rca <- (E / rowSums(E)) / matrix(colSums(E) / sum(E), nrow(E), ncol(E), byrow = TRUE)
+  M  <- (rca >= 1) * 1
+  M  <- M[rowSums(M) > 0, colSums(M) > 0]
+  kr <- rowSums(M); kj <- colSums(M)
+  Mt <- (M / kr) %*% t(M / matrix(kj, nrow(M), ncol(M), byrow = TRUE))
+  K  <- Re(eigen(Mt)$vectors[, 2])          # segundo maior autovalor
+  eci <- (K - mean(K)) / sd(K)
+  if (cor(eci, kr) < 0) eci <- -eci         # normalizacao do sinal
+  setNames(eci, rownames(M))
+}
+\end{lstlisting}
+
+\needspace{8\baselineskip}
+\textbf{A.4 Instrumento de Card com \emph{leave-one-out} e recentralização.}
+\begin{lstlisting}
+s0510 <- f0510[, .(d, s = M / sum(M)), by = o]            # s_od: soma 1 em d
+out   <- f1222[, .(O = sum(M)), by = o]                    # saidas 2012-22
+z <- merge(s0510, out, by = "o")
+z <- merge(z, f1222[, .(o, d, Mod = M)], by = c("o", "d"), all.x = TRUE)
+z[is.na(Mod), Mod := 0][, O_loo := O - Mod]                # leave-one-out
+z <- merge(z, grupo, by = "o")                             # colunas o, k (L/H)
+inst <- z[, .(Z = sum(s * O_loo)), by = .(d, k)]
+inst <- merge(inst, pop10[, .(d, P)], by = "d")[, Z := Z / P]
+
+# recentralizacao: permuta os choques dentro da Grande Regiao
+set.seed(20260831); S <- 1000
+draws <- replicate(S, {
+  gp <- copy(choques)[, g_hat := g_hat[sample.int(.N)], by = regiao]
+  ex <- merge(expo, gp, by = "o")                          # expo: o, d, k, w
+  ex[, .(Z = sum(w * g_hat)), by = .(d, k)][order(d, k), Z]
+})
+mu <- rowMeans(draws)                                      # E[Z], ordem (d, k)
+\end{lstlisting}
+
+\needspace{8\baselineskip}
+\textbf{A.5 Bloco A (2SLS com \texttt{fixest}).}
+\begin{lstlisting}
+library(fixest)
+ctrl <- "lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H"
+f_iv <- as.formula(paste("dy ~", ctrl, "| uf | mL + mH ~ zL + zH"))
+iv <- feols(f_iv, data = A, weights = ~P2010, vcov = "hetero")
+summary(iv, stage = 1)                     # primeiros estagios
+fitstat(iv, ~ ivf + kpr)                   # F de primeiro estagio; Kleibergen-Paap
+\end{lstlisting}
+
+\needspace{8\baselineskip}
+\textbf{A.6 Bloco B (efeitos fixos de destino $\times$ censo).}
+\begin{lstlisting}
+b1 <- feols(formal ~ L + H + i(educ5) + idade + I(idade^2) + mulher + i(raca) +
+              i(cond_dom) + urbano | d^ano,
+            data = ind, weights = ~peso, cluster = ~d)
+car::linearHypothesis(b1, "L = H")         # teste theta_L = theta_H
+\end{lstlisting}
+
+\clearpage
+\section{Ferramentas sugeridas}
+
+\begin{table}[!htbp]
+\centering
+\caption{Ferramentas por tarefa}\label{tab:ferr}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}YY@{}}
+\toprule
+\textbf{Tarefa} & \textbf{R} & \textbf{Stata} \\
+\midrule
+Leitura e manipulação & \texttt{data.table}; \texttt{arrow} (parquet) & \texttt{import delimited}; \texttt{infix} \\
+Geografia e mapas & \texttt{geobr}; \texttt{sf} & \texttt{spmap} \\
+Complexidade econômica & \texttt{economiccomplexity} & rotina própria (Mata) \\
+VI com efeitos fixos & \texttt{fixest} & \texttt{ivreghdfe}; \texttt{ivreg2} (opção \texttt{first}, com $F$ de Sanderson--Windmeijer) \\
+Erros AKM & \texttt{ShiftShareSE} & --- \\
+Agregação aos choques & porte do \texttt{ssaggregate} & \texttt{ssaggregate} \\
+Pesos de Rotemberg & \texttt{bartik.weight} & \texttt{bartik\_weight} \\
+Intervalos de Anderson--Rubin & \texttt{ivmodel} & \texttt{weakiv} \\
+$F$ efetivo (Montiel Olea--Pflueger) & --- & \texttt{weakivtest} \\
+Romano--Wolf & rotina própria & \texttt{rwolf} \\
+Oaxaca--Blinder & \texttt{oaxaca} & \texttt{oaxaca} \\
+Agrupamento múltiplo & \texttt{fixest} & \texttt{reghdfe} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\noindent\begin{minipage}{\textwidth}\scriptsize
+\textit{Nota}: nomes de pacotes conforme as versões disponíveis na data deste guia; conferir a documentação antes de usar.
+\end{minipage}
+\end{table}
+
+% ============================================================================
+\clearpage
+\begin{center}\large\bfseries Referências\end{center}
+\vspace{-0.4em}
+{\footnotesize
+\begin{list}{}{\setlength{\leftmargin}{1.4em}\setlength{\itemindent}{-1.4em}%
+  \setlength{\itemsep}{2.2pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}}
+\raggedright
+
+\item \textsc{Adão}, R.; \textsc{Kolesár}, M.; \textsc{Morales}, E. Shift-share designs: theory and inference. \textbf{Quarterly Journal of Economics}, v.~134, n.~4, p.~1949--2010, 2019.
+
+\item \textsc{Altonji}, J. G.; \textsc{Card}, D. The effects of immigration on the labor market outcomes of less-skilled natives. In: \textsc{Abowd}, J. M.; \textsc{Freeman}, R. B. (ed.). \textbf{Immigration, Trade, and the Labor Market}. Chicago: University of Chicago Press, 1991. p.~201--234.
+
+\item \textsc{Anderson}, M. L. Multiple inference and gender differences in the effects of early intervention: a reevaluation of the Abecedarian, Perry Preschool, and Early Training projects. \textbf{Journal of the American Statistical Association}, v.~103, n.~484, p.~1481--1495, 2008.
+
+\item \textsc{Anderson}, T. W.; \textsc{Rubin}, H. Estimation of the parameters of a single equation in a complete system of stochastic equations. \textbf{Annals of Mathematical Statistics}, v.~20, n.~1, p.~46--63, 1949.
+
+\item \textsc{Andrews}, I.; \textsc{Stock}, J. H.; \textsc{Sun}, L. Weak instruments in instrumental variables regression: theory and practice. \textbf{Annual Review of Economics}, v.~11, p.~727--753, 2019.
+
+\item \textsc{Angrist}, J. D.; \textsc{Pischke}, J.-S. \textbf{Mostly Harmless Econometrics: An Empiricist's Companion}. Princeton: Princeton University Press, 2009.
+
+\item \textsc{Autor}, D.; \textsc{Dorn}, D.; \textsc{Hanson}, G. The China syndrome: local labor market effects of import competition in the United States. \textbf{American Economic Review}, v.~103, n.~6, p.~2121--2168, 2013.
+
+\item \textsc{Autor}, D. H.; \textsc{Levy}, F.; \textsc{Murnane}, R. J. The skill content of recent technological change: an empirical exploration. \textbf{Quarterly Journal of Economics}, v.~118, n.~4, p.~1279--1333, 2003.
+
+\item \textsc{Bahar}, D.; \textsc{Rapoport}, H. Migration, knowledge diffusion and the comparative advantage of nations. \textbf{Economic Journal}, v.~128, n.~612, p.~F273--F305, 2018.
+
+\item \textsc{Balassa}, B. Trade liberalisation and “revealed” comparative advantage. \textbf{The Manchester School}, v.~33, n.~2, p.~99--123, 1965.
+
+\item \textsc{Bartik}, T. J. \textbf{Who Benefits from State and Local Economic Development Policies?} Kalamazoo: W. E. Upjohn Institute for Employment Research, 1991.
+
+\item \textsc{Blanchard}, O. J.; \textsc{Katz}, L. F. Regional evolutions. \textbf{Brookings Papers on Economic Activity}, n.~1, p.~1--75, 1992.
+
+\item \textsc{Blinder}, A. S. Wage discrimination: reduced form and structural estimates. \textbf{Journal of Human Resources}, v.~8, n.~4, p.~436--455, 1973.
+
+\item \textsc{Borjas}, G. J. Assimilation, changes in cohort quality, and the earnings of immigrants. \textbf{Journal of Labor Economics}, v.~3, n.~4, p.~463--489, 1985.
+
+\item \textsc{Borjas}, G. J. Self-selection and the earnings of immigrants. \textbf{American Economic Review}, v.~77, n.~4, p.~531--553, 1987.
+
+\item \textsc{Borjas}, G. J. The labor demand curve is downward sloping: reexamining the impact of immigration on the labor market. \textbf{Quarterly Journal of Economics}, v.~118, n.~4, p.~1335--1374, 2003.
+
+\item \textsc{Borjas}, G. J. Native internal migration and the labor market impact of immigration. \textbf{Journal of Human Resources}, v.~41, n.~2, p.~221--258, 2006.
+
+\item \textsc{Borjas}, G. J.; \textsc{Bratsberg}, B. Who leaves? The outmigration of the foreign-born. \textbf{Review of Economics and Statistics}, v.~78, n.~1, p.~165--176, 1996.
+
+\item \textsc{Borusyak}, K.; \textsc{Hull}, P. Nonrandom exposure to exogenous shocks. \textbf{Econometrica}, v.~91, n.~6, p.~2155--2185, 2023.
+
+\item \textsc{Borusyak}, K.; \textsc{Hull}, P.; \textsc{Jaravel}, X. Quasi-experimental shift-share research designs. \textbf{Review of Economic Studies}, v.~89, n.~1, p.~181--213, 2022.
+
+\item \textsc{Boustan}, L. P.; \textsc{Fishback}, P. V.; \textsc{Kantor}, S. The effect of internal migration on local labor markets: American cities during the Great Depression. \textbf{Journal of Labor Economics}, v.~28, n.~4, p.~719--746, 2010.
+
+\item \textsc{Cameron}, A. C.; \textsc{Gelbach}, J. B.; \textsc{Miller}, D. L. Robust inference with multiway clustering. \textbf{Journal of Business \& Economic Statistics}, v.~29, n.~2, p.~238--249, 2011.
+
+\item \textsc{Card}, D. Immigrant inflows, native outflows, and the local labor market impacts of higher immigration. \textbf{Journal of Labor Economics}, v.~19, n.~1, p.~22--64, 2001.
+
+\item \textsc{Card}, D. Immigration and inequality. \textbf{American Economic Review}, v.~99, n.~2, p.~1--21, 2009.
+
+\item \textsc{Card}, D.; \textsc{Peri}, G. Immigration economics by George J. Borjas: a review essay. \textbf{Journal of Economic Literature}, v.~54, n.~4, p.~1333--1349, 2016.
+
+\item \textsc{Chiquiar}, D.; \textsc{Hanson}, G. H. International migration, self-selection, and the distribution of wages: evidence from Mexico and the United States. \textbf{Journal of Political Economy}, v.~113, n.~2, p.~239--281, 2005.
+
+\item \textsc{Chiswick}, B. R. The effect of Americanization on the earnings of foreign-born men. \textbf{Journal of Political Economy}, v.~86, n.~5, p.~897--921, 1978.
+
+\item \textsc{Christensen}, G.; \textsc{Miguel}, E. Transparency, reproducibility, and the credibility of economics research. \textbf{Journal of Economic Literature}, v.~56, n.~3, p.~920--980, 2018.
+
+\item \textsc{Conley}, T. G. GMM estimation with cross sectional dependence. \textbf{Journal of Econometrics}, v.~92, n.~1, p.~1--45, 1999.
+
+\item \textsc{Corseuil}, C. H.; \textsc{Foguel}, M. N. \textbf{Uma sugestão de deflatores para rendas obtidas a partir de algumas pesquisas domiciliares do IBGE}. Rio de Janeiro: Ipea, 2002. (Texto para Discussão, n.~897).
+
+\item \textsc{Costa}, F.; \textsc{Garred}, J.; \textsc{Pessoa}, J. P. Winners and losers from a commodities-for-manufactures trade boom. \textbf{Journal of International Economics}, v.~102, p.~50--69, 2016.
+
+\item \textsc{Derenoncourt}, E. Can you move to opportunity? Evidence from the Great Migration. \textbf{American Economic Review}, v.~112, n.~2, p.~369--408, 2022.
+
+\item \textsc{Dix-Carneiro}, R.; \textsc{Kovak}, B. K. Trade liberalization and regional dynamics. \textbf{American Economic Review}, v.~107, n.~10, p.~2908--2946, 2017.
+
+\item \textsc{Dix-Carneiro}, R.; \textsc{Kovak}, B. K. Margins of labor market adjustment to trade. \textbf{Journal of International Economics}, v.~117, p.~125--142, 2019.
+
+\item \textsc{Dustmann}, C.; \textsc{Frattini}, T.; \textsc{Preston}, I. P. The effect of immigration along the distribution of wages. \textbf{Review of Economic Studies}, v.~80, n.~1, p.~145--173, 2013.
+
+\item \textsc{Ehrl}, P. Minimum comparable areas for the period 1872--2010: an aggregation of Brazilian municipalities. \textbf{Estudos Econômicos}, v.~47, n.~1, p.~215--229, 2017.
+
+\item \textsc{Goldsmith-Pinkham}, P.; \textsc{Sorkin}, I.; \textsc{Swift}, H. Bartik instruments: what, when, why, and how. \textbf{American Economic Review}, v.~110, n.~8, p.~2586--2624, 2020.
+
+\item \textsc{Hanson}, G. H.; \textsc{McIntosh}, C. The great Mexican emigration. \textbf{Review of Economics and Statistics}, v.~92, n.~4, p.~798--810, 2010.
+
+\item \textsc{Harris}, J. R.; \textsc{Todaro}, M. P. Migration, unemployment and development: a two-sector analysis. \textbf{American Economic Review}, v.~60, n.~1, p.~126--142, 1970.
+
+\item \textsc{Hartog}, J. Over-education and earnings: where are we, where should we go? \textbf{Economics of Education Review}, v.~19, n.~2, p.~131--147, 2000.
+
+\item \textsc{Hausman}, J. A. Specification tests in econometrics. \textbf{Econometrica}, v.~46, n.~6, p.~1251--1271, 1978.
+
+\item \textsc{Hausmann}, R. \emph{et al.} \textbf{The Atlas of Economic Complexity: Mapping Paths to Prosperity}. Cambridge, MA: MIT Press, 2014.
+
+\item \textsc{Heckman}, J. J. Sample selection bias as a specification error. \textbf{Econometrica}, v.~47, n.~1, p.~153--161, 1979.
+
+\item \textsc{IBGE}. \textbf{Arranjos populacionais e concentrações urbanas do Brasil}. 2. ed. Rio de Janeiro: IBGE, 2016.
+
+\item \textsc{IBGE}. \textbf{Divisão regional do Brasil em regiões geográficas imediatas e regiões geográficas intermediárias: 2017}. Rio de Janeiro: IBGE, 2017.
+
+\item \textsc{IBGE}. \textbf{Censo Demográfico 2022: notas metodológicas 05/2026 --- microdados da amostra do Censo Demográfico 2022}. Rio de Janeiro: IBGE, 2026.
+
+\item \textsc{Jaeger}, D. A.; \textsc{Ruist}, J.; \textsc{Stuhler}, J. \textbf{Shift-share instruments and the impact of immigration}. Cambridge, MA: NBER, 2018. (NBER Working Paper, n.~24285).
+
+\item \textsc{Jaffe}, A. B. Technological opportunity and spillovers of R\&D: evidence from firms' patents, profits, and market value. \textbf{American Economic Review}, v.~76, n.~5, p.~984--1001, 1986.
+
+\item \textsc{Kiker}, B. F.; \textsc{Santos}, M. C.; \textsc{Mendes de Oliveira}, M. Overeducation and undereducation: evidence for Portugal. \textbf{Economics of Education Review}, v.~16, n.~2, p.~111--125, 1997.
+
+\item \textsc{Kleibergen}, F.; \textsc{Paap}, R. Generalized reduced rank tests using the singular value decomposition. \textbf{Journal of Econometrics}, v.~133, n.~1, p.~97--126, 2006.
+
+\item \textsc{Kling}, J. R.; \textsc{Liebman}, J. B.; \textsc{Katz}, L. F. Experimental analysis of neighborhood effects. \textbf{Econometrica}, v.~75, n.~1, p.~83--119, 2007.
+
+\item \textsc{Lee}, D. S.; \textsc{McCrary}, J.; \textsc{Moreira}, M. J.; \textsc{Porter}, J. Valid \emph{t}-ratio inference for IV. \textbf{American Economic Review}, v.~112, n.~10, p.~3260--3290, 2022.
+
+\item \textsc{Manacorda}, M.; \textsc{Manning}, A.; \textsc{Wadsworth}, J. The impact of immigration on the structure of wages: theory and evidence from Britain. \textbf{Journal of the European Economic Association}, v.~10, n.~1, p.~120--151, 2012.
+
+\item \textsc{Marengo}, J. A.; \textsc{Torres}, R. R.; \textsc{Alves}, L. M. Drought in Northeast Brazil: past, present, and future. \textbf{Theoretical and Applied Climatology}, v.~129, p.~1189--1200, 2017.
+
+\item \textsc{Mealy}, P.; \textsc{Farmer}, J. D.; \textsc{Teytelboym}, A. Interpreting economic complexity. \textbf{Science Advances}, v.~5, n.~1, eaau1705, 2019.
+
+\item \textsc{Mihaylov}, E.; \textsc{Tijdens}, K. \textbf{Measuring the routine and non-routine task content of 427 four-digit ISCO-08 occupations}. Amsterdam: Tinbergen Institute, 2019. (Discussion Paper, TI 2019-035/V).
+
+\item \textsc{Mincer}, J. \textbf{Schooling, Experience, and Earnings}. New York: NBER; Columbia University Press, 1974.
+
+\item \textsc{Montiel Olea}, J. L.; \textsc{Pflueger}, C. A robust test for weak instruments. \textbf{Journal of Business \& Economic Statistics}, v.~31, n.~3, p.~358--369, 2013.
+
+\item \textsc{Moretti}, E. Local labor markets. In: \textsc{Ashenfelter}, O.; \textsc{Card}, D. (ed.). \textbf{Handbook of Labor Economics}. Amsterdam: Elsevier, 2011. v.~4B, p.~1237--1313.
+
+\item \textsc{Murphy}, K. M.; \textsc{Welch}, F. Empirical age-earnings profiles. \textbf{Journal of Labor Economics}, v.~8, n.~2, p.~202--229, 1990.
+
+\item \textsc{Neffke}, F.; \textsc{Henning}, M. Skill relatedness and firm diversification. \textbf{Strategic Management Journal}, v.~34, n.~3, p.~297--316, 2013.
+
+\item \textsc{Oaxaca}, R. Male-female wage differentials in urban labor markets. \textbf{International Economic Review}, v.~14, n.~3, p.~693--709, 1973.
+
+\item \textsc{Ottaviano}, G. I. P.; \textsc{Peri}, G. Rethinking the effect of immigration on wages. \textbf{Journal of the European Economic Association}, v.~10, n.~1, p.~152--197, 2012.
+
+\item \textsc{Peri}, G.; \textsc{Sparber}, C. Task specialization, immigration, and wages. \textbf{American Economic Journal: Applied Economics}, v.~1, n.~3, p.~135--169, 2009.
+
+\item \textsc{Peri}, G.; \textsc{Sparber}, C. Assessing inherent model bias: an application to native displacement in response to immigration. \textbf{Journal of Urban Economics}, v.~69, n.~1, p.~82--91, 2011.
+
+\item \textsc{Romano}, J. P.; \textsc{Wolf}, M. Stepwise multiple testing as formalized data snooping. \textbf{Econometrica}, v.~73, n.~4, p.~1237--1282, 2005.
+
+\item \textsc{Sanderson}, E.; \textsc{Windmeijer}, F. A weak instrument $F$-test in linear IV models with multiple endogenous variables. \textbf{Journal of Econometrics}, v.~190, n.~2, p.~212--221, 2016.
+
+\item \textsc{Santos Júnior}, E. R.; \textsc{Ferreira}, P. C.; \textsc{Menezes-Filho}, N. Migração, seleção e diferenças regionais de renda no Brasil. \textbf{Pesquisa e Planejamento Econômico}, v.~35, n.~3, p.~299--331, 2005.
+
+\item \textsc{Solon}, G.; \textsc{Haider}, S. J.; \textsc{Wooldridge}, J. M. What are we weighting for? \textbf{Journal of Human Resources}, v.~50, n.~2, p.~301--316, 2015.
+
+\item \textsc{Souza}, P. H. G. F.; \textsc{Osorio}, R. G.; \textsc{Soares}, S. S. D. \textbf{Uma metodologia para simular o Programa Bolsa Família}. Brasília: Ipea, 2011. (Texto para Discussão, n.~1654).
+
+\item \textsc{Stock}, J. H.; \textsc{Yogo}, M. Testing for weak instruments in linear IV regression. In: \textsc{Andrews}, D. W. K.; \textsc{Stock}, J. H. (ed.). \textbf{Identification and Inference for Econometric Models: Essays in Honor of Thomas Rothenberg}. Cambridge: Cambridge University Press, 2005. p.~80--108.
+
+\item \textsc{Wooldridge}, J. M. \textbf{Econometric Analysis of Cross Section and Panel Data}. 2. ed. Cambridge, MA: MIT Press, 2010.
+
+\item \textsc{Youden}, W. J. Index for rating diagnostic tests. \textbf{Cancer}, v.~3, n.~1, p.~32--35, 1950.
+
+\end{list}
+}
+
+\end{document}
