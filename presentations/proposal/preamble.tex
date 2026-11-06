@@ -3,6 +3,43 @@
 % ============================================================
 \usetheme{CambridgeUS}
 \usecolortheme{default}
+
+% ============================================================
+% PALETAS DE CORES
+% ------------------------------------------------------------
+% A paleta ativa é escolhida em presentation.tex (\tema).
+% Sintaxe: \definirpaleta{nome}{cor principal}{fundo do meio do rodapé}
+%   - cor principal: barras de título, rodapé, blocos, quebras de seção e diagramas
+%   - fundo do meio: container central do rodapé (título curto)
+% Cores em HEX, sem o #.
+\newcommand{\definirpaleta}[3]{%
+    \expandafter\def\csname paleta@#1\endcsname{%
+        \definecolor{corprincipal}{HTML}{#2}%
+        \definecolor{cormeio}{HTML}{#3}%
+    }%
+}
+\definirpaleta{cambridge}{A30000}{DDDDDD} % vermelho original do CambridgeUS
+\definirpaleta{grafite}{2C2C2C}{DDDDDD}   % cinza-chumbo
+\definirpaleta{azul}{1F3A5F}{E8EEF5}      % azul profundo
+\definirpaleta{petroleo}{14505C}{E3EEF0}  % azul-petróleo (teal)
+\definirpaleta{verde}{2E5E3A}{E6EFE7}     % verde escuro
+\definirpaleta{vinho}{7A2E3A}{F2E6E8}     % bordô suave
+\definirpaleta{roxo}{4B2E63}{ECE6F1}      % roxo
+\definirpaleta{terracota}{A0461E}{F3E6DC} % laranja queimado
+
+% Aplica a paleta escolhida (erro claro se o nome não existir)
+\ifcsname paleta@\tema\endcsname
+    \csname paleta@\tema\endcsname
+\else
+    \PackageError{preamble}{Paleta '\tema' nao definida}{Veja as opcoes em preamble.tex}
+\fi
+
+% Aplica a cor principal às barras (título, frametitle, rodapé e blocos)
+\setbeamercolor{author in head/foot}{bg=corprincipal,fg=white}
+\setbeamercolor{date in head/foot}{bg=corprincipal,fg=white}
+\setbeamercolor{title in head/foot}{bg=cormeio,fg=corprincipal}
+% ============================================================
+
 \setbeamertemplate{headline}{}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{bibliography item}{}
@@ -14,6 +51,7 @@
 \setbeamercolor{frametitle}{use=author in head/foot, bg=author in head/foot.bg, fg=white}
 \setbeamercolor{normal text}{fg=black}
 \setbeamercolor{structure}{fg=black}
+\setbeamercolor{alerted text}{fg=corprincipal}
 \setbeamertemplate{blocks}[rounded][shadow=false]
 \setbeamercolor{block title}{use=author in head/foot,fg=black,bg=author in head/foot.bg!20}
 \setbeamercolor{block body}{use=author in head/foot,fg=black,bg=white}
@@ -73,9 +111,6 @@
     (\forcsvlist{\citeabntitem}{#2}\ifstrempty{#1}{}{, p.~#1})%
     \endgroup
 }
-
-% Cor do tema (fundo do rodapé e dos títulos) para as figuras em TikZ
-\colorlet{tema}{darkred!80!black}
 
 % Notação do desenho empírico
 \newcommand{\ECI}{\mathrm{ECI}}

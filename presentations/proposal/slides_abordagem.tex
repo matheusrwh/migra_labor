@@ -7,40 +7,24 @@
 % -------------------------------------
 
 % #################################################
-% DADOS
+% DADOS E MEDIDAS
 % #################################################
-\begin{frame}{Abordagem - Dados}
+\begin{frame}{Abordagem - Dados e medidas}
     \begin{itemize}
-        \item \textbf{Fonte}: microdados da amostra dos Censos Demográficos de 2010 (público) e de 2022 (acesso controlado, que identifica município, ocupação e atividade).
-        \item \textbf{Unidade}: as 558 microrregiões, compatibilizadas entre os censos, como mercados de trabalho locais \citeabnt{DixCarneiroKovak2017, Ehrl2017}; pessoas de 18 a 64 anos.
-        \item \textbf{Populações}:
-        \begin{itemize}
-            \item \textit{residentes estabelecidos}: naturais que nunca moraram fora ou residentes há dez anos ou mais;
-            \item \textit{migrantes recentes}: residência anterior ou de data fixa em outra microrregião.
-        \end{itemize}
-        \item \textbf{Desfechos} (2010 $\rightarrow$ 2022): ocupação, formalidade, rendimento do trabalho, ocupações elementares, emigração dos residentes, sofisticação produtiva do destino e transferências de renda.
+        \item \textbf{Dados}: amostra dos Censos de 2010 e 2022; 558 microrregiões como mercados de trabalho locais \citeabnt{DixCarneiroKovak2017}; 18 a 64 anos.
+        \item \textbf{Populações}: \textit{residentes estabelecidos} (no município há dez anos ou mais) e \textit{migrantes recentes} (vindos de outra microrregião nos dez anos anteriores).
+        \item \textbf{Complexidade da origem}: ECI de 2010 \citeabnt{HidalgoHausmann2009}; origens $L$ no tercil inferior, $H$ nas demais.
+        \item \textbf{Distância de capacidades} entre origem e destino, com as estruturas de emprego de 2010:
     \end{itemize}
-\end{frame}
-
-% #################################################
-% COMPLEXIDADE DA ORIGEM
-% #################################################
-\begin{frame}{Abordagem - Complexidade e distância de capacidades}
-    Índice de complexidade econômica \citeabnt{HidalgoHausmann2009, Hausmann2014}, com o emprego por microrregião $r$ e atividade $j$ em \textbf{2010}, pré-determinado em relação aos fluxos:
 
     \begin{equation*}
-        M_{rj}=\ind\left[\mathrm{RCA}_{rj}\ge1\right],\qquad
-        \tilde M_{rr'}=\sum_j\frac{M_{rj}\,M_{r'j}}{k_{r,0}\,k_{j,0}},\qquad
-        \ECI_r=\frac{K_r-\bar K}{\mathrm{dp}(K)}
+        D_{od}=1-\cos(\omega_o,\omega_d)
     \end{equation*}
 
-    \noindent onde $k_{r,0}$ é a diversidade da região, $k_{j,0}$ é a ubiquidade da atividade e $K$ é o autovetor associado ao segundo maior autovalor de $\tilde M$.
-
-    \vspace{.2cm}
+    \noindent onde $\omega$ são as participações do emprego por setor (ou por ocupação). Pares no terço superior são \textit{distantes}; os demais, \textit{próximos}.
 
     \begin{itemize}
-        \item \textbf{Grupos de origem}: $\mathcal O_L$ reúne o tercil inferior do ECI, ponderado pela população; $\mathcal O_H$, as demais origens.
-        \item \textbf{Distância de capacidades}: $D_{od}=1-\cos(\omega_o,\omega_d)$, sobre as participações do emprego por setor e por ocupação, mede a \textbf{afinidade} entre origem e destino. Pares no terço superior são \textit{distantes}; os demais, \textit{próximos}.
+        \item \textbf{Desfechos}: ocupação, formalidade, rendimento, ocupação elementar e transferências.
     \end{itemize}
 \end{frame}
 
@@ -52,19 +36,19 @@
         \begin{column}{0.50\textwidth}
             \centering
             \begin{tikzpicture}[font=\scriptsize,
-                caixa/.style={draw=tema, rounded corners=2pt, fill=tema!8, align=center,
+                caixa/.style={draw=corprincipal, rounded corners=2pt, fill=corprincipal!8, align=center,
                     text width=2.3cm, minimum height=0.95cm},
                 seta/.style={-{Latex[length=2mm]}, thick}]
                 \node[caixa] (L) at (0,1.15) {Origens $\mathcal O_L$\\(ECI baixo)};
                 \node[caixa] (H) at (0,-1.15) {Origens $\mathcal O_H$\\(ECI alto)};
                 \node[caixa] (M) at (4.0,1.15) {Migrantes\\recentes};
                 \node[caixa] (R) at (4.0,-1.15) {Residentes\\estabelecidos};
-                \node[draw=tema, dashed, rounded corners=3pt, inner sep=7pt, fit=(M)(R),
+                \node[draw=corprincipal, dashed, rounded corners=3pt, inner sep=7pt, fit=(M)(R),
                     label={[font=\scriptsize\bfseries]above:Destino $d$}] {};
                 \draw[seta] (L.east) -- node[above] {$m^L_d$} ([yshift=0.15cm]M.west);
                 \draw[seta] (H.east) -- node[sloped, above] {$m^H_d$} ([yshift=-0.25cm]M.west);
-                \draw[seta, tema] ([xshift=-0.55cm]M.south) -- node[left, align=right, tema] {\textbf{A}\\$\beta_L,\beta_H$} ([xshift=-0.55cm]R.north);
-                \draw[{Latex[length=2mm]}-{Latex[length=2mm]}, thick, dashed, tema] ([xshift=0.55cm]M.south) -- node[right, align=left, tema] {\textbf{B}\\$\theta_L,\theta_H$} ([xshift=0.55cm]R.north);
+                \draw[seta, corprincipal] ([xshift=-0.55cm]M.south) -- node[left, align=right, corprincipal] {\textbf{A}\\$\beta_L,\beta_H$} ([xshift=-0.55cm]R.north);
+                \draw[{Latex[length=2mm]}-{Latex[length=2mm]}, thick, dashed, corprincipal] ([xshift=0.55cm]M.south) -- node[right, align=left, corprincipal] {\textbf{B}\\$\theta_L,\theta_H$} ([xshift=0.55cm]R.north);
             \end{tikzpicture}
         \end{column}
         \begin{column}{0.48\textwidth}
@@ -85,94 +69,45 @@
 % #################################################
 % BLOCO A
 % #################################################
-\begin{frame}{Abordagem - Bloco A, especificação}
-    \textbf{Tratamento}: influxo de migrantes de 18 a 64 anos vindos do grupo de origem $k$ em 2012--22, relativo à população do destino em 2010:
+\begin{frame}{Abordagem - Bloco A, externalidade sobre os residentes}
+    Em diferenças longas entre 2010 e 2022, na microrregião de destino:
 
     \begin{equation}
-        m^k_d=\frac{1}{P^{2010}_d}\sum_{o\in\mathcal O_k(d)}M^{\,\per{12--22}}_{od},\qquad k\in\{L,H\}\ \text{ou}\ k\in\{dist,prox\}
+        \Delta y_d=\sum_k\beta_k\,m^k_d+\mathbf x_d'\delta+\alpha_{u(d)}+\varepsilon_d,\qquad k\in\{dist,prox\}\ \text{ou}\ k\in\{L,H\}
     \end{equation}
 
-    \noindent onde $\mathcal O_k(d)$ agrupa as origens pelo nível ($L$: tercil inferior do ECI) ou pela distância ao destino ($dist$: $D_{od}$ no terço superior).
+    \noindent onde $m^k_d$ é o influxo de migrantes de 2012--22 do grupo $k$ sobre a população de 2010, $\mathbf x_d$ são controles de 2010 e $\alpha_{u(d)}$ são efeitos fixos de UF. Hipótese: $\beta_{dist}<0$ e $\beta_{dist}<\beta_{prox}$.
 
-    \textbf{Especificação} em diferenças longas entre 2010 e 2022:
+    \vspace{.1cm}
 
-    \begin{equation}
-        \Delta y_d=\beta_L\,m^L_d+\beta_H\,m^H_d+\mathbf x_d'\delta+\alpha_{u(d)}+\varepsilon_d
-    \end{equation}
-
-    \noindent onde $\Delta y_d$ é a variação do desfecho entre os residentes estabelecidos, $\mathbf x_d$ reúne controles com características de 2010 e $\alpha_{u(d)}$ são efeitos fixos de UF; ponderação pela população de 2010.
-
-    \vspace{.3cm}
-
-    \begin{itemize}
-        \item Hipótese prevê $\beta_L<0$ e $\beta_L<\beta_H$; pela distância, $\beta_{dist}<0$ e $\beta_{dist}<\beta_{prox}$.
-    \end{itemize}
-\end{frame}
-
-\begin{frame}{Abordagem - Bloco A, identificação}
-    Problema fundamental: migrantes escolhem destinos em expansão. O MQO tende a ser \textbf{viesado para cima} e a mascarar efeitos negativos.
-    
-    \vspace{.3cm}
-
-    Para mitigar, cada influxo é instrumentado por um \textit{shift-share} de \textbf{assentamento prévio} \citeabnt{Card2001}:
+    \textbf{Identificação}: migrantes escolhem destinos em expansão, e o MQO tende a mascarar efeitos negativos. Instrumento: \textit{shift-share} de assentamento prévio \citeabnt{Card2001}:
 
     \begin{equation}
         Z^k_d=\frac{1}{P^{2010}_d}\sum_{o\in\mathcal O_k(d)}s^{\,\per{05--10}}_{od}\,O^{\,\per{12--22}}_{o,-d}
     \end{equation}
 
-    \noindent onde os \textit{shares} são as redes de cada origem em 2005--10 e o \textit{shift} são as saídas da origem em 2012--22 para os demais destinos (\textit{leave-one-out}).
+    \noindent \textit{Shares}: redes de cada origem em 2005--10; \textit{shift}: saídas da origem em 2012--22 para os demais destinos. Erros-padrão de \citeonline{Adao2019}.
 \end{frame}
 
 % #################################################
 % BLOCO B
 % #################################################
-\begin{frame}{Abordagem - Bloco B, inserção dos migrantes}
-    Para o indivíduo $i$, residente no destino $d$ no censo $t$:
+\begin{frame}{Abordagem - Bloco B, custo de inserção dos migrantes}
+    Para o indivíduo $i$ no destino $d$ e no censo $t$, com os residentes estabelecidos como referência:
 
     \begin{equation}
         y_{idt}=\sum_k\theta_k\,G^k_{it}+\mathbf w_{it}'\varphi+\mu_{dt}+e_{idt}
     \end{equation}
 
-    \noindent onde $G^k_{it}$ indica migrante recente do grupo $k$, os residentes estabelecidos são a referência, $\mathbf w_{it}$ reúne escolaridade, idade, sexo, cor ou raça e situação urbana, e $\mu_{dt}$ são efeitos fixos de microrregião $\times$ censo.
+    \noindent onde $G^k_{it}$ indica migrante recente do grupo $k$ (distante ou próximo; $L$ ou $H$), $\mathbf w_{it}$ reúne escolaridade, idade, sexo e cor, e $\mu_{dt}$ são efeitos fixos de destino $\times$ censo. Medida do descasamento: $\theta_{dist}-\theta_{prox}$.
 
-    \begin{itemize}
-        \item \textbf{Nível}: $k\in\{L,H\}$; o hiato $\theta_L-\theta_H$ mede o custo associado à complexidade da origem.
-        \item \textbf{Distância}: $k\in\{dist,prox\}$; o hiato $\theta_{dist}-\theta_{prox}$ é a medida direta do descasamento.
-        \item \textbf{Nível e distância juntos}: quatro grupos ($L$ ou $H$ $\times$ distante ou próximo) mostram se os dois canais se somam ou se um absorve o outro.
-        \item \textbf{Desfechos}: ocupação, formalidade, rendimento, ocupação elementar, sobre-educação e transferências.
-    \end{itemize}
-\end{frame}
+    \vspace{.2cm}
 
-\begin{frame}{Abordagem - Bloco B, migrantes da mesma origem}
-    Só migrantes, com efeitos fixos de destino \textbf{e de origem}:
+    \textbf{Identificação}: só migrantes, com efeitos fixos de destino \textbf{e de origem}:
 
     \begin{equation}
         y_{iodt}=\kappa\,D_{od}+\mathbf w_{it}'\varphi+\mu_{dt}+\lambda_{ot}+e_{iodt}
     \end{equation}
 
-    \noindent onde $\lambda_{ot}$ absorve tudo o que é próprio da origem, inclusive o ECI. O parâmetro $\kappa$ é identificado por migrantes da mesma origem que foram para destinos a distâncias diferentes, comparados aos demais migrantes do mesmo destino.
-
-    \vspace{.2cm}
-
-    \begin{itemize}
-        \item \textbf{Nível \textit{versus} distância}: ECI$_o$ e $D_{od}$ na mesma regressão, com efeitos fixos de Grande Região de origem, para não confundir estrutura produtiva com identidade regional.
-        \item \textbf{Seleção e retorno por corredor}: salário previsto na origem \citeabnt{ChiquiarHanson2005} e taxa de retorno regredidos em $D_{od}$, com efeitos fixos de origem e de destino: quem migra para longe e quem volta.
-    \end{itemize}
-\end{frame}
-
-% #################################################
-% INFERÊNCIA E ROBUSTEZ
-% #################################################
-\begin{frame}{Abordagem - Inferência, diagnósticos e robustez}
-    \begin{itemize}
-        \item \textbf{Inferência}: erros-padrão de \citeonline{Adao2019} no Bloco A, robustos à correlação entre destinos expostos às mesmas origens (na partição por distância, uma mesma origem alimenta os dois instrumentos), e intervalos de \citeonline{AndersonRubin1949}; agrupamento por destino ou por origem no Bloco B.
-        \item \textbf{Diagnósticos}: $F$ condicionais de \citeonline{SandersonWindmeijer2016}; pesos de Rotemberg e balanceamento das origens que dirigem a estimativa \citeabnt{GoldsmithPinkham2020}; balanceamento do instrumento contra os níveis de 2010.
-        \item \textbf{Robustez}: corte de ``distante'' (mediana, distância contínua), medida do descasamento (setorial, ocupacional, hiato de complexidade $(\ECI_d-\ECI_o)^+$) e unidade espacial (agregação de áreas metropolitanas por pendularidade).
-    \end{itemize}
-
-    \vspace{.3cm}
-
-    \begin{block}{Ausência de pré-período}
-        Com apenas dois censos, não há teste de tendências prévias. O balanceamento em níveis de 2010 é um substituto imperfeito.
-    \end{block}
+    \noindent onde $\lambda_{ot}$ absorve tudo o que é próprio da origem, inclusive o ECI: $\kappa$ compara migrantes da mesma origem que foram para destinos a distâncias diferentes.
 \end{frame}
