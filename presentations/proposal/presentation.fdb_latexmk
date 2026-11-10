@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex presentation"] 1794317171.00294 "presentation.aux" "presentation.bbl" "presentation" 1794319688.81808 0
+["bibtex presentation"] 1794321729.77991 "presentation.aux" "presentation.bbl" "presentation" 1794322274.44949 0
   "./References.bib" 1793668709 9411 21c51a35c15360cf7b7012444fd9f859 ""
   "C:/Users/mathe/AppData/Local/Programs/MiKTeX/bibtex/bib/abntex2/abntex2-options.bib" 1543103229 5396 4eb260dac60f150ae608d45252853090 ""
   "C:/Users/mathe/AppData/Local/Programs/MiKTeX/bibtex/bst/abntex2/abntex2-alf.bst" 1543103230 60064 0819ac8568f9a482510a46e3a8a6f605 ""
-  "presentation.aux" 1794319688 7367 dc530afec07afb5838c8060b7aeae3ce "pdflatex"
+  "presentation.aux" 1794322273 4951 c34982af5bee32f3aaccb52ea12fab64 "pdflatex"
   (generated)
   "presentation.bbl"
   "presentation.blg"
   (rewritten before read)
-["pdflatex"] 1794319686.64028 "c:/Users/mathe/OneDrive/Documentos/Projetos/Acadêmico/Artigos/migra_labor/presentations/proposal/presentation.tex" "presentation.pdf" "presentation" 1794319688.81868 0
+["pdflatex"] 1794322272.3058 "c:/Users/mathe/OneDrive/Documentos/Projetos/Acadêmico/Artigos/migra_labor/presentations/proposal/presentation.tex" "presentation.pdf" "presentation" 1794322274.44998 0
   "C:/Users/mathe/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1793924637 84337 09a9ad228ef7e34d6f9cbf497373c91e ""
   "C:/Users/mathe/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecsi0800.pk" 1793668379 19400 7cdf8b10151d6d125d807b1c92029589 ""
   "C:/Users/mathe/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecsi0900.pk" 1793668400 22084 479a2cc44854409249d1142d7f64fd79 ""
@@ -270,16 +270,16 @@
   "c:/Users/mathe/OneDrive/Documentos/Projetos/Acadêmico/Artigos/migra_labor/presentations/proposal/presentation.tex" 1794315055 872 7e8703a127f46db38ee9e0749ca199c6 ""
   "metadata.tex" 1794315373 597 e0267d4be390966c4a0173454befa6c8 ""
   "preamble.tex" 1793923894 4542 8f82fdccdcc78d38c7c4fc7120557d5d ""
-  "presentation.aux" 1794319688 7367 dc530afec07afb5838c8060b7aeae3ce "pdflatex"
-  "presentation.bbl" 1794317171 4751 8e3c38cae315425ff2301b0b50fdbece "bibtex presentation"
-  "presentation.nav" 1794319688 1974 46f13f384f6ade0b3d8d63904ce18e06 "pdflatex"
-  "presentation.out" 1794319688 536 8c75e0c6e1f06001555dc19072ebd3ad "pdflatex"
+  "presentation.aux" 1794322273 4951 c34982af5bee32f3aaccb52ea12fab64 "pdflatex"
+  "presentation.bbl" 1794321729 2252 0507e8183fcec1bfa6129ee21b1beac1 "bibtex presentation"
+  "presentation.nav" 1794322273 1784 97658b621c76ac55621738fb53e86833 "pdflatex"
+  "presentation.out" 1794322273 536 8c75e0c6e1f06001555dc19072ebd3ad "pdflatex"
   "presentation.tex" 1794315055 872 7e8703a127f46db38ee9e0749ca199c6 ""
   "slides.tex" 1794225399 232 007ebf42a361b92f446023856683ce6f ""
-  "slides_abordagem.tex" 1794319686 9749 a98237ef8f0d9db3be298fd933ac7cc9 ""
+  "slides_abordagem.tex" 1794320034 9749 a98237ef8f0d9db3be298fd933ac7cc9 ""
   "slides_conclusao.tex" 1793924643 1513 37ead2a5264d7c9ce23192fa9ac03907 ""
-  "slides_esperados.tex" 1793923340 2050 c2d8594a773ebd2fecaa0dbd23ad5628 ""
-  "slides_intro.tex" 1794318933 4599 4d314ec0119a8f04394a1bbdb3064b40 ""
+  "slides_esperados.tex" 1794322271 2050 6b549ef11b8ded7ec2dec1d3fc28765b ""
+  "slides_intro.tex" 1794321724 4629 ef3870b6e0d41dd56aea8fb082ce19aa ""
   (generated)
   "presentation.aux"
   "presentation.log"
