@@ -1,35 +1,40 @@
+# ==============================================================
+# CONFIGURAÇÃO DO PROJETO: pastas e parâmetros gerais
+# --------------------------------------------------------------
+# Funciona como os "globals" de um do-file mestre: todos os scripts
+# importam daqui as pastas onde leem e gravam os dados.
+# ==============================================================
+
 from pathlib import Path
 
-from dotenv import load_dotenv
-from loguru import logger
+# ------------------------- Unidade espacial
+# None mantém as 558 microrregiões (versão principal).
+# 0.10 ou 0.05 agregam microrregiões ligadas por deslocamento casa-trabalho
+# (teste de robustez). Nesse caso, tudo o que vem depois da leitura dos
+# microdados é gravado nas pastas "variantes/pend10" ou "variantes/pend05".
+pendularidade = None
 
-# Load environment variables from .env file if it exists
-load_dotenv()
+# ------------------------- Pastas fixas
+raiz = Path(__file__).resolve().parents[1]
 
-# Paths
-PROJ_ROOT = Path(__file__).resolve().parents[1]
-logger.info(f"PROJ_ROOT path is: {PROJ_ROOT}")
+pasta_raw = raiz / "data" / "raw"
+pasta_dicionarios = raiz / "references" / "dics"
+pasta_reports = raiz / "reports"
 
-DATA_DIR = PROJ_ROOT / "data"
-RAW_DATA_DIR = DATA_DIR / "raw"
-INTERIM_DATA_DIR = DATA_DIR / "interim"
-PROCESSED_DATA_DIR = DATA_DIR / "processed"
-EXTERNAL_DATA_DIR = DATA_DIR / "external"
+# bases lidas dos microdados: não dependem da unidade espacial
+pasta_censo = raiz / "data" / "interim"
 
-REFERENCES_DIR = PROJ_ROOT / "references"
-DICS_DIR = REFERENCES_DIR / "dics"
+# ------------------------- Pastas que dependem da unidade espacial
+if pendularidade is None:
+    variante = "micro"
+    pasta_interim = raiz / "data" / "interim"
+    pasta_processed = raiz / "data" / "processed"
+    pasta_resultados = raiz / "reports"
+else:
+    variante = f"pend{round(pendularidade * 100):02d}"
+    pasta_interim = raiz / "data" / "interim" / "variantes" / variante
+    pasta_processed = raiz / "data" / "processed" / "variantes" / variante
+    pasta_resultados = raiz / "reports" / "variantes" / variante
 
-MODELS_DIR = PROJ_ROOT / "models"
-
-REPORTS_DIR = PROJ_ROOT / "reports"
-FIGURES_DIR = REPORTS_DIR / "figures"
-
-# If tqdm is installed, configure loguru with tqdm.write
-# https://github.com/Delgan/loguru/issues/135
-try:
-    from tqdm import tqdm
-
-    logger.remove(0)
-    logger.add(lambda msg: tqdm.write(msg, end=""), colorize=True)
-except ModuleNotFoundError:
-    pass
+for pasta in (pasta_interim, pasta_processed, pasta_resultados):
+    pasta.mkdir(parents=True, exist_ok=True)

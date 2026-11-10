@@ -59,48 +59,53 @@ create_environment:
 #################################################################################
 
 
-## Make dataset
+## Tudo, na ordem (como um do-file mestre)
+.PHONY: tudo
+tudo:
+	$(PYTHON_INTERPRETER) migra_labor/00_rodar_tudo.py
+
+## Etapa 01: leitura dos microdados
 .PHONY: data
 data: requirements
-	$(PYTHON_INTERPRETER) -m migra_labor.dataset
+	$(PYTHON_INTERPRETER) migra_labor/01_leitura.py
 
-## Etapas 1 e 2: harmonização e blocos de construção (a partir de data/interim)
+## Etapas 02 a 10: harmonização e bases de análise
 .PHONY: build
 build:
-	$(PYTHON_INTERPRETER) -m migra_labor.harmonize
-	$(PYTHON_INTERPRETER) -m migra_labor.flows
-	$(PYTHON_INTERPRETER) -m migra_labor.complexity
-	$(PYTHON_INTERPRETER) -m migra_labor.shocks
-	$(PYTHON_INTERPRETER) -m migra_labor.instruments
-	$(PYTHON_INTERPRETER) -m migra_labor.transfers
-	$(PYTHON_INTERPRETER) -m migra_labor.outcomes
-	$(PYTHON_INTERPRETER) -m migra_labor.block_a
+	$(PYTHON_INTERPRETER) migra_labor/02_harmonizacao.py
+	$(PYTHON_INTERPRETER) migra_labor/03_fluxos.py
+	$(PYTHON_INTERPRETER) migra_labor/04_complexidade.py
+	$(PYTHON_INTERPRETER) migra_labor/05_choques.py
+	$(PYTHON_INTERPRETER) migra_labor/06_instrumentos.py
+	$(PYTHON_INTERPRETER) migra_labor/07_transferencias.py
+	$(PYTHON_INTERPRETER) migra_labor/08_desfechos.py
+	$(PYTHON_INTERPRETER) migra_labor/09_base_bloco_a.py
+	$(PYTHON_INTERPRETER) migra_labor/10_descasamento_medidas.py
 
 ## Bloco A: regressões A0-A4 e diagnósticos
 .PHONY: bloco_a
 bloco_a:
-	$(PYTHON_INTERPRETER) -m migra_labor.modeling.block_a
-	$(PYTHON_INTERPRETER) -m migra_labor.modeling.diagnostics_a
+	$(PYTHON_INTERPRETER) migra_labor/11_bloco_a.py
+	$(PYTHON_INTERPRETER) migra_labor/12_bloco_a_diagnosticos.py
 
 ## Bloco B: regressões B1-B3, B5-B6 e B7
 .PHONY: bloco_b
 bloco_b:
-	$(PYTHON_INTERPRETER) -m migra_labor.modeling.block_b
-	$(PYTHON_INTERPRETER) -m migra_labor.modeling.selection_return
-	$(PYTHON_INTERPRETER) -m migra_labor.modeling.substitution
+	$(PYTHON_INTERPRETER) migra_labor/13_bloco_b.py
+	$(PYTHON_INTERPRETER) migra_labor/14_bloco_b_selecao_retorno.py
+	$(PYTHON_INTERPRETER) migra_labor/15_bloco_b_substituicao.py
 
-## Descasamento: distância de capacidades por par e Blocos A e B por essa lógica
+## Descasamento: Blocos A e B pela distância de capacidades
 .PHONY: descasamento
 descasamento:
-	$(PYTHON_INTERPRETER) -m migra_labor.mismatch
-	$(PYTHON_INTERPRETER) -m migra_labor.modeling.mismatch_a
-	$(PYTHON_INTERPRETER) -m migra_labor.modeling.mismatch_b
+	$(PYTHON_INTERPRETER) migra_labor/16_descasamento_bloco_a.py
+	$(PYTHON_INTERPRETER) migra_labor/17_descasamento_bloco_b.py
 
-## Relatório de resultados: tabelas a partir dos CSVs e PDF
+## Relatório de resultados: comparação de unidades, tabelas e PDF
 .PHONY: relatorio
 relatorio:
-	$(PYTHON_INTERPRETER) -m migra_labor.modeling.compare_units
-	$(PYTHON_INTERPRETER) -m migra_labor.report_tables
+	$(PYTHON_INTERPRETER) migra_labor/18_comparar_unidades.py
+	$(PYTHON_INTERPRETER) migra_labor/19_tabelas_relatorio.py
 	cd reports && latexmk -pdf -interaction=nonstopmode relatorio_resultados.tex && latexmk -c relatorio_resultados.tex
 
 

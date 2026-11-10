@@ -35,6 +35,9 @@
 % origem (0,80; 0,20), destino próximo (0,70; 0,30) e destino
 % distante (0,15; 0,85): theta = 9,2 e 66,0 graus; D = 0,013 e 0,593.
 \begin{frame}[noframenumbering]{Abordagem - Distância de capacidades}
+    
+    \vspace{.1cm}
+    
     \begin{columns}[c]
         \begin{column}{0.47\textwidth}
             \centering
@@ -47,10 +50,10 @@
                     \draw[gray] (\t,0.015) -- (\t,-0.015) node[below, black] {\l};
                     \draw[gray] (0.015,\t) -- (-0.015,\t) node[left, black] {\l};
                 }
-                \node[below] at (0.55,-0.09) {Setor tradicional (participação no emprego)};
-                \node[rotate=90, above] at (-0.13,0.55) {Setor moderno (participação no emprego)};
+                \node[below] at (0.55,-0.09) {Setor tradicional (\textit{share} no emprego)};
+                \node[rotate=90, above] at (-0.13,0.55) {Setor moderno (\textit{share} no emprego)};
                 % com dois setores, as participações ficam sobre a reta que soma 1
-                \draw[dashed, gray] (1,0) -- (0,1) node[pos=0.42, sloped, above, font=\tiny] {participações somam 1};
+                \draw[dashed, gray] (1,0) -- (0,1);
                 % ângulos
                 \draw[corprincipal!55, thick] (14.04:2.31cm) arc[start angle=14.04, end angle=23.20, radius=2.31cm];
                 \node[corprincipal!55] at (29:2.35cm) {$\theta_1$};
@@ -59,16 +62,18 @@
                 % regiões
                 \draw[vetor, black] (0,0) -- (0.80,0.20) node[right] {Origem};
                 \draw[vetor, corprincipal!55] (0,0) -- (0.70,0.30) node[above right] {Destino próximo};
-                \draw[vetor, corprincipal] (0,0) -- (0.15,0.85) node[right] {Destino distante};
+                \draw[vetor, corprincipal] (0,0) -- (0.15,0.85) node[above right] {Destino distante};
             \end{tikzpicture}
         \end{column}
         \begin{column}{0.51\textwidth}
             \small
-            Cada região é uma \textbf{seta}: a direção é a composição do seu emprego. A distância depende só do \textbf{ângulo} entre as setas, e não do tamanho delas:
+            Cada região é uma \textbf{seta}: a direção é a composição do seu emprego. A distância depende só do \textbf{ângulo} entre as setas:
 
             \begin{equation*}
                 D_{od}=1-\cos\theta=1-\frac{\omega_o\cdot\omega_d}{\lVert\omega_o\rVert\,\lVert\omega_d\rVert}
             \end{equation*}
+
+            \vspace{0.2cm}
 
             {\scriptsize
             \renewcommand{\arraystretch}{1.15}
@@ -84,7 +89,7 @@
 
             \vspace{.25cm}
 
-            A mesma origem é próxima de um destino e distante de outro: a distância é do \textbf{par} origem--destino. Nos dados, a conta usa dezenas de setores (ou centenas de ocupações); a geometria é a mesma, em mais dimensões.
+            A mesma origem é próxima de um destino e distante de outro: a distância é do \textbf{par} origem--destino. Nos dados, a conta usa dezenas de setores. A geometria é a mesma, em mais dimensões.
         \end{column}
     \end{columns}
 \end{frame}
@@ -149,7 +154,7 @@
         Z^k_d=\frac{1}{P^{2010}_d}\sum_{o\in\mathcal O_k(d)}s^{\,\per{05--10}}_{od}\,O^{\,\per{12--22}}_{o,-d}
     \end{equation}
 
-    \noindent \textit{Shares}: redes de cada origem em 2005--10; \textit{shift}: saídas da origem em 2012--22 para os demais destinos. Erros-padrão de \citeonline{Adao2019}.
+    \noindent \textit{Shares}: redes de cada origem em 2005--10; \textit{shift}: saídas da origem em 2012--22 para os demais destinos (\textit{leave one out}).
 \end{frame}
 
 % #################################################

@@ -39,23 +39,25 @@ Execução do artigo apresentado à disciplina de Economia do Trabalho, PPGEco 2
 │
 ├── setup.cfg          <- Configuration file for flake8
 │
-└── migra_labor   <- Source code for use in this project.
+└── migra_labor   <- Código: scripts sequenciais, um por etapa, rodados na ordem
     │
-    ├── __init__.py             <- Makes migra_labor a Python module
+    ├── 00_rodar_tudo.py        <- Roda todas as etapas, como um do-file mestre
+    ├── 01_leitura.py ...       <- Dados: leitura, harmonização, fluxos, complexidade,
+    ├── ... 10_*.py                choques, instrumentos, transferências e desfechos
+    ├── 11_bloco_a.py ...       <- Modelos: Blocos A e B e descasamento
+    ├── ... 17_*.py
+    ├── 18_comparar_unidades.py <- Sensibilidade à unidade espacial
+    ├── 19_tabelas_relatorio.py <- Tabelas LaTeX do relatório
     │
-    ├── config.py               <- Store useful variables and configuration
-    │
-    ├── dataset.py              <- Scripts to download or generate data
-    │
-    ├── features.py             <- Code to create features for modeling
-    │
-    ├── modeling                
-    │   ├── __init__.py 
-    │   ├── predict.py          <- Code to run model inference with trained models          
-    │   └── train.py            <- Code to train models
-    │
-    └── plots.py                <- Code to create visualizations
+    ├── config.py               <- Pastas e parâmetros (como os globals do Stata)
+    └── ferramentas.py          <- Estimadores usados por vários scripts (como um .ado)
 ```
+
+## Como rodar
+
+A partir da raiz do projeto, cada etapa roda com `python migra_labor/NN_nome.py`; o projeto
+inteiro, com `python migra_labor/00_rodar_tudo.py` (ou `make tudo`). Cada script começa com um
+cabeçalho que diz o que faz, o que lê e o que grava.
 
 --------
 
