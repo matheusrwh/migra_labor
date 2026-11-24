@@ -34,12 +34,7 @@ Serviços domésticos (%),Setor dos ocupados,4.586,3.8542,4.6621,3.4632,1.1989
 Pobreza: renda per capita < R$ 530 (%),Renda e transferências,22.5659,19.2688,22.8964,17.4425,5.4539
 Domicílio com transferência focalizada (TF) (%),Renda e transferências,20.5197,18.256,22.5662,16.0858,6.4804
 Anos no município de destino,Origem e destino,,3.9555,4.0501,3.9081,0.1421
-ECI da origem,Origem e destino,,1.0013,0.8167,1.0938,-0.277
-"Origem no grupo L, ECI baixo (%)",Origem e destino,,39.6513,45.5474,36.6983,8.8491
-Distância setorial origem-destino,Origem e destino,,0.1772,0.3696,0.0809,0.2887
-Distância ocupacional origem-destino,Origem e destino,,0.2046,0.372,0.1208,0.2512
-Hiato de complexidade (ECI_d - ECI_o)+,Origem e destino,,0.7384,1.2845,0.465,0.8195
-ECI do destino (onde mora),Origem e destino,1.1653,0.9916,0.831,1.072,-0.241
+"Distância entre estruturas produtivas, D_od",Origem e destino,,0.1772,0.3696,0.0809,0.2887
 Origem no Norte (%),Origem e destino,,10.0248,10.2537,9.9102,0.3436
 Origem no Nordeste (%),Origem e destino,,27.0982,35.7539,22.763,12.9909
 Origem no Sudeste (%),Origem e destino,,37.9424,31.1198,41.3595,-10.2397

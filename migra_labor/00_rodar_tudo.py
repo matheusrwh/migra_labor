@@ -4,10 +4,6 @@
 # Cada script roda em um processo separado, o que libera a memória entre
 # as etapas. Para pular uma etapa, comente a linha correspondente.
 #
-# Para gerar as variantes de unidade espacial, mude config.pendularidade
-# (0.10 ou 0.05) e rode as etapas 02 a 15; depois volte para None e rode
-# 18 e 19.
-#
 # Uso, a partir da raiz do projeto:  python migra_labor/00_rodar_tudo.py
 # ==============================================================
 
@@ -20,31 +16,21 @@ pasta = Path(__file__).resolve().parent
 
 etapas = [
     # dados
-    "01_leitura.py",  # microdados -> bases por censo (~3 min)
-    "02_harmonizacao.py",
-    "03_fluxos.py",
-    "04_complexidade.py",
-    "05_choques.py",
-    "06_instrumentos.py",
-    "07_transferencias.py",
-    "08_desfechos.py",  # (~1,5 min)
-    "09_base_bloco_a.py",
-    "10_descasamento_medidas.py",
-    # modelos
-    "11_bloco_a.py",
-    "12_bloco_a_diagnosticos.py",
-    "13_bloco_b.py",
-    "14_bloco_b_selecao_retorno.py",
-    "15_bloco_b_substituicao.py",
-    "16_descasamento_bloco_a.py",
-    "17_descasamento_bloco_b.py",
-    # relatório
-    "18_comparar_unidades.py",
-    "19_tabelas_relatorio.py",
-    "20_descritivas_2022.py",
-    "21_mapa_distancia_florianopolis.py",
-    "22_figuras_executivo.py",
-    "23_mapa_distancia_2022.py",
+    "01_leitura.py",  # microdados -> bases por censo
+    "02_harmonizacao.py",  # variáveis comuns aos dois censos
+    "03_fluxos.py",  # matrizes origem-destino
+    "04_distancia.py",  # distância entre estruturas produtivas e pares distantes
+    "05_transferencias.py",  # proxy de transferências focalizadas
+    "06_choque_setorial.py",  # controle de demanda (Bartik)
+    "07_instrumentos.py",  # influxos e instrumentos de Card
+    "08_desfechos.py",  # desfechos dos residentes por microrregião
+    "09_base_externalidade.py",  # base do modelo auxiliar
+    # resultados
+    "10_descritivas_2022.py",  # quatro grupos de 2022
+    "11_insercao.py",  # modelo básico: custo de inserção
+    "12_externalidade.py",  # modelo auxiliar: MQO, 2SLS e AKM
+    "13_externalidade_rotemberg.py",  # modelo auxiliar: pesos de Rotemberg
+    "14_mapa_distancia_2022.py",  # figura do relatório executivo
 ]
 
 inicio_total = time.time()

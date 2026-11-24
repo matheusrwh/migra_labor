@@ -1,14 +1,11 @@
 geopandas
-loguru
 matplotlib
-mkdocs
+numpy
 openpyxl
 pandas
-pip
 polars
-python-dotenv
+pyarrow
 ruff
-tqdm
-typer
+scipy
 xlrd
 -e .

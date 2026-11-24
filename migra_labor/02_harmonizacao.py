@@ -2,17 +2,14 @@
 # 02 - HARMONIZAÇÃO DAS BASES DE 2010 E 2022
 # --------------------------------------------------------------
 # Constrói, a partir das bases lidas em 01, as variáveis derivadas com
-# os mesmos nomes e definições nos dois censos (guia, Tabela 4), e a
+# os mesmos nomes e definições nos dois censos, e a
 # correspondência município -> microrregião -> unidade espacial usada
 # para destinos e origens.
 #
-# Unidade espacial: as 558 microrregiões (config.pendularidade = None).
-# Na robustez, microrregiões integradas por deslocamento casa-trabalho
-# são agregadas: duas se juntam quando ao menos essa fração dos ocupados
-# de uma trabalha na outra (CD 2010, V0660 = 3 e V6604). A unidade
-# agregada recebe o código da sua microrregião mais populosa.
+# Unidade espacial: as 558 microrregiões; "unidade" é o código da
+# microrregião.
 #
-# Decisões que se afastam do texto do guia estão marcadas com "DECISÃO".
+# Decisões de harmonização estão marcadas com "DECISÃO".
 #
 # Entrada: data/interim/censo{ano}_pessoas.parquet e data/raw/inpc.xlsx
 # Saída:   harm{ano}.parquet, harm{ano}_status.csv e xw_mun.parquet
@@ -21,7 +18,7 @@
 import pandas as pd
 import polars as pl
 
-from config import pasta_censo, pasta_interim, pasta_raw, pendularidade
+from config import pasta_interim, pasta_raw
 
 uf_sigla = {
     "11": "RO", "12": "AC", "13": "AM", "14": "RR", "15": "PA", "16": "AP", "17": "TO",
@@ -34,8 +31,8 @@ uf_sigla = {
 # scan_parquet não carrega os dados: só registra de onde ler. As transformações
 # escritas abaixo ficam anotadas e são executadas de uma vez, em partes, no
 # sink_parquet do fim, sem carregar as 20 milhões de linhas na memória.
-censo10 = pl.scan_parquet(pasta_censo / "censo2010_pessoas.parquet")
-censo22 = pl.scan_parquet(pasta_censo / "censo2022_pessoas.parquet")
+censo10 = pl.scan_parquet(pasta_interim / "censo2010_pessoas.parquet")
+censo22 = pl.scan_parquet(pasta_interim / "censo2022_pessoas.parquet")
 
 # ------------------------- Município -> microrregião (divisão de 2022)
 # Os 5.565 municípios de 2010 têm a mesma microrregião nos dois censos; os cinco
@@ -48,52 +45,10 @@ checa = xw22.join(xw10, on="mun", how="inner")
 assert (checa["micro"] == checa["micro10"]).all(), "microrregião diverge entre os censos"
 assert xw22["mun"].is_unique().all(), "município com mais de uma microrregião"
 
-# ------------------------- Unidade espacial
-if pendularidade is None:
-    unidades = xw22.select("micro", unidade="micro").unique()
-else:
-    # ocupados de 18 a 64 anos e quantos trabalham em outra microrregião
-    ocupados10 = censo10.filter(pl.col("V6036").is_between(18, 64) & (pl.col("V6920") == 1))
-    total_ocupados = ocupados10.group_by("micro").agg(N=pl.col("peso").sum()).collect()
-    pendular = (
-        ocupados10.filter(pl.col("V0660") == 3)
-        .with_columns(trab=pl.col("V6604").replace_strict(xw22["mun"], xw22["micro"],
-                                                          default=None))
-        .filter(pl.col("trab").is_not_null() & (pl.col("trab") != pl.col("micro")))
-        .group_by("micro", "trab").agg(F=pl.col("peso").sum())
-        .collect()
-    )  # fmt: skip
-    pendular = pendular.join(total_ocupados, on="micro")
-    pendular = pendular.filter(pl.col("F") / pl.col("N") >= pendularidade)
+# ------------------------- Unidade espacial: a própria microrregião
+unidades = xw22.select("micro", unidade="micro").unique()
 
-    # agrupa as microrregiões ligadas, direta ou indiretamente (fecho transitivo):
-    # cada microrregião aponta para um "representante" do seu grupo
-    representante = {m: m for m in xw22["micro"].unique()}
-    for a, b in zip(pendular["micro"], pendular["trab"]):
-        ra = a
-        while representante[ra] != ra:
-            ra = representante[ra]
-        rb = b
-        while representante[rb] != rb:
-            rb = representante[rb]
-        representante[ra] = rb
-    grupo = {}
-    for m in representante:
-        r = m
-        while representante[r] != r:
-            r = representante[r]
-        grupo[m] = r
-
-    unidades = pl.DataFrame({"micro": list(grupo), "grupo": list(grupo.values())})
-    unidades = unidades.join(total_ocupados, on="micro", how="left")
-    unidades = unidades.with_columns(pl.col("N").fill_null(0))
-    # código da unidade: a microrregião mais populosa do grupo
-    codigo = unidades.sort("N", descending=True).group_by("grupo").agg(
-        unidade=pl.col("micro").first()
-    )
-    unidades = unidades.join(codigo, on="grupo").select("micro", "unidade")
-
-# a mesorregião da unidade é a da sua microrregião-código
+# a mesorregião da unidade (usada nos erros agrupados do modelo auxiliar)
 meso_unidade = xw22.select(unidade="micro", meso_unidade="meso").unique()
 xw = xw22.join(unidades, on="micro").join(meso_unidade, on="unidade").sort("mun")
 xw.write_parquet(pasta_interim / "xw_mun.parquet")
@@ -260,7 +215,7 @@ for ano, harm in ((2010, harm10), (2022, harm22)):
         o_nasc=pl.col("mun_nasc").replace_strict(xw["mun"], xw["unidade"], default=None),
     )  # fmt: skip
 
-    # status migratório (guia, seção 4.3); mudança dentro da microrregião = estabelecido
+    # status migratório; mudança dentro da microrregião = estabelecido
     recente = (pl.col("anos_mun") <= 9).fill_null(False)
     harm = harm.with_columns(
         status=pl.when(recente & pl.col("exterior_ant")).then(pl.lit("intern_rec"))
@@ -270,7 +225,7 @@ for ano, harm in ((2010, harm10), (2022, harm22)):
         .when(recente).then(pl.lit("origem_desc"))
         .when(pl.col("natural_fixo") | (pl.col("anos_mun") >= 10)).then(pl.lit("estab"))
         .otherwise(pl.lit("indeterminado")),
-        # janela de chegada da última etapa (guia, Tabela 6)
+        # janela de chegada da última etapa
         janela=pl.when(~recente).then(None)
         .when(pl.col("ano") == 2022).then(pl.lit("12-22"))
         .when(pl.col("anos_mun") <= 4).then(pl.lit("05-10"))

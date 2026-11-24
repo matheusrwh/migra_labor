@@ -16,7 +16,7 @@
 import pandas as pd
 import polars as pl
 
-from config import pasta_censo, pasta_dicionarios, pasta_raw
+from config import pasta_dicionarios, pasta_interim, pasta_raw
 
 # ------------------------- Variáveis a ler (mini-projeto, Tabelas 1 e 2)
 variaveis = {
@@ -90,7 +90,7 @@ for ano in (2010, 2022):
         }).set_index("var")  # fmt: skip
 
     # ------------------------- Leitura, UF por UF
-    pasta_partes = pasta_censo / f"_partes_{ano}"
+    pasta_partes = pasta_interim / f"_partes_{ano}"
     pasta_partes.mkdir(parents=True, exist_ok=True)
     pastas_uf = sorted(p for p in (pasta_raw / f"microdados_cd_{ano}").iterdir() if p.is_dir())
     resumo = []
@@ -176,7 +176,7 @@ for ano in (2010, 2022):
 
     # ------------------------- Junta as UFs numa base única e apaga as partes
     pl.scan_parquet(pasta_partes / "*.parquet").sink_parquet(
-        pasta_censo / f"censo{ano}_pessoas.parquet"
+        pasta_interim / f"censo{ano}_pessoas.parquet"
     )
     for parte in pasta_partes.iterdir():
         parte.unlink()
@@ -184,6 +184,6 @@ for ano in (2010, 2022):
 
     # ------------------------- Resumo da leitura
     resumo = pl.DataFrame(resumo)
-    resumo.write_csv(pasta_censo / f"censo{ano}_resumo_leitura.csv")
+    resumo.write_csv(pasta_interim / f"censo{ano}_resumo_leitura.csv")
     print(f"CD {ano}: {resumo['registros'].sum():,} registros; "
           f"população expandida {resumo['pop_expandida'].sum():,.0f}")  # fmt: skip
