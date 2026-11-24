@@ -71,6 +71,14 @@ especificacoes["continua_gap"] = {
     "z0": ["Z0", "Z0G"],
     "controles": controles_base + ["W", "WG"],
 }
+# referência: o influxo de todos os migrantes, sem distinguir a distância, com os
+# mesmos controles da dicotômica setorial (só o tratamento é agregado)
+especificacoes["agregada"] = {
+    "endog": ["m"],
+    "z": ["Z"],
+    "z0": ["Z0"],
+    "controles": controles_base + ["W_far_set", "W_near_set", "Dbar_set"],
+}
 
 # ------------------------- Matrizes de exposição de cada especificação (para os erros AKM)
 # A_do = participação do destino d nas redes da origem o (s_od), dividida por P_d,
@@ -91,6 +99,7 @@ for x in ("set", "ocup"):
     exposicao[f"continua_{x}"] = [S.T / P, (S * X).T / P]
 G = fe.matriz_od(pares, "gap", regioes)
 exposicao["continua_gap"] = [S.T / P, (S * G).T / P]
+exposicao["agregada"] = [S.T / P]
 
 # ------------------------- Estimação
 linhas_fs, linhas = [], []
@@ -114,6 +123,7 @@ for nome_esp, esp in especificacoes.items():
             D = fe.preparar(df, y, endog, controles, esp["z"])
             r_mqo, r = fe.mqo(D), fe.mq2e(D)
             p_cluster = r.tabela()["p"]
+            dwh_p = fe.dwh(D)[1]  # H0: MQO consistente (os influxos são exógenos)
 
             # 2SLS com o choque comum e erros AKM, nas mesmas linhas
             sub = df.dropna(subset=[y, *endog, *controles, *esp["z0"]])
@@ -124,8 +134,12 @@ for nome_esp, esp in especificacoes.items():
             assert np.allclose(D0.Z, np.column_stack([a @ O for a in A_res]), atol=1e-8)
             ep_akm = np.sqrt(np.diag(fe.erros_akm(A_res, O, D0, r0)))
 
-            # Anderson-Rubin e teste de igualdade (só na dicotômica)
-            ar = fe.anderson_rubin(D, r.b, r.ep)
+            # Anderson-Rubin (a função projeta a grade de duas endógenas) e teste de
+            # igualdade (só na dicotômica)
+            if len(endog) == 2:
+                ar = fe.anderson_rubin(D, r.b, r.ep)
+            else:
+                ar = {f"AR_{m}": "" for m in endog}
             if nome_esp.startswith("dicotomica"):
                 wald_p = r.wald(np.array([[1, -1]]))[1]
             else:
@@ -137,7 +151,8 @@ for nome_esp, esp in especificacoes.items():
                                "coef": r.b[j], "ep": r.ep[j], "p": p_cluster[m],
                                "coef_sem_LOO": r0.b[j], "ep_AKM": ep_akm[j],
                                "p_AKM": 2 * stats.norm.sf(abs(r0.b[j] / ep_akm[j])),
-                               "AR_95": ar[f"AR_{m}"], "wald_p": wald_p, "n": r.n})  # fmt: skip
+                               "AR_95": ar[f"AR_{m}"], "wald_p": wald_p, "dwh_p": dwh_p,
+                               "n": r.n})  # fmt: skip
 
 # ------------------------- Salva
 primeiro_estagio = pd.concat(linhas_fs)

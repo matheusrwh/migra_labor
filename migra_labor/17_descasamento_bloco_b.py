@@ -4,7 +4,8 @@
 #   B1d  y = theta_near N_i + theta_far F_i + controles + EF de destino
 #        F: migrante de par (o, d) no terço superior da distância
 #        (mesmo corte do script 10); N: os demais migrantes. Para a
-#        distância setorial e a ocupacional.
+#        distância setorial e a ocupacional. Como referência, também
+#        y = theta M_i + ..., com M = todos os migrantes (medida "todos").
 #   B1x  nível e distância juntos: L-próximo, L-distante, H-próximo e
 #        H-distante (distância setorial).
 #   B2d  só migrantes, medidas padronizadas pelo dp entre os migrantes:
@@ -15,7 +16,7 @@
 #                   migrantes da mesma origem em destinos diferentes.
 #                   (O hiato (ECI_d - ECI_o)^+ fica de fora: com os dois EF,
 #                   sua parte linear é absorvida.)
-#   B3d  assimilação: F e N interagidos com o tempo desde a chegada.
+#   B3d  assimilação: F, N e M interagidos com o tempo desde a chegada.
 #   B5d  seleção por corredor: salário previsto dos migrantes sobre a
 #        distância, com EF de origem (e de destino).
 #   B6d  retorno por corredor sobre a distância, com EF de origem e destino.
@@ -63,18 +64,19 @@ for ano in (2010, 2022):
     amostra = pl.read_parquet(pasta_processed / f"amostra_bloco_b_{ano}.parquet")
     amostra = amostra.join(pares, on=["o", "d"], how="left").rename({"D_od": "D_set"})
 
-    # ------------------------- Indicadores de migrante distante (F) e próximo (N)
+    # ------------------------- Indicadores de migrante (M), distante (F) e próximo (N)
     migrante = pl.col("status") == "migr_rec"
+    amostra = amostra.with_columns(migrante.alias("M"))
     for x in ("set", "ocup"):
         distante = migrante & pl.col(f"far_{x}").fill_null(False)
         amostra = amostra.with_columns(distante.alias(f"F_{x}"), (migrante & ~distante).alias(f"N_{x}"))
     distante = pl.col("far_set").fill_null(False)
     amostra = amostra.with_columns(LF=pl.col("L") & distante, LN=pl.col("L") & ~distante,
                                    HF=pl.col("H") & distante, HN=pl.col("H") & ~distante)  # fmt: skip
-    for g in ("F", "N"):
+    for g, coluna in (("F", "F_set"), ("N", "N_set"), ("M", "M")):
         for f, (ini, fim) in faixas.items():
             amostra = amostra.with_columns(
-                (pl.col(f"{g}_set") & pl.col("anos_mun").is_between(ini, fim)).alias(f"{g}_{f}")
+                (pl.col(coluna) & pl.col("anos_mun").is_between(ini, fim)).alias(f"{g}_{f}")
             )
 
     # ------------------------- Medidas padronizadas pelo dp ponderado entre os migrantes
@@ -90,6 +92,12 @@ for ano in (2010, 2022):
     for y in desfechos:
         if y == "bf" and ano == 2022:
             continue
+
+        # ------------------------- B1d: todos os migrantes, sem distinguir a distância
+        r = fe.regressao_ef(amostra, f"y_{y}", ["M"] + nomes_controles, ef=["d"], cluster="d")
+        t = r.tabela()
+        b1d.append({"ano": ano, "desfecho": y, "medida": "todos",
+                    **{f"M_{c}": t.loc["M", c] for c in ("coef", "ep", "p")}, "n": r.n})
 
         # ------------------------- B1d: distantes e próximos, em relação aos estabelecidos
         for x in ("set", "ocup"):
@@ -120,14 +128,15 @@ for ano in (2010, 2022):
                         **{f"{v}_{c}": t.loc[v, c] for v in xs for c in ("coef", "ep", "p")},
                         "n": r.n})  # fmt: skip
 
-        # ------------------------- B3d: assimilação
-        xs3 = [f"{g}_{f}" for g in ("F", "N") for f in faixas]
-        t = fe.regressao_ef(amostra, f"y_{y}", xs3 + nomes_controles, ef=["d"],
-                            cluster="d").tabela()  # fmt: skip
-        for g in ("F", "N"):
-            for f in faixas:
-                b3d.append({"ano": ano, "desfecho": y, "grupo": g, "faixa": f,
-                            "coef": t.loc[f"{g}_{f}", "coef"], "ep": t.loc[f"{g}_{f}", "ep"]})
+        # ------------------------- B3d: assimilação (distantes e próximos; todos os migrantes)
+        for grupos_b3 in (("F", "N"), ("M",)):
+            xs3 = [f"{g}_{f}" for g in grupos_b3 for f in faixas]
+            t = fe.regressao_ef(amostra, f"y_{y}", xs3 + nomes_controles, ef=["d"],
+                                cluster="d").tabela()  # fmt: skip
+            for g in grupos_b3:
+                for f in faixas:
+                    b3d.append({"ano": ano, "desfecho": y, "grupo": g, "faixa": f,
+                                "coef": t.loc[f"{g}_{f}", "coef"], "ep": t.loc[f"{g}_{f}", "ep"]})
         print(f"CD {ano}, {y}: B1d, B1x, B2d e B3d estimados")
 
     # ------------------------- B5d: seleção por corredor

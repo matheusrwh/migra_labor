@@ -1,0 +1,1670 @@
+{
+  "structure": "iv",
+  "sample_log": {
+    "rows_raw": 558,
+    "inf_values_set_to_nan": 0,
+    "rows_after_filters": 558
+  },
+  "models": {
+    "formalidade": {
+      "formula": "dy_formalidade_todos ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + [m_L + m_H ~ Z_L + Z_H]",
+      "estimator": "2sls",
+      "cov": "cluster:meso",
+      "key": [
+        "m_L",
+        "m_H"
+      ],
+      "label": "formalidade",
+      "nobs": 558,
+      "n_clusters": 137,
+      "endogenous": [
+        "m_L",
+        "m_H"
+      ],
+      "instruments": [
+        "Z_L",
+        "Z_H"
+      ],
+      "numpy_crosscheck_max_abs_diff": 5.044853423896711e-13,
+      "estimates": {
+        "ols": {
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.529504960255295,
+            "se": 0.11095197635885286,
+            "pvalue": 2.3728205127889903e-06
+          },
+          "m_H": {
+            "coef": -0.2485167930085801,
+            "se": 0.07481559427816328,
+            "pvalue": 0.0009578992215700542
+          }
+        },
+        "2sls": {
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.40581012365220204,
+            "se": 0.3251070510044628,
+            "pvalue": 0.21250986194530552
+          },
+          "m_H": {
+            "coef": -0.32467881413219857,
+            "se": 0.1581424701613276,
+            "pvalue": 0.04056766927706997
+          }
+        },
+        "liml": {
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.40581012365220204,
+            "se": 0.3251070510044628,
+            "pvalue": 0.21250986194530552
+          },
+          "m_H": {
+            "coef": -0.32467881413219857,
+            "se": 0.1581424701613276,
+            "pvalue": 0.04056766927706997
+          }
+        }
+      },
+      "first_stage": {
+        "m_L": {
+          "coef": [
+            0.6264322963370716,
+            0.18489174654624208
+          ],
+          "se": [
+            0.12532262678320422,
+            0.06200430227810894
+          ],
+          "partial_r2": 0.10923859320737239,
+          "robust_F": 18.6553178347124,
+          "robust_F_pvalue": 6.92677590460281e-08,
+          "effective_F": 22.873608484563814,
+          "cragg_donald_F": 31.701167258446162,
+          "instruments": [
+            "Z_L",
+            "Z_H"
+          ],
+          "sanderson_windmeijer_F": 26.327240043646967
+        },
+        "m_H": {
+          "coef": [
+            0.06977867047061181,
+            0.9036231693786618
+          ],
+          "se": [
+            0.13542304119027043,
+            0.13333426587696753
+          ],
+          "partial_r2": 0.25789556721452156,
+          "robust_F": 23.557496421717207,
+          "robust_F_pvalue": 1.6421781684530706e-09,
+          "effective_F": 34.179158079641766,
+          "cragg_donald_F": 89.83372309840445,
+          "instruments": [
+            "Z_L",
+            "Z_H"
+          ],
+          "sanderson_windmeijer_F": 38.317813362556386
+        }
+      },
+      "reduced_form": {
+        "coef": {
+          "Z_L": 0.23155691165594305,
+          "Z_H": -0.21835635652791652
+        },
+        "se": {
+          "Z_L": 0.18857642326641613,
+          "Z_H": 0.1179955955008932
+        },
+        "F": 2.187128934425545,
+        "pvalue": 0.1161709627310052
+      },
+      "anderson_rubin": null,
+      "control_function": {
+        "F": 0.7088837234815039,
+        "pvalue": 0.4940027315982549,
+        "df": 2,
+        "coef_first_stage_resid": [
+          0.1365424137466107,
+          0.11298880052206073
+        ]
+      },
+      "overid": {},
+      "shift_share": null,
+      "tests": [
+        {
+          "test": "First stage: Sanderson-Windmeijer F (m_L)",
+          "h0": "instruments do not identify this regressor given the others",
+          "statistic": 26.327240043646967,
+          "df": 1,
+          "pvalue": 9.736852870162245e-07,
+          "reject_h0": true
+        },
+        {
+          "test": "First stage: Sanderson-Windmeijer F (m_H)",
+          "h0": "instruments do not identify this regressor given the others",
+          "statistic": 38.317813362556386,
+          "df": 1,
+          "pvalue": 6.640643302648906e-09,
+          "reject_h0": true
+        },
+        {
+          "test": "Reduced form (= Anderson-Rubin test of beta = 0)",
+          "h0": "instruments have no effect on y",
+          "statistic": 2.187128934425545,
+          "df": 2,
+          "pvalue": 0.1161709627310052,
+          "reject_h0": false
+        },
+        {
+          "test": "Endogeneity: control function (robust DWH)",
+          "h0": "regressors are exogenous (OLS consistent)",
+          "statistic": 0.7088837234815039,
+          "df": 2,
+          "pvalue": 0.4940027315982549,
+          "reject_h0": false
+        }
+      ],
+      "flags": [
+        "ENDOGENEITY_NOT_REJECTED",
+        "IDENTIFICATION_FROM_TAILS"
+      ],
+      "variants": [
+        {
+          "group": "Baseline",
+          "variant": "Baseline (2sls, cluster:meso)",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.40581012365220204,
+            "se": 0.3251070510044628,
+            "pvalue": 0.21250986194530552
+          },
+          "m_H": {
+            "coef": -0.32467881413219857,
+            "se": 0.1581424701613276,
+            "pvalue": 0.04056766927706997
+          }
+        },
+        {
+          "group": "A. Inference",
+          "variant": "SE: unadjusted (iid)",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.40581012365220204,
+            "se": 0.2829094097299865,
+            "pvalue": 0.1520578230712458
+          },
+          "m_H": {
+            "coef": -0.32467881413219857,
+            "se": 0.1460625881720464,
+            "pvalue": 0.026655947154847995
+          }
+        },
+        {
+          "group": "A. Inference",
+          "variant": "SE: heteroskedasticity-robust",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.40581012365220204,
+            "se": 0.32753122468291446,
+            "pvalue": 0.2159088946103247
+          },
+          "m_H": {
+            "coef": -0.32467881413219857,
+            "se": 0.15374090255081563,
+            "pvalue": 0.035177808240991586
+          }
+        },
+        {
+          "group": "B. Estimator",
+          "variant": "OLS",
+          "counts_for_verdict": false,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.529504960255295,
+            "se": 0.11095197635885286,
+            "pvalue": 2.3728205127889903e-06
+          },
+          "m_H": {
+            "coef": -0.2485167930085801,
+            "se": 0.07481559427816328,
+            "pvalue": 0.0009578992215700542
+          },
+          "note": "biased if the regressor is endogenous; shows the direction of the IV correction"
+        },
+        {
+          "group": "B. Estimator",
+          "variant": "Fuller (1)",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.40870806641618174,
+            "se": 0.3175289358700113,
+            "pvalue": 0.19861720144435446
+          },
+          "m_H": {
+            "coef": -0.32478210808102403,
+            "se": 0.15606062007410135,
+            "pvalue": 0.03791377959348378
+          }
+        },
+        {
+          "group": "D. Sample",
+          "variant": "Winsorized y 1%/99%",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.4356934153530574,
+            "se": 0.3126662510030108,
+            "pvalue": 0.1640741628842035
+          },
+          "m_H": {
+            "coef": -0.26987478059015757,
+            "se": 0.1524452086189751,
+            "pvalue": 0.07726532121030884
+          }
+        },
+        {
+          "group": "D. Sample",
+          "variant": "Winsorized y, x and instruments 1%/99%",
+          "counts_for_verdict": false,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": -0.3193957660976139,
+            "se": 0.6371903206521176,
+            "pvalue": 0.6164039983390306
+          },
+          "m_H": {
+            "coef": -0.11017912778009986,
+            "se": 0.17461446806134717,
+            "pvalue": 0.5283291069913493
+          },
+          "first_stage_F": [
+            4.62988619310662,
+            16.313558933465206
+          ],
+          "note": "first stage weak after winsorizing (F = 4.6): the identifying variation is in the tails of x and the instruments"
+        },
+        {
+          "group": "D. Sample",
+          "variant": "Trimmed |residual| > 3 sd",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 552,
+          "m_L": {
+            "coef": 0.4295340064183506,
+            "se": 0.3291793352655993,
+            "pvalue": 0.1925267340840429
+          },
+          "m_H": {
+            "coef": -0.33313053292573613,
+            "se": 0.15584606981864255,
+            "pvalue": 0.033026284907111104
+          },
+          "dropped": 6
+        }
+      ],
+      "jackknife": {
+        "m_L": {
+          "n_fits": 137,
+          "min": 0.14818602287488147,
+          "min_when_dropping": "1506",
+          "max": 0.6517412092838413,
+          "max_when_dropping": "2303",
+          "share_same_sign": 1.0,
+          "share_significant_5pct": 0.0072992700729927005,
+          "jackknife_se": 0.5119332851714087,
+          "most_influential": [
+            {
+              "dropped": "1506",
+              "coef": 0.14818602287488147,
+              "shift": -0.25762410077732056
+            },
+            {
+              "dropped": "2303",
+              "coef": 0.6517412092838413,
+              "shift": 0.24593108563163923
+            },
+            {
+              "dropped": "2605",
+              "coef": 0.2255746235418883,
+              "shift": -0.18023550011031375
+            },
+            {
+              "dropped": "2404",
+              "coef": 0.2758168231733862,
+              "shift": -0.12999330047881585
+            },
+            {
+              "dropped": "3306",
+              "coef": 0.5005870294529586,
+              "shift": 0.0947769058007566
+            }
+          ],
+          "unit": "cluster",
+          "min_first_stage_effective_F": null
+        },
+        "m_H": {
+          "n_fits": 137,
+          "min": -0.4002086977365025,
+          "min_when_dropping": "2303",
+          "max": -0.06616682344002811,
+          "max_when_dropping": "3515",
+          "share_same_sign": 1.0,
+          "share_significant_5pct": 0.8394160583941606,
+          "jackknife_se": 0.35591363341623655,
+          "most_influential": [
+            {
+              "dropped": "3515",
+              "coef": -0.06616682344002811,
+              "shift": 0.25851199069217046
+            },
+            {
+              "dropped": "3304",
+              "coef": -0.1927301142025044,
+              "shift": 0.13194869992969416
+            },
+            {
+              "dropped": "3306",
+              "coef": -0.20924559177143465,
+              "shift": 0.11543322236076392
+            },
+            {
+              "dropped": "2303",
+              "coef": -0.4002086977365025,
+              "shift": -0.0755298836043039
+            },
+            {
+              "dropped": "1506",
+              "coef": -0.25518637629440377,
+              "shift": 0.0694924378377948
+            }
+          ],
+          "unit": "cluster",
+          "min_first_stage_effective_F": null
+        }
+      },
+      "verdict": {
+        "m_L": {
+          "status": "ROBUST",
+          "baseline_coef": 0.40581012365220204,
+          "baseline_significant": false,
+          "n_variants_checked": 5,
+          "sign_flips": [],
+          "loses_significance": [],
+          "moves_more_than_50pct": [],
+          "jackknife_sign_flip": false,
+          "heterogeneity_moves_more_than_30pct": []
+        },
+        "m_H": {
+          "status": "MOSTLY ROBUST",
+          "baseline_coef": -0.32467881413219857,
+          "baseline_significant": true,
+          "n_variants_checked": 5,
+          "sign_flips": [],
+          "loses_significance": [
+            "Winsorized y 1%/99%"
+          ],
+          "moves_more_than_50pct": [],
+          "jackknife_sign_flip": false,
+          "heterogeneity_moves_more_than_30pct": []
+        }
+      }
+    },
+    "ln_rend": {
+      "formula": "dy_ln_rend_todos_aj ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + [m_L + m_H ~ Z_L + Z_H]",
+      "estimator": "2sls",
+      "cov": "cluster:meso",
+      "key": [
+        "m_L",
+        "m_H"
+      ],
+      "label": "ln_rend",
+      "nobs": 558,
+      "n_clusters": 137,
+      "endogenous": [
+        "m_L",
+        "m_H"
+      ],
+      "instruments": [
+        "Z_L",
+        "Z_H"
+      ],
+      "numpy_crosscheck_max_abs_diff": 1.4495071809506044e-12,
+      "estimates": {
+        "ols": {
+          "nobs": 558,
+          "m_L": {
+            "coef": 1.0346233618331198,
+            "se": 0.18168652426124918,
+            "pvalue": 2.0768966190193064e-08
+          },
+          "m_H": {
+            "coef": -0.09508718160729757,
+            "se": 0.1331648851831132,
+            "pvalue": 0.47551481179825655
+          }
+        },
+        "2sls": {
+          "nobs": 558,
+          "m_L": {
+            "coef": 1.7068512311943778,
+            "se": 0.6754520436834773,
+            "pvalue": 0.011802048414026035
+          },
+          "m_H": {
+            "coef": -0.28815578666626607,
+            "se": 0.2733325458635287,
+            "pvalue": 0.29226935674412746
+          }
+        },
+        "liml": {
+          "nobs": 558,
+          "m_L": {
+            "coef": 1.7068512311943778,
+            "se": 0.6754520436834773,
+            "pvalue": 0.011802048414026035
+          },
+          "m_H": {
+            "coef": -0.28815578666626607,
+            "se": 0.2733325458635287,
+            "pvalue": 0.29226935674412746
+          }
+        }
+      },
+      "first_stage": {
+        "m_L": {
+          "coef": [
+            0.6264322963370716,
+            0.18489174654624208
+          ],
+          "se": [
+            0.12532262678320422,
+            0.06200430227810894
+          ],
+          "partial_r2": 0.10923859320737239,
+          "robust_F": 18.6553178347124,
+          "robust_F_pvalue": 6.92677590460281e-08,
+          "effective_F": 22.873608484563814,
+          "cragg_donald_F": 31.701167258446162,
+          "instruments": [
+            "Z_L",
+            "Z_H"
+          ],
+          "sanderson_windmeijer_F": 26.327240043646967
+        },
+        "m_H": {
+          "coef": [
+            0.06977867047061181,
+            0.9036231693786618
+          ],
+          "se": [
+            0.13542304119027043,
+            0.13333426587696753
+          ],
+          "partial_r2": 0.25789556721452156,
+          "robust_F": 23.557496421717207,
+          "robust_F_pvalue": 1.6421781684530706e-09,
+          "effective_F": 34.179158079641766,
+          "cragg_donald_F": 89.83372309840445,
+          "instruments": [
+            "Z_L",
+            "Z_H"
+          ],
+          "sanderson_windmeijer_F": 38.317813362556386
+        }
+      },
+      "reduced_form": {
+        "coef": {
+          "Z_L": 1.0491196085810657,
+          "Z_H": 0.05519846000791517
+        },
+        "se": {
+          "Z_L": 0.39889539706871124,
+          "Z_H": 0.23537211551669412
+        },
+        "F": 3.67143385214737,
+        "pvalue": 0.027994437092679205
+      },
+      "anderson_rubin": null,
+      "control_function": {
+        "F": 0.5979281769710125,
+        "pvalue": 0.5513890293133237,
+        "df": 2,
+        "coef_first_stage_resid": [
+          -0.7283843643741648,
+          0.20002407596308558
+        ]
+      },
+      "overid": {},
+      "shift_share": null,
+      "tests": [
+        {
+          "test": "First stage: Sanderson-Windmeijer F (m_L)",
+          "h0": "instruments do not identify this regressor given the others",
+          "statistic": 26.327240043646967,
+          "df": 1,
+          "pvalue": 9.736852870162245e-07,
+          "reject_h0": true
+        },
+        {
+          "test": "First stage: Sanderson-Windmeijer F (m_H)",
+          "h0": "instruments do not identify this regressor given the others",
+          "statistic": 38.317813362556386,
+          "df": 1,
+          "pvalue": 6.640643302648906e-09,
+          "reject_h0": true
+        },
+        {
+          "test": "Reduced form (= Anderson-Rubin test of beta = 0)",
+          "h0": "instruments have no effect on y",
+          "statistic": 3.67143385214737,
+          "df": 2,
+          "pvalue": 0.027994437092679205,
+          "reject_h0": true
+        },
+        {
+          "test": "Endogeneity: control function (robust DWH)",
+          "h0": "regressors are exogenous (OLS consistent)",
+          "statistic": 0.5979281769710125,
+          "df": 2,
+          "pvalue": 0.5513890293133237,
+          "reject_h0": false
+        }
+      ],
+      "flags": [
+        "ENDOGENEITY_NOT_REJECTED",
+        "IDENTIFICATION_FROM_TAILS"
+      ],
+      "variants": [
+        {
+          "group": "Baseline",
+          "variant": "Baseline (2sls, cluster:meso)",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 1.7068512311943778,
+            "se": 0.6754520436834773,
+            "pvalue": 0.011802048414026035
+          },
+          "m_H": {
+            "coef": -0.28815578666626607,
+            "se": 0.2733325458635287,
+            "pvalue": 0.29226935674412746
+          }
+        },
+        {
+          "group": "A. Inference",
+          "variant": "SE: unadjusted (iid)",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 1.7068512311943778,
+            "se": 0.49547429897232864,
+            "pvalue": 0.0006177381091958174
+          },
+          "m_H": {
+            "coef": -0.28815578666626607,
+            "se": 0.25580718064378577,
+            "pvalue": 0.2604947218683364
+          }
+        },
+        {
+          "group": "A. Inference",
+          "variant": "SE: heteroskedasticity-robust",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 1.7068512311943778,
+            "se": 0.6396903728684501,
+            "pvalue": 0.007864234714837742
+          },
+          "m_H": {
+            "coef": -0.28815578666626607,
+            "se": 0.2521874573964578,
+            "pvalue": 0.25372303367095206
+          }
+        },
+        {
+          "group": "B. Estimator",
+          "variant": "OLS",
+          "counts_for_verdict": false,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 1.0346233618331198,
+            "se": 0.18168652426124918,
+            "pvalue": 2.0768966190193064e-08
+          },
+          "m_H": {
+            "coef": -0.09508718160729757,
+            "se": 0.1331648851831132,
+            "pvalue": 0.47551481179825655
+          },
+          "note": "biased if the regressor is endogenous; shows the direction of the IV correction"
+        },
+        {
+          "group": "B. Estimator",
+          "variant": "Fuller (1)",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 1.690210156448984,
+            "se": 0.660277635790752,
+            "pvalue": 0.010755025726496533
+          },
+          "m_H": {
+            "coef": -0.2827775401947292,
+            "se": 0.2698531299547485,
+            "pvalue": 0.29517696653829795
+          }
+        },
+        {
+          "group": "D. Sample",
+          "variant": "Winsorized y 1%/99%",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 1.7192536494972046,
+            "se": 0.6700772570922054,
+            "pvalue": 0.01057591997345423
+          },
+          "m_H": {
+            "coef": -0.2868745117947924,
+            "se": 0.2718242631987014,
+            "pvalue": 0.2917501749717011
+          }
+        },
+        {
+          "group": "D. Sample",
+          "variant": "Winsorized y, x and instruments 1%/99%",
+          "counts_for_verdict": false,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 1.3338248378072421,
+            "se": 0.5834990714383247,
+            "pvalue": 0.022663414592353263
+          },
+          "m_H": {
+            "coef": -0.17486973079576273,
+            "se": 0.16360384709201792,
+            "pvalue": 0.28563121576437317
+          },
+          "first_stage_F": [
+            4.62988619310662,
+            16.313558933465206
+          ],
+          "note": "first stage weak after winsorizing (F = 4.6): the identifying variation is in the tails of x and the instruments"
+        },
+        {
+          "group": "D. Sample",
+          "variant": "Trimmed |residual| > 3 sd",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 550,
+          "m_L": {
+            "coef": 2.067656577373441,
+            "se": 0.8190820971117792,
+            "pvalue": 0.011893923201843064
+          },
+          "m_H": {
+            "coef": -0.35630009854338596,
+            "se": 0.2890090548275312,
+            "pvalue": 0.2182069087923334
+          },
+          "dropped": 8
+        }
+      ],
+      "jackknife": {
+        "m_L": {
+          "n_fits": 137,
+          "min": 1.0586107789982862,
+          "min_when_dropping": "2605",
+          "max": 1.9847395094375315,
+          "max_when_dropping": "1303",
+          "share_same_sign": 1.0,
+          "share_significant_5pct": 0.9781021897810219,
+          "jackknife_se": 1.1130091622465341,
+          "most_influential": [
+            {
+              "dropped": "2605",
+              "coef": 1.0586107789982862,
+              "shift": -0.6482404521960916
+            },
+            {
+              "dropped": "1506",
+              "coef": 1.0952854123402176,
+              "shift": -0.6115658188541602
+            },
+            {
+              "dropped": "2603",
+              "coef": 1.3987848371463087,
+              "shift": -0.308066394048069
+            },
+            {
+              "dropped": "1303",
+              "coef": 1.9847395094375315,
+              "shift": 0.27788827824315376
+            },
+            {
+              "dropped": "5101",
+              "coef": 1.8804928958438722,
+              "shift": 0.1736416646494945
+            }
+          ],
+          "unit": "cluster",
+          "min_first_stage_effective_F": null
+        },
+        "m_H": {
+          "n_fits": 137,
+          "min": -0.4392021456212092,
+          "min_when_dropping": "3306",
+          "max": 0.09702290640234423,
+          "max_when_dropping": "3304",
+          "share_same_sign": 0.9927007299270073,
+          "share_significant_5pct": 0.0,
+          "jackknife_se": 0.5442524662356364,
+          "most_influential": [
+            {
+              "dropped": "3304",
+              "coef": 0.09702290640234423,
+              "shift": 0.3851786930686103
+            },
+            {
+              "dropped": "1506",
+              "coef": -0.10361015667831452,
+              "shift": 0.18454562998795154
+            },
+            {
+              "dropped": "2605",
+              "coef": -0.11639768519222571,
+              "shift": 0.17175810147404036
+            },
+            {
+              "dropped": "3306",
+              "coef": -0.4392021456212092,
+              "shift": -0.15104635895494312
+            },
+            {
+              "dropped": "3515",
+              "coef": -0.3868095169073342,
+              "shift": -0.09865373024106816
+            }
+          ],
+          "unit": "cluster",
+          "min_first_stage_effective_F": null
+        }
+      },
+      "verdict": {
+        "m_L": {
+          "status": "ROBUST",
+          "baseline_coef": 1.7068512311943778,
+          "baseline_significant": true,
+          "n_variants_checked": 5,
+          "sign_flips": [],
+          "loses_significance": [],
+          "moves_more_than_50pct": [],
+          "jackknife_sign_flip": false,
+          "heterogeneity_moves_more_than_30pct": []
+        },
+        "m_H": {
+          "status": "FRAGILE",
+          "baseline_coef": -0.28815578666626607,
+          "baseline_significant": false,
+          "n_variants_checked": 5,
+          "sign_flips": [],
+          "loses_significance": [],
+          "moves_more_than_50pct": [],
+          "jackknife_sign_flip": true,
+          "heterogeneity_moves_more_than_30pct": []
+        }
+      }
+    },
+    "ocupacao": {
+      "formula": "dy_ocupacao_todos ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + [m_L + m_H ~ Z_L + Z_H]",
+      "estimator": "2sls",
+      "cov": "cluster:meso",
+      "key": [
+        "m_L",
+        "m_H"
+      ],
+      "label": "ocupacao",
+      "nobs": 558,
+      "n_clusters": 137,
+      "endogenous": [
+        "m_L",
+        "m_H"
+      ],
+      "instruments": [
+        "Z_L",
+        "Z_H"
+      ],
+      "numpy_crosscheck_max_abs_diff": 4.121147867408581e-13,
+      "estimates": {
+        "ols": {
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.34847858187341707,
+            "se": 0.0746232005483358,
+            "pvalue": 3.8472972066301695e-06
+          },
+          "m_H": {
+            "coef": -0.0319764842669068,
+            "se": 0.051021466605842176,
+            "pvalue": 0.5311154367847588
+          }
+        },
+        "2sls": {
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.9768042143046642,
+            "se": 0.38494774801401155,
+            "pvalue": 0.011457437151702402
+          },
+          "m_H": {
+            "coef": -0.4389496464528264,
+            "se": 0.17690519401247407,
+            "pvalue": 0.013408317835443117
+          }
+        },
+        "liml": {
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.9768042143046642,
+            "se": 0.38494774801414217,
+            "pvalue": 0.011457437151730226
+          },
+          "m_H": {
+            "coef": -0.4389496464528406,
+            "se": 0.17690519401250357,
+            "pvalue": 0.013408317835455524
+          }
+        }
+      },
+      "first_stage": {
+        "m_L": {
+          "coef": [
+            0.6264322963370716,
+            0.18489174654624208
+          ],
+          "se": [
+            0.12532262678320422,
+            0.06200430227810894
+          ],
+          "partial_r2": 0.10923859320737239,
+          "robust_F": 18.6553178347124,
+          "robust_F_pvalue": 6.92677590460281e-08,
+          "effective_F": 22.873608484563814,
+          "cragg_donald_F": 31.701167258446162,
+          "instruments": [
+            "Z_L",
+            "Z_H"
+          ],
+          "sanderson_windmeijer_F": 26.327240043646967
+        },
+        "m_H": {
+          "coef": [
+            0.06977867047061181,
+            0.9036231693786618
+          ],
+          "se": [
+            0.13542304119027043,
+            0.13333426587696753
+          ],
+          "partial_r2": 0.25789556721452156,
+          "robust_F": 23.557496421717207,
+          "robust_F_pvalue": 1.6421781684530706e-09,
+          "effective_F": 34.179158079641766,
+          "cragg_donald_F": 89.83372309840445,
+          "instruments": [
+            "Z_L",
+            "Z_H"
+          ],
+          "sanderson_windmeijer_F": 38.317813362556386
+        }
+      },
+      "reduced_form": {
+        "coef": {
+          "Z_L": 0.5812723843059224,
+          "Z_H": -0.2160420335090052
+        },
+        "se": {
+          "Z_L": 0.1862537381331461,
+          "Z_H": 0.11136535430287739
+        },
+        "F": 5.69907605803919,
+        "pvalue": 0.004199398810910088
+      },
+      "anderson_rubin": null,
+      "control_function": {
+        "F": 3.8728836642724325,
+        "pvalue": 0.023130302584677544,
+        "df": 2,
+        "coef_first_stage_resid": [
+          -0.6757152509670874,
+          0.49075812651562956
+        ]
+      },
+      "overid": {},
+      "shift_share": null,
+      "tests": [
+        {
+          "test": "First stage: Sanderson-Windmeijer F (m_L)",
+          "h0": "instruments do not identify this regressor given the others",
+          "statistic": 26.327240043646967,
+          "df": 1,
+          "pvalue": 9.736852870162245e-07,
+          "reject_h0": true
+        },
+        {
+          "test": "First stage: Sanderson-Windmeijer F (m_H)",
+          "h0": "instruments do not identify this regressor given the others",
+          "statistic": 38.317813362556386,
+          "df": 1,
+          "pvalue": 6.640643302648906e-09,
+          "reject_h0": true
+        },
+        {
+          "test": "Reduced form (= Anderson-Rubin test of beta = 0)",
+          "h0": "instruments have no effect on y",
+          "statistic": 5.69907605803919,
+          "df": 2,
+          "pvalue": 0.004199398810910088,
+          "reject_h0": true
+        },
+        {
+          "test": "Endogeneity: control function (robust DWH)",
+          "h0": "regressors are exogenous (OLS consistent)",
+          "statistic": 3.8728836642724325,
+          "df": 2,
+          "pvalue": 0.023130302584677544,
+          "reject_h0": true
+        }
+      ],
+      "flags": [
+        "IDENTIFICATION_FROM_TAILS"
+      ],
+      "variants": [
+        {
+          "group": "Baseline",
+          "variant": "Baseline (2sls, cluster:meso)",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.9768042143046642,
+            "se": 0.38494774801401155,
+            "pvalue": 0.011457437151702402
+          },
+          "m_H": {
+            "coef": -0.4389496464528264,
+            "se": 0.17690519401247407,
+            "pvalue": 0.013408317835443117
+          }
+        },
+        {
+          "group": "A. Inference",
+          "variant": "SE: unadjusted (iid)",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.9768042143046642,
+            "se": 0.27692874895869146,
+            "pvalue": 0.00045723251218098834
+          },
+          "m_H": {
+            "coef": -0.4389496464528264,
+            "se": 0.14297484785238504,
+            "pvalue": 0.0022522113245612317
+          }
+        },
+        {
+          "group": "A. Inference",
+          "variant": "SE: heteroskedasticity-robust",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.9768042143046642,
+            "se": 0.3523170416238489,
+            "pvalue": 0.005763214566261382
+          },
+          "m_H": {
+            "coef": -0.4389496464528264,
+            "se": 0.16638832271992915,
+            "pvalue": 0.008588348069944999
+          }
+        },
+        {
+          "group": "B. Estimator",
+          "variant": "OLS",
+          "counts_for_verdict": false,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.34847858187341707,
+            "se": 0.0746232005483358,
+            "pvalue": 3.8472972066301695e-06
+          },
+          "m_H": {
+            "coef": -0.0319764842669068,
+            "se": 0.051021466605842176,
+            "pvalue": 0.5311154367847588
+          },
+          "note": "biased if the regressor is endogenous; shows the direction of the IV correction"
+        },
+        {
+          "group": "B. Estimator",
+          "variant": "Fuller (1)",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.9609170604138342,
+            "se": 0.3754807439829014,
+            "pvalue": 0.010775908378245857
+          },
+          "m_H": {
+            "coef": -0.4321250615158334,
+            "se": 0.17394960403922735,
+            "pvalue": 0.013299948120955238
+          }
+        },
+        {
+          "group": "D. Sample",
+          "variant": "Winsorized y 1%/99%",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.9490433593895204,
+            "se": 0.3762948419420635,
+            "pvalue": 0.011965734705967762
+          },
+          "m_H": {
+            "coef": -0.4222249824458899,
+            "se": 0.17373249478577552,
+            "pvalue": 0.015424837110365422
+          }
+        },
+        {
+          "group": "D. Sample",
+          "variant": "Winsorized y, x and instruments 1%/99%",
+          "counts_for_verdict": false,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": 0.20217405747700923,
+            "se": 0.3936621417756694,
+            "pvalue": 0.6077703037921066
+          },
+          "m_H": {
+            "coef": -0.12789641531686158,
+            "se": 0.1013880718683352,
+            "pvalue": 0.2077140947896583
+          },
+          "first_stage_F": [
+            4.62988619310662,
+            16.313558933465206
+          ],
+          "note": "first stage weak after winsorizing (F = 4.6): the identifying variation is in the tails of x and the instruments"
+        },
+        {
+          "group": "D. Sample",
+          "variant": "Trimmed |residual| > 3 sd",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 551,
+          "m_L": {
+            "coef": 1.0321678931579044,
+            "se": 0.40299216165201485,
+            "pvalue": 0.010715841720620758
+          },
+          "m_H": {
+            "coef": -0.4317209166235827,
+            "se": 0.17675360132618578,
+            "pvalue": 0.014924291393767457
+          },
+          "dropped": 7
+        }
+      ],
+      "jackknife": {
+        "m_L": {
+          "n_fits": 137,
+          "min": 0.6452251645399372,
+          "min_when_dropping": "1506",
+          "max": 1.207489709184415,
+          "max_when_dropping": "1503",
+          "share_same_sign": 1.0,
+          "share_significant_5pct": 0.9927007299270073,
+          "jackknife_se": 0.5925435930829164,
+          "most_influential": [
+            {
+              "dropped": "1506",
+              "coef": 0.6452251645399372,
+              "shift": -0.3315790497647271
+            },
+            {
+              "dropped": "1503",
+              "coef": 1.207489709184415,
+              "shift": 0.23068549487975076
+            },
+            {
+              "dropped": "1303",
+              "coef": 0.7573642190475027,
+              "shift": -0.2194399952571615
+            },
+            {
+              "dropped": "1502",
+              "coef": 0.8287316263437816,
+              "shift": -0.14807258796088263
+            },
+            {
+              "dropped": "5204",
+              "coef": 1.092809284527121,
+              "shift": 0.11600507022245665
+            }
+          ],
+          "unit": "cluster",
+          "min_first_stage_effective_F": null
+        },
+        "m_H": {
+          "n_fits": 137,
+          "min": -0.6171657296446256,
+          "min_when_dropping": "3304",
+          "max": -0.27177062419934117,
+          "max_when_dropping": "3515",
+          "share_same_sign": 1.0,
+          "share_significant_5pct": 0.9781021897810219,
+          "jackknife_se": 0.32447352304347754,
+          "most_influential": [
+            {
+              "dropped": "3304",
+              "coef": -0.6171657296446256,
+              "shift": -0.17821608319179916
+            },
+            {
+              "dropped": "3515",
+              "coef": -0.27177062419934117,
+              "shift": 0.16717902225348524
+            },
+            {
+              "dropped": "1506",
+              "coef": -0.33182493526648926,
+              "shift": 0.10712471118633715
+            },
+            {
+              "dropped": "5203",
+              "coef": -0.507241323748552,
+              "shift": -0.0682916772957256
+            },
+            {
+              "dropped": "3514",
+              "coef": -0.37228356678251373,
+              "shift": 0.06666607967031268
+            }
+          ],
+          "unit": "cluster",
+          "min_first_stage_effective_F": null
+        }
+      },
+      "verdict": {
+        "m_L": {
+          "status": "ROBUST",
+          "baseline_coef": 0.9768042143046642,
+          "baseline_significant": true,
+          "n_variants_checked": 5,
+          "sign_flips": [],
+          "loses_significance": [],
+          "moves_more_than_50pct": [],
+          "jackknife_sign_flip": false,
+          "heterogeneity_moves_more_than_30pct": []
+        },
+        "m_H": {
+          "status": "ROBUST",
+          "baseline_coef": -0.4389496464528264,
+          "baseline_significant": true,
+          "n_variants_checked": 5,
+          "sign_flips": [],
+          "loses_significance": [],
+          "moves_more_than_50pct": [],
+          "jackknife_sign_flip": false,
+          "heterogeneity_moves_more_than_30pct": []
+        }
+      }
+    },
+    "tf": {
+      "formula": "dy_tf_todos ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + [m_L + m_H ~ Z_L + Z_H]",
+      "estimator": "2sls",
+      "cov": "cluster:meso",
+      "key": [
+        "m_L",
+        "m_H"
+      ],
+      "label": "tf",
+      "nobs": 558,
+      "n_clusters": 137,
+      "endogenous": [
+        "m_L",
+        "m_H"
+      ],
+      "instruments": [
+        "Z_L",
+        "Z_H"
+      ],
+      "numpy_crosscheck_max_abs_diff": 7.389644451905042e-13,
+      "estimates": {
+        "ols": {
+          "nobs": 558,
+          "m_L": {
+            "coef": -0.4448112874164032,
+            "se": 0.11088988078942492,
+            "pvalue": 6.930076126227295e-05
+          },
+          "m_H": {
+            "coef": 0.032739258343085,
+            "se": 0.06505728959193341,
+            "pvalue": 0.6150117313177031
+          }
+        },
+        "2sls": {
+          "nobs": 558,
+          "m_L": {
+            "coef": -1.5280099707713362,
+            "se": 0.5485919642274072,
+            "pvalue": 0.0055435424450003086
+          },
+          "m_H": {
+            "coef": 0.7421389739962478,
+            "se": 0.2118499963435653,
+            "pvalue": 0.0004996786055455118
+          }
+        },
+        "liml": {
+          "nobs": 558,
+          "m_L": {
+            "coef": -1.5280099707713362,
+            "se": 0.5485919642274072,
+            "pvalue": 0.0055435424450003086
+          },
+          "m_H": {
+            "coef": 0.7421389739962478,
+            "se": 0.2118499963435653,
+            "pvalue": 0.0004996786055455118
+          }
+        }
+      },
+      "first_stage": {
+        "m_L": {
+          "coef": [
+            0.6264322963370716,
+            0.18489174654624208
+          ],
+          "se": [
+            0.12532262678320422,
+            0.06200430227810894
+          ],
+          "partial_r2": 0.10923859320737239,
+          "robust_F": 18.6553178347124,
+          "robust_F_pvalue": 6.92677590460281e-08,
+          "effective_F": 22.873608484563814,
+          "cragg_donald_F": 31.701167258446162,
+          "instruments": [
+            "Z_L",
+            "Z_H"
+          ],
+          "sanderson_windmeijer_F": 26.327240043646967
+        },
+        "m_H": {
+          "coef": [
+            0.06977867047061181,
+            0.9036231693786618
+          ],
+          "se": [
+            0.13542304119027043,
+            0.13333426587696753
+          ],
+          "partial_r2": 0.25789556721452156,
+          "robust_F": 23.557496421717207,
+          "robust_F_pvalue": 1.6421781684530706e-09,
+          "effective_F": 34.179158079641766,
+          "cragg_donald_F": 89.83372309840445,
+          "instruments": [
+            "Z_L",
+            "Z_H"
+          ],
+          "sanderson_windmeijer_F": 38.317813362556386
+        }
+      },
+      "reduced_form": {
+        "coef": {
+          "Z_L": -0.9054093239062269,
+          "Z_H": 0.38809753956586235
+        },
+        "se": {
+          "Z_L": 0.2887290719026852,
+          "Z_H": 0.10947119356863959
+        },
+        "F": 9.942509483232215,
+        "pvalue": 9.331423909732281e-05
+      },
+      "anderson_rubin": null,
+      "control_function": {
+        "F": 14.016930333345499,
+        "pvalue": 2.9185512810085043e-06,
+        "df": 2,
+        "coef_first_stage_resid": [
+          1.1647201604619113,
+          -0.8565017917633782
+        ]
+      },
+      "overid": {},
+      "shift_share": null,
+      "tests": [
+        {
+          "test": "First stage: Sanderson-Windmeijer F (m_L)",
+          "h0": "instruments do not identify this regressor given the others",
+          "statistic": 26.327240043646967,
+          "df": 1,
+          "pvalue": 9.736852870162245e-07,
+          "reject_h0": true
+        },
+        {
+          "test": "First stage: Sanderson-Windmeijer F (m_H)",
+          "h0": "instruments do not identify this regressor given the others",
+          "statistic": 38.317813362556386,
+          "df": 1,
+          "pvalue": 6.640643302648906e-09,
+          "reject_h0": true
+        },
+        {
+          "test": "Reduced form (= Anderson-Rubin test of beta = 0)",
+          "h0": "instruments have no effect on y",
+          "statistic": 9.942509483232215,
+          "df": 2,
+          "pvalue": 9.331423909732281e-05,
+          "reject_h0": true
+        },
+        {
+          "test": "Endogeneity: control function (robust DWH)",
+          "h0": "regressors are exogenous (OLS consistent)",
+          "statistic": 14.016930333345499,
+          "df": 2,
+          "pvalue": 2.9185512810085043e-06,
+          "reject_h0": true
+        }
+      ],
+      "flags": [
+        "IDENTIFICATION_FROM_TAILS"
+      ],
+      "variants": [
+        {
+          "group": "Baseline",
+          "variant": "Baseline (2sls, cluster:meso)",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": -1.5280099707713362,
+            "se": 0.5485919642274072,
+            "pvalue": 0.0055435424450003086
+          },
+          "m_H": {
+            "coef": 0.7421389739962478,
+            "se": 0.2118499963435653,
+            "pvalue": 0.0004996786055455118
+          }
+        },
+        {
+          "group": "A. Inference",
+          "variant": "SE: unadjusted (iid)",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": -1.5280099707713362,
+            "se": 0.35785344517555645,
+            "pvalue": 2.3270763301472964e-05
+          },
+          "m_H": {
+            "coef": 0.7421389739962478,
+            "se": 0.18475525589095962,
+            "pvalue": 6.772726748127416e-05
+          }
+        },
+        {
+          "group": "A. Inference",
+          "variant": "SE: heteroskedasticity-robust",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": -1.5280099707713362,
+            "se": 0.5462326801825769,
+            "pvalue": 0.005344257551513563
+          },
+          "m_H": {
+            "coef": 0.7421389739962478,
+            "se": 0.2183177575888545,
+            "pvalue": 0.0007276254355547004
+          }
+        },
+        {
+          "group": "B. Estimator",
+          "variant": "OLS",
+          "counts_for_verdict": false,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": -0.4448112874164032,
+            "se": 0.11088988078942492,
+            "pvalue": 6.930076126227295e-05
+          },
+          "m_H": {
+            "coef": 0.032739258343085,
+            "se": 0.06505728959193341,
+            "pvalue": 0.6150117313177031
+          },
+          "note": "biased if the regressor is endogenous; shows the direction of the IV correction"
+        },
+        {
+          "group": "B. Estimator",
+          "variant": "Fuller (1)",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": -1.5006099314816765,
+            "se": 0.5352809262468258,
+            "pvalue": 0.005246584831445409
+          },
+          "m_H": {
+            "coef": 0.7303118630111385,
+            "se": 0.20765591740146933,
+            "pvalue": 0.00047498788556569815
+          }
+        },
+        {
+          "group": "D. Sample",
+          "variant": "Winsorized y 1%/99%",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": -1.5649061956554533,
+            "se": 0.538868181982512,
+            "pvalue": 0.003841095057867874
+          },
+          "m_H": {
+            "coef": 0.7383247486273774,
+            "se": 0.21096169980734653,
+            "pvalue": 0.0005058136086652757
+          }
+        },
+        {
+          "group": "D. Sample",
+          "variant": "Winsorized y, x and instruments 1%/99%",
+          "counts_for_verdict": false,
+          "kind": "robustness",
+          "nobs": 558,
+          "m_L": {
+            "coef": -1.2038048386780247,
+            "se": 0.5469231792396746,
+            "pvalue": 0.02817377455946877
+          },
+          "m_H": {
+            "coef": 0.38143021346263595,
+            "se": 0.14141232981912225,
+            "pvalue": 0.007218862532845764
+          },
+          "first_stage_F": [
+            4.62988619310662,
+            16.313558933465206
+          ],
+          "note": "first stage weak after winsorizing (F = 4.6): the identifying variation is in the tails of x and the instruments"
+        },
+        {
+          "group": "D. Sample",
+          "variant": "Trimmed |residual| > 3 sd",
+          "counts_for_verdict": true,
+          "kind": "robustness",
+          "nobs": 547,
+          "m_L": {
+            "coef": -1.9175981369199917,
+            "se": 0.7020500801573877,
+            "pvalue": 0.006526314602239836
+          },
+          "m_H": {
+            "coef": 0.7517488677448512,
+            "se": 0.23002052313433055,
+            "pvalue": 0.0011559739739909133
+          },
+          "dropped": 11
+        }
+      ],
+      "jackknife": {
+        "m_L": {
+          "n_fits": 137,
+          "min": -1.952668544019673,
+          "min_when_dropping": "1303",
+          "max": -1.0115141694167278,
+          "max_when_dropping": "1506",
+          "share_same_sign": 1.0,
+          "share_significant_5pct": 1.0,
+          "jackknife_se": 0.9499188780738176,
+          "most_influential": [
+            {
+              "dropped": "1506",
+              "coef": -1.0115141694167278,
+              "shift": 0.5164958013546084
+            },
+            {
+              "dropped": "1303",
+              "coef": -1.952668544019673,
+              "shift": -0.4246585732483368
+            },
+            {
+              "dropped": "2605",
+              "coef": -1.2006782806575416,
+              "shift": 0.3273316901137946
+            },
+            {
+              "dropped": "5101",
+              "coef": -1.762877375935318,
+              "shift": -0.23486740516398186
+            },
+            {
+              "dropped": "1502",
+              "coef": -1.3191059837689636,
+              "shift": 0.20890398700237256
+            }
+          ],
+          "unit": "cluster",
+          "min_first_stage_effective_F": null
+        },
+        "m_H": {
+          "n_fits": 137,
+          "min": 0.5788584800631611,
+          "min_when_dropping": "1506",
+          "max": 0.8461472718020673,
+          "max_when_dropping": "3304",
+          "share_same_sign": 1.0,
+          "share_significant_5pct": 1.0,
+          "jackknife_se": 0.34076309985603126,
+          "most_influential": [
+            {
+              "dropped": "1506",
+              "coef": 0.5788584800631611,
+              "shift": -0.16328049393308675
+            },
+            {
+              "dropped": "3304",
+              "coef": 0.8461472718020673,
+              "shift": 0.10400829780581944
+            },
+            {
+              "dropped": "2303",
+              "coef": 0.6442219213363956,
+              "shift": -0.09791705265985229
+            },
+            {
+              "dropped": "3515",
+              "coef": 0.6599971102795337,
+              "shift": -0.08214186371671417
+            },
+            {
+              "dropped": "2605",
+              "coef": 0.6659601045639647,
+              "shift": -0.07617886943228314
+            }
+          ],
+          "unit": "cluster",
+          "min_first_stage_effective_F": null
+        }
+      },
+      "verdict": {
+        "m_L": {
+          "status": "ROBUST",
+          "baseline_coef": -1.5280099707713362,
+          "baseline_significant": true,
+          "n_variants_checked": 5,
+          "sign_flips": [],
+          "loses_significance": [],
+          "moves_more_than_50pct": [],
+          "jackknife_sign_flip": false,
+          "heterogeneity_moves_more_than_30pct": []
+        },
+        "m_H": {
+          "status": "ROBUST",
+          "baseline_coef": 0.7421389739962478,
+          "baseline_significant": true,
+          "n_variants_checked": 5,
+          "sign_flips": [],
+          "loses_significance": [],
+          "moves_more_than_50pct": [],
+          "jackknife_sign_flip": false,
+          "heterogeneity_moves_more_than_30pct": []
+        }
+      }
+    }
+  }
+}

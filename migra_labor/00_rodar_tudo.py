@@ -41,6 +41,10 @@ etapas = [
     # relatório
     "18_comparar_unidades.py",
     "19_tabelas_relatorio.py",
+    "20_descritivas_2022.py",
+    "21_mapa_distancia_florianopolis.py",
+    "22_figuras_executivo.py",
+    "23_mapa_distancia_2022.py",
 ]
 
 inicio_total = time.time()

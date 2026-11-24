@@ -1,0 +1,82 @@
+
+=== formalidade: dy_formalidade_todos ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + [m_L + m_H ~ Z_L + Z_H]  [2sls, cluster:meso, n=558]
+  numerical cross-check vs linearmodels: max |diff| = 5.04e-13
+  First stage: Sanderson-Windmeijer F (m_L)                  stat=26.327  p=<0.001
+  First stage: Sanderson-Windmeijer F (m_H)                  stat=38.318  p=<0.001
+  Reduced form (= Anderson-Rubin test of beta = 0)           stat=2.187  p=0.116
+  Endogeneity: control function (robust DWH)                 stat=0.709  p=0.494
+  flags: ENDOGENEITY_NOT_REJECTED, IDENTIFICATION_FROM_TAILS
+  Baseline (2sls, cluster:meso)                     0.4058    (0.3251)    -0.3247**  (0.1581)  n=558
+  SE: unadjusted (iid)                              0.4058    (0.2829)    -0.3247**  (0.1461)  n=558
+  SE: heteroskedasticity-robust                     0.4058    (0.3275)    -0.3247**  (0.1537)  n=558
+  OLS                                               0.5295*** (0.1110)    -0.2485*** (0.0748)  n=558  [info]
+  Fuller (1)                                        0.4087    (0.3175)    -0.3248**  (0.1561)  n=558
+  Winsorized y 1%/99%                               0.4357    (0.3127)    -0.2699*   (0.1524)  n=558
+  Winsorized y, x and instruments 1%/99%           -0.3194    (0.6372)    -0.1102    (0.1746)  n=558  [info]
+  Trimmed |residual| > 3 sd                         0.4295    (0.3292)    -0.3331**  (0.1558)  n=552
+  jackknife (cluster) m_L: [0.1482 (drop 1506), 0.6517 (drop 2303)], same sign 100%
+  jackknife (cluster) m_H: [-0.4002 (drop 2303), -0.0662 (drop 3515)], same sign 100%
+  VERDICT m_L: ROBUST (baseline not significant at 5%)
+  VERDICT m_H: MOSTLY ROBUST | loses significance: ['Winsorized y 1%/99%']
+
+=== ln_rend: dy_ln_rend_todos_aj ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + [m_L + m_H ~ Z_L + Z_H]  [2sls, cluster:meso, n=558]
+  numerical cross-check vs linearmodels: max |diff| = 1.45e-12
+  First stage: Sanderson-Windmeijer F (m_L)                  stat=26.327  p=<0.001
+  First stage: Sanderson-Windmeijer F (m_H)                  stat=38.318  p=<0.001
+  Reduced form (= Anderson-Rubin test of beta = 0)           stat=3.671  p=0.028
+  Endogeneity: control function (robust DWH)                 stat=0.598  p=0.551
+  flags: ENDOGENEITY_NOT_REJECTED, IDENTIFICATION_FROM_TAILS
+  Baseline (2sls, cluster:meso)                     1.7069**  (0.6755)    -0.2882    (0.2733)  n=558
+  SE: unadjusted (iid)                              1.7069*** (0.4955)    -0.2882    (0.2558)  n=558
+  SE: heteroskedasticity-robust                     1.7069*** (0.6397)    -0.2882    (0.2522)  n=558
+  OLS                                               1.0346*** (0.1817)    -0.0951    (0.1332)  n=558  [info]
+  Fuller (1)                                        1.6902**  (0.6603)    -0.2828    (0.2699)  n=558
+  Winsorized y 1%/99%                               1.7193**  (0.6701)    -0.2869    (0.2718)  n=558
+  Winsorized y, x and instruments 1%/99%            1.3338**  (0.5835)    -0.1749    (0.1636)  n=558  [info]
+  Trimmed |residual| > 3 sd                         2.0677**  (0.8191)    -0.3563    (0.2890)  n=550
+  jackknife (cluster) m_L: [1.0586 (drop 2605), 1.9847 (drop 1303)], same sign 100%
+  jackknife (cluster) m_H: [-0.4392 (drop 3306), 0.0970 (drop 3304)], same sign 99%
+  VERDICT m_L: ROBUST
+  VERDICT m_H: FRAGILE (baseline not significant at 5%)
+
+=== ocupacao: dy_ocupacao_todos ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + [m_L + m_H ~ Z_L + Z_H]  [2sls, cluster:meso, n=558]
+  numerical cross-check vs linearmodels: max |diff| = 4.12e-13
+  First stage: Sanderson-Windmeijer F (m_L)                  stat=26.327  p=<0.001
+  First stage: Sanderson-Windmeijer F (m_H)                  stat=38.318  p=<0.001
+  Reduced form (= Anderson-Rubin test of beta = 0)           stat=5.699  p=0.004
+  Endogeneity: control function (robust DWH)                 stat=3.873  p=0.023
+  flags: IDENTIFICATION_FROM_TAILS
+  Baseline (2sls, cluster:meso)                     0.9768**  (0.3849)    -0.4389**  (0.1769)  n=558
+  SE: unadjusted (iid)                              0.9768*** (0.2769)    -0.4389*** (0.1430)  n=558
+  SE: heteroskedasticity-robust                     0.9768*** (0.3523)    -0.4389*** (0.1664)  n=558
+  OLS                                               0.3485*** (0.0746)    -0.0320    (0.0510)  n=558  [info]
+  Fuller (1)                                        0.9609**  (0.3755)    -0.4321**  (0.1739)  n=558
+  Winsorized y 1%/99%                               0.9490**  (0.3763)    -0.4222**  (0.1737)  n=558
+  Winsorized y, x and instruments 1%/99%            0.2022    (0.3937)    -0.1279    (0.1014)  n=558  [info]
+  Trimmed |residual| > 3 sd                         1.0322**  (0.4030)    -0.4317**  (0.1768)  n=551
+  jackknife (cluster) m_L: [0.6452 (drop 1506), 1.2075 (drop 1503)], same sign 100%
+  jackknife (cluster) m_H: [-0.6172 (drop 3304), -0.2718 (drop 3515)], same sign 100%
+  VERDICT m_L: ROBUST
+  VERDICT m_H: ROBUST
+
+=== tf: dy_tf_todos ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + [m_L + m_H ~ Z_L + Z_H]  [2sls, cluster:meso, n=558]
+  numerical cross-check vs linearmodels: max |diff| = 7.39e-13
+  First stage: Sanderson-Windmeijer F (m_L)                  stat=26.327  p=<0.001
+  First stage: Sanderson-Windmeijer F (m_H)                  stat=38.318  p=<0.001
+  Reduced form (= Anderson-Rubin test of beta = 0)           stat=9.943  p=<0.001
+  Endogeneity: control function (robust DWH)                 stat=14.017  p=<0.001
+  flags: IDENTIFICATION_FROM_TAILS
+  Baseline (2sls, cluster:meso)                    -1.5280*** (0.5486)     0.7421*** (0.2118)  n=558
+  SE: unadjusted (iid)                             -1.5280*** (0.3579)     0.7421*** (0.1848)  n=558
+  SE: heteroskedasticity-robust                    -1.5280*** (0.5462)     0.7421*** (0.2183)  n=558
+  OLS                                              -0.4448*** (0.1109)     0.0327    (0.0651)  n=558  [info]
+  Fuller (1)                                       -1.5006*** (0.5353)     0.7303*** (0.2077)  n=558
+  Winsorized y 1%/99%                              -1.5649*** (0.5389)     0.7383*** (0.2110)  n=558
+  Winsorized y, x and instruments 1%/99%           -1.2038**  (0.5469)     0.3814*** (0.1414)  n=558  [info]
+  Trimmed |residual| > 3 sd                        -1.9176*** (0.7021)     0.7517*** (0.2300)  n=547
+  jackknife (cluster) m_L: [-1.9527 (drop 1303), -1.0115 (drop 1506)], same sign 100%
+  jackknife (cluster) m_H: [0.5789 (drop 1506), 0.8461 (drop 3304)], same sign 100%
+  VERDICT m_L: ROBUST
+  VERDICT m_H: ROBUST
+
+-> C:\Users\mathe\OneDrive\Documentos\Projetos\Acadêmico\Artigos\migra_labor\reports\diagnostics\bloco_a\iv\iv_diagnostics.json

@@ -1,4 +1,6 @@
+geopandas
 loguru
+matplotlib
 mkdocs
 openpyxl
 pandas

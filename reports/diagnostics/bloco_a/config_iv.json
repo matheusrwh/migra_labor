@@ -1,0 +1,41 @@
+{
+  "data": "../../../data/processed/bloco_a.parquet",
+  "cluster": "meso",
+  "weights": "P2010",
+  "title": "Bloco A - 2SLS de Card (A4)",
+  "output_dir": "iv",
+  "models": {
+    "formalidade": {
+      "formula": "dy_formalidade_todos ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + [m_L + m_H ~ Z_L + Z_H]",
+      "key": [
+        "m_L",
+        "m_H"
+      ],
+      "label": "formalidade"
+    },
+    "ln_rend": {
+      "formula": "dy_ln_rend_todos_aj ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + [m_L + m_H ~ Z_L + Z_H]",
+      "key": [
+        "m_L",
+        "m_H"
+      ],
+      "label": "ln_rend"
+    },
+    "ocupacao": {
+      "formula": "dy_ocupacao_todos ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + [m_L + m_H ~ Z_L + Z_H]",
+      "key": [
+        "m_L",
+        "m_H"
+      ],
+      "label": "ocupacao"
+    },
+    "tf": {
+      "formula": "dy_tf_todos ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + [m_L + m_H ~ Z_L + Z_H]",
+      "key": [
+        "m_L",
+        "m_H"
+      ],
+      "label": "tf"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Robustez dos coeficientes de interesse}
+\label{tab:iv_robustness}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+Variante & \begin{tabular}[b]{@{}c@{}}formalidade\\L\end{tabular} & \begin{tabular}[b]{@{}c@{}}formalidade\\H\end{tabular} & \begin{tabular}[b]{@{}c@{}}ln\_rend\\L\end{tabular} & \begin{tabular}[b]{@{}c@{}}ln\_rend\\H\end{tabular} & \begin{tabular}[b]{@{}c@{}}ocupacao\\L\end{tabular} & \begin{tabular}[b]{@{}c@{}}ocupacao\\H\end{tabular} & \begin{tabular}[b]{@{}c@{}}tf\\L\end{tabular} & \begin{tabular}[b]{@{}c@{}}tf\\H\end{tabular} \\
+\midrule
+\multicolumn{9}{l}{\textit{Base}} \\
+Base & 0.3595$^{*}$ & -0.2273$^{**}$ & 1.1117$^{***}$ & -0.1151$^{}$ & 0.4541$^{**}$ & -0.1841$^{**}$ & -0.8841$^{***}$ & 0.3421$^{***}$ \\
+ & (0.1977) & (0.0981) & (0.4085) & (0.2185) & (0.2270) & (0.0862) & (0.2980) & (0.1186) \\[1pt]
+\midrule
+\multicolumn{9}{l}{\textit{A. Inferência}} \\
+EP: não ajustado (iid) & 0.3595$^{**}$ & -0.2273$^{**}$ & 1.1117$^{***}$ & -0.1151$^{}$ & 0.4541$^{***}$ & -0.1841$^{**}$ & -0.8841$^{***}$ & 0.3421$^{***}$ \\
+ & (0.1727) & (0.0962) & (0.2948) & (0.1662) & (0.1538) & (0.0855) & (0.1863) & (0.1036) \\[1pt]
+EP: robusto à heterocedasticidade & 0.3595$^{*}$ & -0.2273$^{**}$ & 1.1117$^{***}$ & -0.1151$^{}$ & 0.4541$^{**}$ & -0.1841$^{**}$ & -0.8841$^{***}$ & 0.3421$^{***}$ \\
+ & (0.1902) & (0.0960) & (0.3292) & (0.1987) & (0.1785) & (0.0906) & (0.2371) & (0.1150) \\[1pt]
+EP: AKM (shift-share) & 0.3595$^{}$ & -0.2273$^{**}$ & 1.1117$^{*}$ & -0.1151$^{}$ & 0.4541$^{}$ & -0.1841$^{**}$ & -0.8841$^{*}$ & 0.3421$^{***}$ \\
+ & (0.3175) & (0.0994) & (0.6025) & (0.1857) & (0.3258) & (0.0899) & (0.4542) & (0.1009) \\[1pt]
+EP: AKM, clusters de choques & 0.3595$^{}$ & -0.2273$^{**}$ & 1.1117$^{**}$ & -0.1151$^{}$ & 0.4541$^{}$ & -0.1841$^{**}$ & -0.8841$^{**}$ & 0.3421$^{***}$ \\
+ & (0.2704) & (0.0883) & (0.5064) & (0.1816) & (0.3117) & (0.0859) & (0.3882) & (0.1065) \\[1pt]
+\midrule
+\multicolumn{9}{l}{\textit{B. Estimador}} \\
+MQO $^\dagger$ & 0.4566$^{***}$ & -0.1033$^{}$ & 0.9994$^{***}$ & 0.1566$^{}$ & 0.3651$^{***}$ & 0.0457$^{}$ & -0.4824$^{***}$ & -0.0604$^{}$ \\
+ & (0.1115) & (0.0777) & (0.1823) & (0.1551) & (0.0753) & (0.0541) & (0.1103) & (0.0729) \\[1pt]
+Fuller (1) & 0.3605$^{*}$ & -0.2267$^{**}$ & 1.1106$^{***}$ & -0.1138$^{}$ & 0.4531$^{**}$ & -0.1830$^{**}$ & -0.8800$^{***}$ & 0.3402$^{***}$ \\
+ & (0.1960) & (0.0978) & (0.4051) & (0.2180) & (0.2251) & (0.0859) & (0.2954) & (0.1182) \\[1pt]
+\midrule
+\multicolumn{9}{l}{\textit{D. Amostra}} \\
+Winsorizado y 1\%/99\% & 0.3676$^{*}$ & -0.1844$^{*}$ & 1.1191$^{***}$ & -0.1128$^{}$ & 0.4402$^{**}$ & -0.1761$^{**}$ & -0.8907$^{***}$ & 0.3350$^{***}$ \\
+ & (0.1956) & (0.0949) & (0.4088) & (0.2170) & (0.2210) & (0.0856) & (0.2962) & (0.1174) \\[1pt]
+Exclui $|$resíduo$|$ $>$ 3 dp & 0.3588$^{*}$ & -0.2271$^{**}$ & 1.1775$^{***}$ & -0.1247$^{}$ & 0.5049$^{**}$ & -0.1680$^{**}$ & -1.0231$^{***}$ & 0.2534$^{**}$ \\
+ & (0.1901) & (0.0975) & (0.4357) & (0.2143) & (0.2368) & (0.0855) & (0.3214) & (0.1017) \\[1pt]
+\midrule
+Jackknife (exclui um cluster de choques): intervalo & [0.188; 0.460] & [-0.263; -0.018] & [0.654; 1.275] & [-0.238; 0.078] & [0.216; 0.562] & [-0.217; -0.081] & [-1.061; -0.483] & [0.292; 0.415] \\
+\bottomrule
+\end{tabular}}
+
+\vspace{2pt}\parbox{\textwidth}{\footnotesize Coeficiente e erro-padrão entre parênteses. * p<0,10; ** p<0,05; *** p<0,01. Cada linha altera um único elemento em relação à especificação de base. Base: 2SLS, erros-padrão clusterizados por meso. $^\dagger$ Informativo; não entra no veredito (estimando diferente ou estimador inconsistente segundo os testes).}
+\end{table}

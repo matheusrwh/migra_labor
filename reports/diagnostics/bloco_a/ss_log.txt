@@ -1,0 +1,234 @@
+
+=== formalidade_L: dy_formalidade_todos ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + Z_H + [m_L ~ Z0_L]  [2sls, cluster:meso, n=558]
+  numerical cross-check vs linearmodels: max |diff| = 7.39e-13
+  First stage: effective F (Montiel Olea-Pflueger)           40.02
+  First stage: robust F (Kleibergen-Paap Wald)               stat=40.018  p=<0.001
+  First stage: Cragg-Donald F (iid)                          117.46 [SY 16.38]
+  Reduced form (= Anderson-Rubin test of beta = 0)           stat=4.333  p=0.039
+  Anderson-Rubin 95% confidence set                          [0.016; 0.853]
+  Endogeneity: control function (robust DWH)                 stat=0.327  p=0.568
+  Shift-share: AKM standard error (shock clusters)           0.2704 (baseline 0.1977)
+  Shift-share: AKM first-stage F (shock clusters)            stat=17.623  p=<0.001
+  Shift-share: AKM0 test (beta = 0) (shock clusters)         stat=1.847  p=0.174
+  Shift-share: AKM0 95% confidence set (shock clusters)      [-0.198; 1.258]
+  Shift-share: effective number of shocks                    246.8
+  Shift-share: top-5 Rotemberg weight share                  0.16
+  Shift-share: sum of negative Rotemberg weights             -3.164
+  Shift-share: sum of shares (min-max)                       0.04-2.60
+  flags: NEGATIVE_ROTEMBERG_WEIGHTS, AKM_SE_LARGER_THAN_BASELINE, AKM_MANY_SHOCKS_PER_OBS, WEAK_INSTRUMENTS, T_TEST_NEEDS_F_ABOVE_104.7, ROBUST_SET_INCLUDES_ZERO, ENDOGENEITY_NOT_REJECTED
+  Baseline (2sls, cluster:meso)                     0.3595*   (0.1977)  n=558
+  SE: unadjusted (iid)                              0.3595**  (0.1727)  n=558
+  SE: heteroskedasticity-robust                     0.3595*   (0.1902)  n=558
+  SE: AKM (shift-share)                             0.3595    (0.3175)  n=558
+  SE: AKM, shock clusters                           0.3595    (0.2704)  n=558
+  OLS                                               0.4566*** (0.1115)  n=558  [info]
+  Fuller (1)                                        0.3605*   (0.1960)  n=558
+  Winsorized y 1%/99%                               0.3676*   (0.1956)  n=558
+  Trimmed |residual| > 3 sd                         0.3588*   (0.1901)  n=552
+  jackknife (shock cluster) m_L: [0.1878 (drop 2103), 0.4603 (drop 2302)], same sign 100%
+  VERDICT m_L: ROBUST (baseline not significant at 5%) | WEAK INSTRUMENTS: rely on the robust set | weak-IV-robust set [-0.198; 1.258]
+
+=== formalidade_H: dy_formalidade_todos ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + Z_L + [m_H ~ Z0_H]  [2sls, cluster:meso, n=558]
+  numerical cross-check vs linearmodels: max |diff| = 7.11e-13
+  First stage: effective F (Montiel Olea-Pflueger)           81.33
+  First stage: robust F (Kleibergen-Paap Wald)               stat=81.327  p=<0.001
+  First stage: Cragg-Donald F (iid)                          340.93 [SY 16.38]
+  Reduced form (= Anderson-Rubin test of beta = 0)           stat=5.972  p=0.016
+  Anderson-Rubin 95% confidence set                          [-0.441; -0.042]
+  Endogeneity: control function (robust DWH)                 stat=2.806  p=0.096
+  Shift-share: AKM standard error (shock clusters)           0.0883 (baseline 0.0981)
+  Shift-share: AKM first-stage F (shock clusters)            stat=76.703  p=<0.001
+  Shift-share: AKM0 test (beta = 0) (shock clusters)         stat=2.353  p=0.125
+  Shift-share: AKM0 95% confidence set (shock clusters)      [-0.430; 0.242]
+  Shift-share: effective number of shocks                    31.1
+  Shift-share: top-5 Rotemberg weight share                  0.52
+  Shift-share: sum of negative Rotemberg weights             -1.703
+  Shift-share: sum of shares (min-max)                       0.12-6.75
+  flags: NEGATIVE_ROTEMBERG_WEIGHTS, CONCENTRATED_ROTEMBERG_WEIGHTS, T_TEST_NEEDS_F_ABOVE_104.7, ROBUST_SET_INCLUDES_ZERO, ENDOGENEITY_NOT_REJECTED
+  Baseline (2sls, cluster:meso)                    -0.2273**  (0.0981)  n=558
+  SE: unadjusted (iid)                             -0.2273**  (0.0962)  n=558
+  SE: heteroskedasticity-robust                    -0.2273**  (0.0960)  n=558
+  SE: AKM (shift-share)                            -0.2273**  (0.0994)  n=558
+  SE: AKM, shock clusters                          -0.2273**  (0.0883)  n=558
+  OLS                                              -0.1033    (0.0777)  n=558  [info]
+  Fuller (1)                                       -0.2267**  (0.0978)  n=558
+  Winsorized y 1%/99%                              -0.1844*   (0.0949)  n=558
+  Trimmed |residual| > 3 sd                        -0.2271**  (0.0975)  n=550
+  jackknife (shock cluster) m_H: [-0.2634 (drop 4301), -0.0177 (drop 3306)], same sign 100%
+  VERDICT m_H: MOSTLY ROBUST | weak-IV-robust set [-0.430; 0.242] | loses significance: ['Winsorized y 1%/99%', 'AKM0 confidence set']
+
+=== ln_rend_L: dy_ln_rend_todos_aj ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + Z_H + [m_L ~ Z0_L]  [2sls, cluster:meso, n=558]
+  numerical cross-check vs linearmodels: max |diff| = 1.42e-12
+  First stage: effective F (Montiel Olea-Pflueger)           40.02
+  First stage: robust F (Kleibergen-Paap Wald)               stat=40.018  p=<0.001
+  First stage: Cragg-Donald F (iid)                          117.46 [SY 16.38]
+  Reduced form (= Anderson-Rubin test of beta = 0)           stat=10.026  p=0.002
+  Anderson-Rubin 95% confidence set                          [0.394; 2.120]
+  Endogeneity: control function (robust DWH)                 stat=0.098  p=0.755
+  Shift-share: AKM standard error (shock clusters)           0.5064 (baseline 0.4085)
+  Shift-share: AKM first-stage F (shock clusters)            stat=17.623  p=<0.001
+  Shift-share: AKM0 test (beta = 0) (shock clusters)         stat=3.024  p=0.082
+  Shift-share: AKM0 95% confidence set (shock clusters)      [-0.248; 2.403]
+  Shift-share: effective number of shocks                    246.8
+  Shift-share: top-5 Rotemberg weight share                  0.16
+  Shift-share: sum of negative Rotemberg weights             -3.164
+  Shift-share: sum of shares (min-max)                       0.04-2.60
+  flags: NEGATIVE_ROTEMBERG_WEIGHTS, AKM_MANY_SHOCKS_PER_OBS, WEAK_INSTRUMENTS, T_TEST_NEEDS_F_ABOVE_104.7, ROBUST_SET_INCLUDES_ZERO, ENDOGENEITY_NOT_REJECTED
+  Baseline (2sls, cluster:meso)                     1.1117*** (0.4085)  n=558
+  SE: unadjusted (iid)                              1.1117*** (0.2948)  n=558
+  SE: heteroskedasticity-robust                     1.1117*** (0.3292)  n=558
+  SE: AKM (shift-share)                             1.1117*   (0.6025)  n=558
+  SE: AKM, shock clusters                           1.1117**  (0.5064)  n=558
+  OLS                                               0.9994*** (0.1823)  n=558  [info]
+  Fuller (1)                                        1.1106*** (0.4051)  n=558
+  Winsorized y 1%/99%                               1.1191*** (0.4088)  n=558
+  Trimmed |residual| > 3 sd                         1.1775*** (0.4357)  n=551
+  jackknife (shock cluster) m_L: [0.6539 (drop 1506), 1.2748 (drop 2101)], same sign 100%
+  VERDICT m_L: MOSTLY ROBUST | WEAK INSTRUMENTS: rely on the robust set | weak-IV-robust set [-0.248; 2.403] | loses significance: ['SE: AKM (shift-share)', 'AKM0 confidence set']
+
+=== ln_rend_H: dy_ln_rend_todos_aj ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + Z_L + [m_H ~ Z0_H]  [2sls, cluster:meso, n=558]
+  numerical cross-check vs linearmodels: max |diff| = 2.10e-12
+  First stage: effective F (Montiel Olea-Pflueger)           81.33
+  First stage: robust F (Kleibergen-Paap Wald)               stat=81.327  p=<0.001
+  First stage: Cragg-Donald F (iid)                          340.93 [SY 16.38]
+  Reduced form (= Anderson-Rubin test of beta = 0)           stat=0.277  p=0.600
+  Anderson-Rubin 95% confidence set                          [-0.559; 0.327]
+  Endogeneity: control function (robust DWH)                 stat=3.307  p=0.071
+  Shift-share: AKM standard error (shock clusters)           0.1816 (baseline 0.2185)
+  Shift-share: AKM first-stage F (shock clusters)            stat=76.703  p=<0.001
+  Shift-share: AKM0 test (beta = 0) (shock clusters)         stat=0.362  p=0.547
+  Shift-share: AKM0 95% confidence set (shock clusters)      [-0.685; 0.592]
+  Shift-share: effective number of shocks                    31.1
+  Shift-share: top-5 Rotemberg weight share                  0.52
+  Shift-share: sum of negative Rotemberg weights             -1.703
+  Shift-share: sum of shares (min-max)                       0.12-6.75
+  flags: NEGATIVE_ROTEMBERG_WEIGHTS, CONCENTRATED_ROTEMBERG_WEIGHTS, T_TEST_NEEDS_F_ABOVE_104.7, ROBUST_SET_INCLUDES_ZERO, ENDOGENEITY_NOT_REJECTED
+  Baseline (2sls, cluster:meso)                    -0.1151    (0.2185)  n=558
+  SE: unadjusted (iid)                             -0.1151    (0.1662)  n=558
+  SE: heteroskedasticity-robust                    -0.1151    (0.1987)  n=558
+  SE: AKM (shift-share)                            -0.1151    (0.1857)  n=558
+  SE: AKM, shock clusters                          -0.1151    (0.1816)  n=558
+  OLS                                               0.1566    (0.1551)  n=558  [info]
+  Fuller (1)                                       -0.1138    (0.2180)  n=558
+  Winsorized y 1%/99%                              -0.1128    (0.2170)  n=558
+  Trimmed |residual| > 3 sd                        -0.1247    (0.2143)  n=554
+  jackknife (shock cluster) m_H: [-0.2377 (drop 3515), 0.0782 (drop 5301)], same sign 99%
+  VERDICT m_H: FRAGILE (baseline not significant at 5%) | weak-IV-robust set [-0.685; 0.592]
+
+=== ocupacao_L: dy_ocupacao_todos ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + Z_H + [m_L ~ Z0_L]  [2sls, cluster:meso, n=558]
+  numerical cross-check vs linearmodels: max |diff| = 3.48e-13
+  First stage: effective F (Montiel Olea-Pflueger)           40.02
+  First stage: robust F (Kleibergen-Paap Wald)               stat=40.018  p=<0.001
+  First stage: Cragg-Donald F (iid)                          117.46 [SY 16.38]
+  Reduced form (= Anderson-Rubin test of beta = 0)           stat=5.249  p=0.023
+  Anderson-Rubin 95% confidence set                          [0.057; 1.017]
+  Endogeneity: control function (robust DWH)                 stat=0.183  p=0.669
+  Shift-share: AKM standard error (shock clusters)           0.3117 (baseline 0.2270)
+  Shift-share: AKM first-stage F (shock clusters)            stat=17.623  p=<0.001
+  Shift-share: AKM0 test (beta = 0) (shock clusters)         stat=1.977  p=0.160
+  Shift-share: AKM0 95% confidence set (shock clusters)      [-0.247; 1.403]
+  Shift-share: effective number of shocks                    246.8
+  Shift-share: top-5 Rotemberg weight share                  0.16
+  Shift-share: sum of negative Rotemberg weights             -3.164
+  Shift-share: sum of shares (min-max)                       0.04-2.60
+  flags: NEGATIVE_ROTEMBERG_WEIGHTS, AKM_SE_LARGER_THAN_BASELINE, AKM_MANY_SHOCKS_PER_OBS, WEAK_INSTRUMENTS, T_TEST_NEEDS_F_ABOVE_104.7, ROBUST_SET_INCLUDES_ZERO, ENDOGENEITY_NOT_REJECTED
+  Baseline (2sls, cluster:meso)                     0.4541**  (0.2270)  n=558
+  SE: unadjusted (iid)                              0.4541*** (0.1538)  n=558
+  SE: heteroskedasticity-robust                     0.4541**  (0.1785)  n=558
+  SE: AKM (shift-share)                             0.4541    (0.3258)  n=558
+  SE: AKM, shock clusters                           0.4541    (0.3117)  n=558
+  OLS                                               0.3651*** (0.0753)  n=558  [info]
+  Fuller (1)                                        0.4531**  (0.2251)  n=558
+  Winsorized y 1%/99%                               0.4402**  (0.2210)  n=558
+  Trimmed |residual| > 3 sd                         0.5049**  (0.2368)  n=551
+  jackknife (shock cluster) m_L: [0.2160 (drop 1506), 0.5621 (drop 5101)], same sign 100%
+  VERDICT m_L: MOSTLY ROBUST | WEAK INSTRUMENTS: rely on the robust set | weak-IV-robust set [-0.247; 1.403] | loses significance: ['SE: AKM (shift-share)', 'SE: AKM, shock clusters', 'AKM0 confidence set']
+
+=== ocupacao_H: dy_ocupacao_todos ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + Z_L + [m_H ~ Z0_H]  [2sls, cluster:meso, n=558]
+  numerical cross-check vs linearmodels: max |diff| = 1.86e-13
+  First stage: effective F (Montiel Olea-Pflueger)           81.33
+  First stage: robust F (Kleibergen-Paap Wald)               stat=81.327  p=<0.001
+  First stage: Cragg-Donald F (iid)                          340.93 [SY 16.38]
+  Reduced form (= Anderson-Rubin test of beta = 0)           stat=4.657  p=0.033
+  Anderson-Rubin 95% confidence set                          [-0.365; -0.016]
+  Endogeneity: control function (robust DWH)                 stat=7.253  p=0.008
+  Shift-share: AKM standard error (shock clusters)           0.0859 (baseline 0.0862)
+  Shift-share: AKM first-stage F (shock clusters)            stat=76.703  p=<0.001
+  Shift-share: AKM0 test (beta = 0) (shock clusters)         stat=2.592  p=0.107
+  Shift-share: AKM0 95% confidence set (shock clusters)      [-0.497; 0.105]
+  Shift-share: effective number of shocks                    31.1
+  Shift-share: top-5 Rotemberg weight share                  0.52
+  Shift-share: sum of negative Rotemberg weights             -1.703
+  Shift-share: sum of shares (min-max)                       0.12-6.75
+  flags: NEGATIVE_ROTEMBERG_WEIGHTS, CONCENTRATED_ROTEMBERG_WEIGHTS, T_TEST_NEEDS_F_ABOVE_104.7, ROBUST_SET_INCLUDES_ZERO
+  Baseline (2sls, cluster:meso)                    -0.1841**  (0.0862)  n=558
+  SE: unadjusted (iid)                             -0.1841**  (0.0855)  n=558
+  SE: heteroskedasticity-robust                    -0.1841**  (0.0906)  n=558
+  SE: AKM (shift-share)                            -0.1841**  (0.0899)  n=558
+  SE: AKM, shock clusters                          -0.1841**  (0.0859)  n=558
+  OLS                                               0.0457    (0.0541)  n=558  [info]
+  Fuller (1)                                       -0.1830**  (0.0859)  n=558
+  Winsorized y 1%/99%                              -0.1761**  (0.0856)  n=558
+  Trimmed |residual| > 3 sd                        -0.1680**  (0.0855)  n=553
+  jackknife (shock cluster) m_H: [-0.2168 (drop 3304), -0.0812 (drop 3515)], same sign 100%
+  VERDICT m_H: MOSTLY ROBUST | weak-IV-robust set [-0.497; 0.105] | loses significance: ['AKM0 confidence set']
+
+=== tf_L: dy_tf_todos ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + Z_H + [m_L ~ Z0_L]  [2sls, cluster:meso, n=558]
+  numerical cross-check vs linearmodels: max |diff| = 9.38e-13
+  First stage: effective F (Montiel Olea-Pflueger)           40.02
+  First stage: robust F (Kleibergen-Paap Wald)               stat=40.018  p=<0.001
+  First stage: Cragg-Donald F (iid)                          117.46 [SY 16.38]
+  Reduced form (= Anderson-Rubin test of beta = 0)           stat=16.346  p=<0.001
+  Anderson-Rubin 95% confidence set                          [-1.670; -0.395]
+  Endogeneity: control function (robust DWH)                 stat=3.337  p=0.070
+  Shift-share: AKM standard error (shock clusters)           0.3882 (baseline 0.2980)
+  Shift-share: AKM first-stage F (shock clusters)            stat=17.623  p=<0.001
+  Shift-share: AKM0 test (beta = 0) (shock clusters)         stat=4.636  p=0.031
+  Shift-share: AKM0 95% confidence set (shock clusters)      [-2.214; -0.108]
+  Shift-share: effective number of shocks                    246.8
+  Shift-share: top-5 Rotemberg weight share                  0.16
+  Shift-share: sum of negative Rotemberg weights             -3.164
+  Shift-share: sum of shares (min-max)                       0.04-2.60
+  flags: NEGATIVE_ROTEMBERG_WEIGHTS, AKM_SE_LARGER_THAN_BASELINE, AKM_MANY_SHOCKS_PER_OBS, WEAK_INSTRUMENTS, T_TEST_NEEDS_F_ABOVE_104.7, ENDOGENEITY_NOT_REJECTED
+  Baseline (2sls, cluster:meso)                    -0.8841*** (0.2980)  n=558
+  SE: unadjusted (iid)                             -0.8841*** (0.1863)  n=558
+  SE: heteroskedasticity-robust                    -0.8841*** (0.2371)  n=558
+  SE: AKM (shift-share)                            -0.8841*   (0.4542)  n=558
+  SE: AKM, shock clusters                          -0.8841**  (0.3882)  n=558
+  OLS                                              -0.4824*** (0.1103)  n=558  [info]
+  Fuller (1)                                       -0.8800*** (0.2954)  n=558
+  Winsorized y 1%/99%                              -0.8907*** (0.2962)  n=558
+  Trimmed |residual| > 3 sd                        -1.0231*** (0.3214)  n=552
+  jackknife (shock cluster) m_L: [-1.0606 (drop 5101), -0.4828 (drop 1506)], same sign 100%
+  VERDICT m_L: MOSTLY ROBUST | WEAK INSTRUMENTS: rely on the robust set | weak-IV-robust set [-2.214; -0.108] | loses significance: ['SE: AKM (shift-share)']
+
+=== tf_H: dy_tf_todos ~ 1 + C(uf) + lnP + urb + sup + semfund + agro + ind + svmod + informal + eci + B_d + W_L + W_H + Z_L + [m_H ~ Z0_H]  [2sls, cluster:meso, n=558]
+  numerical cross-check vs linearmodels: max |diff| = 3.13e-13
+  First stage: effective F (Montiel Olea-Pflueger)           81.33
+  First stage: robust F (Kleibergen-Paap Wald)               stat=81.327  p=<0.001
+  First stage: Cragg-Donald F (iid)                          340.93 [SY 16.38]
+  Reduced form (= Anderson-Rubin test of beta = 0)           stat=12.965  p=<0.001
+  Anderson-Rubin 95% confidence set                          [0.137; 0.625]
+  Endogeneity: control function (robust DWH)                 stat=33.698  p=<0.001
+  Shift-share: AKM standard error (shock clusters)           0.1065 (baseline 0.1186)
+  Shift-share: AKM first-stage F (shock clusters)            stat=76.703  p=<0.001
+  Shift-share: AKM0 test (beta = 0) (shock clusters)         stat=5.455  p=0.020
+  Shift-share: AKM0 95% confidence set (shock clusters)      [0.115; 0.954]
+  Shift-share: effective number of shocks                    31.1
+  Shift-share: top-5 Rotemberg weight share                  0.52
+  Shift-share: sum of negative Rotemberg weights             -1.703
+  Shift-share: sum of shares (min-max)                       0.12-6.75
+  flags: NEGATIVE_ROTEMBERG_WEIGHTS, CONCENTRATED_ROTEMBERG_WEIGHTS, T_TEST_NEEDS_F_ABOVE_104.7
+  Baseline (2sls, cluster:meso)                     0.3421*** (0.1186)  n=558
+  SE: unadjusted (iid)                              0.3421*** (0.1036)  n=558
+  SE: heteroskedasticity-robust                     0.3421*** (0.1150)  n=558
+  SE: AKM (shift-share)                             0.3421*** (0.1009)  n=558
+  SE: AKM, shock clusters                           0.3421*** (0.1065)  n=558
+  OLS                                              -0.0604    (0.0729)  n=558  [info]
+  Fuller (1)                                        0.3402*** (0.1182)  n=558
+  Winsorized y 1%/99%                               0.3350*** (0.1174)  n=558
+  Trimmed |residual| > 3 sd                         0.2534**  (0.1017)  n=552
+  jackknife (shock cluster) m_H: [0.2920 (drop 1303), 0.4150 (drop 3306)], same sign 100%
+  VERDICT m_H: ROBUST | weak-IV-robust set [0.115; 0.954]
+
+-> C:\Users\mathe\OneDrive\Documentos\Projetos\Acadêmico\Artigos\migra_labor\reports\diagnostics\bloco_a\shift_share\iv_diagnostics.json

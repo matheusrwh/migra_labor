@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Testes de especificação e diagnóstico}
+\label{tab:iv_diagnostics}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+Teste & \begin{tabular}[b]{@{}c@{}}formalidade\\L\end{tabular} & \begin{tabular}[b]{@{}c@{}}formalidade\\H\end{tabular} & \begin{tabular}[b]{@{}c@{}}ln\_rend\\L\end{tabular} & \begin{tabular}[b]{@{}c@{}}ln\_rend\\H\end{tabular} & \begin{tabular}[b]{@{}c@{}}ocupacao\\L\end{tabular} & \begin{tabular}[b]{@{}c@{}}ocupacao\\H\end{tabular} & \begin{tabular}[b]{@{}c@{}}tf\\L\end{tabular} & \begin{tabular}[b]{@{}c@{}}tf\\H\end{tabular} \\
+\midrule
+1º estágio: F efetivo (Montiel Olea-Pflueger) & 40.02 & 81.33 & 40.02 & 81.33 & 40.02 & 81.33 & 40.02 & 81.33 \\
+1º estágio: F robusto (Kleibergen-Paap) & 40.02 (0.000) & 81.33 (0.000) & 40.02 (0.000) & 81.33 (0.000) & 40.02 (0.000) & 81.33 (0.000) & 40.02 (0.000) & 81.33 (0.000) \\
+1º estágio: F de Cragg-Donald (iid) & 117.46 [SY 16.38] & 340.93 [SY 16.38] & 117.46 [SY 16.38] & 340.93 [SY 16.38] & 117.46 [SY 16.38] & 340.93 [SY 16.38] & 117.46 [SY 16.38] & 340.93 [SY 16.38] \\
+Forma reduzida (= teste AR de beta = 0) & 4.33 (0.039) & 5.97 (0.016) & 10.03 (0.002) & 0.28 (0.600) & 5.25 (0.023) & 4.66 (0.033) & 16.35 (0.000) & 12.97 (0.000) \\
+Conjunto de confiança de Anderson-Rubin (95\%) & [0.016; 0.853] & [-0.441; -0.042] & [0.394; 2.120] & [-0.559; 0.327] & [0.057; 1.017] & [-0.365; -0.016] & [-1.670; -0.395] & [0.137; 0.625] \\
+Endogeneidade: função de controle (DWH robusto) & 0.33 (0.568) & 2.81 (0.096) & 0.10 (0.755) & 3.31 (0.071) & 0.18 (0.669) & 7.25 (0.008) & 3.34 (0.070) & 33.70 (0.000) \\
+Shift-share: erro-padrão AKM (clusters de choques) & 0.2704 (base 0.1977) & 0.0883 (base 0.0981) & 0.5064 (base 0.4085) & 0.1816 (base 0.2185) & 0.3117 (base 0.2270) & 0.0859 (base 0.0862) & 0.3882 (base 0.2980) & 0.1065 (base 0.1186) \\
+Shift-share: F do 1º estágio (AKM) (clusters de choques) & 17.62 (0.000) & 76.70 (0.000) & 17.62 (0.000) & 76.70 (0.000) & 17.62 (0.000) & 76.70 (0.000) & 17.62 (0.000) & 76.70 (0.000) \\
+Shift-share: teste AKM0 (beta = 0) (clusters de choques) & 1.85 (0.174) & 2.35 (0.125) & 3.02 (0.082) & 0.36 (0.547) & 1.98 (0.160) & 2.59 (0.107) & 4.64 (0.031) & 5.45 (0.020) \\
+Shift-share: conjunto de confiança AKM0 (95\%) (clusters de choques) & [-0.198; 1.258] & [-0.430; 0.242] & [-0.248; 2.403] & [-0.685; 0.592] & [-0.247; 1.403] & [-0.497; 0.105] & [-2.214; -0.108] & [0.115; 0.954] \\
+Shift-share: número efetivo de choques & 246.8 & 31.1 & 246.8 & 31.1 & 246.8 & 31.1 & 246.8 & 31.1 \\
+Shift-share: peso dos 5 maiores (Rotemberg) & 0.16 & 0.52 & 0.16 & 0.52 & 0.16 & 0.52 & 0.16 & 0.52 \\
+Shift-share: soma dos pesos de Rotemberg negativos & -3.164 & -1.703 & -3.164 & -1.703 & -3.164 & -1.703 & -3.164 & -1.703 \\
+Shift-share: soma das participações (mín.-máx.) & 0.04-2.60 & 0.12-6.75 & 0.04-2.60 & 0.12-6.75 & 0.04-2.60 & 0.12-6.75 & 0.04-2.60 & 0.12-6.75 \\
+\bottomrule
+\end{tabular}}
+
+\vspace{2pt}\parbox{\textwidth}{\footnotesize Estatística de teste e p-valor entre parênteses; conjuntos de confiança entre colchetes. F efetivo: valor crítico de 23,1 (viés máximo de 10\%, Montiel Olea e Pflueger, 2013). Cragg-Donald: valores críticos de Stock e Yogo (tamanho máximo de 10\%) entre colchetes, válidos só com erros iid. AKM: Adão, Kolesár e Morales (2019).}
+\end{table}

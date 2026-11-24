@@ -1,0 +1,419 @@
+% ===================================================================
+%  Migração interna e distância entre estruturas produtivas no Brasil:
+%  síntese dos resultados (relatório executivo)
+%  Matheus Souza da Rosa -- projeto migra_labor
+%
+%  Organização e apresentação dos resultados preliminares; não é o artigo.
+%  Segue o modelo de artigo de Artigos/geo_econ_cambio (preâmbulo
+%  compartilhado: Times, a4paper 12pt, margens de 3cm, abntex2cite).
+%
+%  Figura 2: migra_labor/23_mapa_distancia_2022.py (versão minimalista)
+%  Números: reports/descritivas, reports/descasamento e reports/bloco_a
+%
+%  Compilação: latexmk -pdf resultados_executivo.tex   (pdflatex + bibtex)
+% ===================================================================
+\documentclass[12pt,a4paper]{article}
+
+% ------------------------- Preâmbulo do modelo -------------------------
+\RequirePackage{etex}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[brazil]{babel}
+\usepackage[a4paper, top=3cm, bottom=3cm, left=3cm, right=3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[labelformat=empty]{caption}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{titlesec}
+\usepackage{titling}
+\usepackage{xspace}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true, linkcolor=black, citecolor=blue, urlcolor=black, breaklinks=true]{hyperref}
+\usepackage{etoolbox}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+
+\usepackage[alf,bibjustif,recuo=0cm,abnt-etal-cite=4,abnt-etal-text=it]{abntex2cite}
+\usepackage{xstring}
+
+\newcommand{\citeabnt}[2][]{%
+  (\citeauthoronline{#2}, \citeyear{#2}\IfStrEq{#1}{}{}{, p.~#1})%
+}
+
+\pagestyle{fancy}
+\renewcommand\headrulewidth{0pt}
+\fancyhead{}
+\fancyfoot{}
+\fancyfoot[C]{\thepage}
+
+\renewcommand\maketitle{}
+\title{}
+\author{}
+\date{}
+
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\titleformat*{\subsubsection}{\normalsize\itshape}
+\titlelabel{\thetitle.\quad}
+
+\usepackage{indentfirst}
+\setlength{\parskip}{0.2em}
+\setlength{\parindent}{1cm}
+
+\newtheoremstyle{caderno}
+  {0.8em}{0.8em}{\normalfont}{0pt}{\bfseries}{.}{0.5em}{}
+\theoremstyle{caderno}
+\newtheorem{hipotese}{Hipótese}
+\renewcommand{\thehipotese}{H\arabic{hipotese}}
+
+% ------------------------- Ajustes do texto -------------------------
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\setlength{\tabcolsep}{4pt}
+% \nota[largura relativa]{texto}: bloco de nota/fonte em \footnotesize
+\newcommand{\nota}[2][0.925]{\begin{minipage}{#1\textwidth}\footnotesize #2\end{minipage}}
+\newcommand{\sig}[1]{$^{#1}$}
+
+% cores da Figura 1: azul = próximo, vermelho = distante
+\definecolor{proximo}{HTML}{256ABF}
+\definecolor{distante}{HTML}{B2302A}
+
+\begin{document}
+
+% ------------------------- Título, autor e síntese -------------------------
+\renewcommand{\thefootnote}{\ifcase\value{footnote}\or*\or**\fi}
+
+\noindent{\large\bfseries Migração interna e distância entre estruturas produtivas no Brasil: síntese dos resultados\footnote{Relatório executivo dos resultados preliminares do projeto ``Descasamento de capacidades? Migração interna, complexidade produtiva da origem e mercados de trabalho de destino no Brasil (2010--2022)''. O texto organiza os resultados obtidos até aqui e não constitui versão do artigo.}}\par
+
+\vspace{0.5cm}
+\noindent Matheus Souza da Rosa\footnote{Universidade Federal de Santa Catarina. E-mail: matheusrosa.lit@gmail.com.}\par
+
+\setcounter{footnote}{0}
+\renewcommand{\thefootnote}{\arabic{footnote}}
+
+\vspace{3.5pt}
+\begin{center}
+  {\large\bfseries Síntese}
+\end{center}
+\vspace{-1.5pt}
+
+{\small\noindent Santa Catarina teve o maior saldo migratório do país entre 2017 e 2022, e a chegada de migrantes de outras regiões entrou no debate público do estado. Este relatório organiza os primeiros resultados de um estudo, com os microdados dos Censos de 2010 e 2022, que investiga se a semelhança entre as estruturas produtivas de origem e de destino condiciona o sucesso da migração. A distância entre estruturas é medida pelo cosseno entre as composições setoriais do emprego, na tradição de \citeonline{Jaffe1986}. Três resultados se destacam. Primeiro, os migrantes são positivamente selecionados, mas os que vêm de estruturas produtivas distantes do destino têm indicadores de inserção próximos aos dos residentes, e não acima deles. Segundo, com os mesmos atributos e no mesmo mercado local, esses migrantes ganham cerca de 7\% menos que os de origens próximas, estão mais em ocupações elementares e mais sobre-educados, e a diferença não diminui com o tempo de residência. Terceiro, não se detecta efeito dos influxos de origens distantes sobre a ocupação, a formalidade, o rendimento ou o acesso a transferências dos residentes. O custo do descasamento recai sobre os próprios migrantes, o que aponta para políticas de inserção, e não de contenção.\par}
+
+% ------------------------- 1. Contexto -------------------------
+\section{Contexto: Santa Catarina e a nova geografia da migração interna}\label{sec:contexto}
+
+Durante boa parte do século XX, a migração interna foi o principal mecanismo de realocação de trabalho entre as regiões brasileiras, com as metrópoles do Sudeste como destino preferencial. Na tradição dualista, essa realocação eleva a produtividade agregada ao transferir trabalhadores de atividades tradicionais para modernas \cite{Lewis1954}. Na leitura rival, o fluxo pode superar a capacidade de absorção do destino e se converter em desemprego ou informalidade \cite{HarrisTodaro1970}.
+
+O Censo Demográfico de 2022 mostra que essa geografia mudou. Segundo os resultados divulgados pelo IBGE em junho de 2025, Santa Catarina teve o maior saldo migratório do país entre 2017 e 2022. O estado recebeu 503,6 mil pessoas de outras unidades da federação, com saldo positivo de 354,3 mil, enquanto São Paulo registrou, pela primeira vez desde 1991, saldo negativo, de 89,6 mil pessoas \cite{Abdala2025}. Em proporção da população, o saldo catarinense, de 4,66\%, também foi o maior do país \cite{Mafra2025}. Rio Grande do Sul, São Paulo, Paraná e Pará foram as principais origens \cite{Abdala2025}.
+
+O resultado alimentou um debate no estado. De um lado, o fluxo foi lido como resposta a um mercado de trabalho aquecido: um analista do IBGE associou a atração à economia dinâmica e ao desemprego baixo, e o governo estadual descreveu a situação como de pleno emprego. De outro, uma deputada federal catarinense associou a chegada de migrantes à pressão sobre serviços públicos, como hospitais e creches em Chapecó e Criciúma, e manifestou preocupação com o efeito do fluxo sobre o perfil político do estado \cite{Mafra2025}. Por trás das posições, há duas perguntas econômicas que costumam aparecer misturadas: se os migrantes conseguem se inserir bem no mercado de trabalho de destino e se a chegada deles piora as condições dos residentes.
+
+A literatura sobre os efeitos locais da migração responde à segunda pergunta caracterizando os migrantes por escolaridade e experiência \cite{Card2001, Borjas2003}, com resultados que variam conforme as margens de ajuste consideradas \cite{Dustmann2016}. Este estudo acrescenta uma dimensão em geral ausente: a afinidade entre as estruturas produtivas de onde os migrantes vêm e para onde vão. A questão é especialmente relevante para Santa Catarina. Entre os migrantes de 2012--2022 que chegaram a microrregiões catarinenses, 42\% vieram de estruturas produtivas distantes, contra 33\% no país (critério da Seção~\ref{sec:indicador}).
+
+% ------------------------- 2. Hipótese -------------------------
+\section{Hipótese: distância produtiva e sucesso da migração}\label{sec:hipotese}
+
+O migrante leva consigo mais do que escolaridade e anos de experiência. Leva também conhecimento acumulado nas atividades em que trabalhou, e parte desse conhecimento é específica a elas: rende mais onde há atividades que o utilizam \cite{NeffkeHenning2013, GathmannSchonberg2010}. Na literatura de complexidade econômica, as capacidades produtivas de um lugar estão incorporadas na sua estrutura de atividades, e a diversificação avança para atividades próximas das já existentes \cite{Hidalgo2007, HidalgoHausmann2009}. Na migração internacional, o capital humano adquirido em contextos distintos do destino é pior remunerado e se valoriza só gradualmente \cite{Chiswick1978, Friedberg2000}. Daí a hipótese do estudo: quanto mais distantes as estruturas produtivas de origem e de destino, menor o aproveitamento das capacidades do migrante. Ela tem duas implicações testáveis.
+
+\begin{hipotese}[custo de inserção]
+Migrantes vindos de estruturas produtivas distantes do destino se inserem pior que os vindos de estruturas próximas, com a mesma escolaridade, idade, sexo e cor.
+\end{hipotese}
+
+\begin{hipotese}[externalidade]
+A chegada de migrantes de estruturas produtivas distantes piora a ocupação, a formalidade e o rendimento dos residentes do destino e aumenta a dependência de transferências, por competição nos postos menos qualificados \cite{Borjas2003}. O efeito pode ser nulo ou positivo se os migrantes forem complementares aos residentes \cite{PeriSparber2009}.
+\end{hipotese}
+
+As duas implicações são independentes: o custo de inserção pode recair só sobre os migrantes, sem transmissão aos residentes. A H1 é avaliada com regressões individuais (Bloco B, Seção~\ref{sec:blocob}); a H2, com regressões entre regiões de destino (Bloco A, Seção~\ref{sec:blocoa}).
+
+% ------------------------- 3. Indicador -------------------------
+\section{O indicador de distância entre estruturas produtivas}\label{sec:indicador}
+
+Cada região é descrita pelo vetor $\omega_r$ das participações das divisões da CNAE-Domiciliar no emprego de 18 a 64 anos em 2010, calculadas com a amostra do Censo para as 558 microrregiões. A distância entre a origem $o$ e o destino $d$ é o complemento do cosseno do ângulo entre os dois vetores:
+\begin{equation}\label{eq:dist}
+  D_{od} \;=\; 1-\cos\theta_{od} \;=\; 1-\frac{\omega_o\cdot\omega_d}{\lVert\omega_o\rVert\,\lVert\omega_d\rVert}.
+\end{equation}
+A medida tem origem em \citeonline{Jaffe1986}, que mediu a proximidade tecnológica entre empresas pelo ângulo entre suas distribuições de patentes por classe tecnológica. Aqui, o papel das classes de patentes cabe aos setores. Como as participações são não negativas, $D_{od}$ varia entre 0 (composições idênticas) e 1 (nenhuma atividade em comum), e depende só da composição do emprego, não do tamanho das regiões. A Figura~\ref{fig:dois} ilustra o cálculo com dois setores: a mesma origem é próxima de um destino e distante de outro, de modo que a distância é uma propriedade do par origem--destino, e não da origem.
+
+\begin{figure}[htb]
+  \centering
+  \caption{Figura 1 - Distância entre estruturas produtivas: exemplo com dois setores}
+  \label{fig:dois}
+  \begin{minipage}[c]{0.52\textwidth}
+    \centering
+    \begin{tikzpicture}[x=4.6cm, y=4.6cm, font=\footnotesize,
+        vetor/.style={-{Latex[length=2.2mm]}, very thick}]
+      \draw[-{Latex[length=1.6mm]}, gray] (0,0) -- (1.08,0);
+      \draw[-{Latex[length=1.6mm]}, gray] (0,0) -- (0,1.08);
+      \foreach \t/\l in {0.5/{0,5}, 1/1}{
+        \draw[gray] (\t,0.015) -- (\t,-0.015) node[below, black] {\l};
+        \draw[gray] (0.015,\t) -- (-0.015,\t) node[left, black] {\l};
+      }
+      \node[below] at (0.52,-0.10) {Setor tradicional (participação no emprego)};
+      \node[rotate=90, above] at (-0.15,0.52) {Setor moderno (participação no emprego)};
+      \draw[dashed, gray] (1,0) -- (0,1);
+      \draw[proximo, thick] (14.04:3.4cm) arc[start angle=14.04, end angle=23.20, radius=3.4cm];
+      \node[proximo] at (31:3.35cm) {$\theta_1$};
+      \draw[distante, thick] (14.04:1.5cm) arc[start angle=14.04, end angle=79.99, radius=1.5cm];
+      \node[distante] at (47:1.8cm) {$\theta_2$};
+      \draw[vetor, black] (0,0) -- (0.80,0.20) node[right] {Origem};
+      \draw[vetor, proximo] (0,0) -- (0.70,0.30) node[above right] {Destino próximo};
+      \draw[vetor, distante] (0,0) -- (0.15,0.85) node[above right] {Destino distante};
+    \end{tikzpicture}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[c]{0.44\textwidth}
+    \centering
+    \footnotesize
+    \begin{tabular}{lcccc}
+      \hline\hline
+      & \textbf{Trad.} & \textbf{Mod.} & $\theta$ & $D_{od}$ \\
+      \hline
+      Origem           & 80\% & 20\% & ---        & ---  \\
+      Destino próximo  & 70\% & 30\% & $9^\circ$  & 0,01 \\
+      Destino distante & 15\% & 85\% & $66^\circ$ & 0,59 \\
+      \hline\hline
+    \end{tabular}
+
+    \vspace{0.4cm}
+    \begin{minipage}{0.95\textwidth}
+      \footnotesize Cada região é uma seta cuja direção é a composição do seu emprego. A distância depende só do ângulo entre as setas. Nos dados, o cálculo usa todas as divisões da CNAE, com a mesma geometria em mais dimensões.
+    \end{minipage}
+  \end{minipage}\\[4pt]
+  {\footnotesize Fonte: Elaboração própria.}
+\end{figure}
+
+Para as comparações entre grupos, os pares são classificados pela distribuição de $D_{od}$ entre os migrantes de 2012--2022. São \emph{distantes} os pares no terço superior dessa distribuição ($D_{od}\geq0{,}215$) e \emph{próximos} os demais, com o mesmo corte para todos os destinos. Por construção, um terço dos migrantes recentes vem de pares distantes. Dois fatos sobre a medida orientam a leitura. Primeiro, distância não é atraso: a correlação entre $D_{od}$ e o índice de complexidade econômica da origem é de apenas $-0{,}10$, de modo que uma origem pouco complexa pode ser próxima de um destino agrícola e distante de uma metrópole. Segundo, a versão ocupacional da medida, calculada com as participações das ocupações (COD de 4 dígitos), tem correlação de 0,90 com a setorial e produz resultados muito parecidos. O relatório usa a setorial.
+
+A Figura~\ref{fig:mapa} toma a microrregião de Florianópolis como referência e aplica a mesma medida às estruturas de emprego de 2022, o retrato mais recente disponível. As análises usam as estruturas de 2010, anteriores aos fluxos de 2012--2022, e o mapa serve para ilustrar a medida com dados atuais. Entre os dois censos, as estruturas regionais ficaram mais parecidas: com as distâncias de 2022, o terço superior entre os migrantes começa em 0,146, e não em 0,215. A ordenação, porém, quase não muda. A correlação entre as distâncias a Florianópolis medidas em 2010 e em 2022 é de 0,92, e 517 das 557 microrregiões ficam do mesmo lado do corte nos dois anos. As quatro faixas mais escuras do mapa, a partir de 0,146, correspondem aos pares distantes pelo critério do estudo recalculado para 2022 e reúnem 368 microrregiões; as três mais claras correspondem aos próximos. As estruturas mais parecidas com a de Florianópolis são as de outras capitais geograficamente distantes, como João Pessoa, Recife, Natal, Belo Horizonte e Maceió, economias urbanas de serviços, comércio e administração pública. Em Santa Catarina, Itajaí, Tubarão, Criciúma e Joinville são próximas, mas o Oeste agroindustrial (Chapecó, Concórdia, Xanxerê, São Miguel do Oeste) e o polo têxtil de Blumenau são distantes. Distância entre estruturas produtivas não é distância geográfica.
+
+\begin{figure}[htb]
+  \centering
+  \caption{Figura 2 - Distância setorial em relação a Florianópolis, 2022}
+  \label{fig:mapa}
+  \includegraphics[width=0.85\textwidth]{figures/mapa_distancia_42016_2022_min.pdf}\\[2pt]
+  \nota[0.85]{Distância $D_{od}$ entre a estrutura de emprego por divisão CNAE de 2022 da microrregião de Florianópolis (em azul-petróleo, no círculo) e a de cada uma das demais 557 microrregiões. As faixas a partir de 0,146, o terço superior da distribuição de $D_{od}$ de 2022 entre os migrantes de 2012--2022, correspondem aos pares distantes; as demais, aos próximos. Com as estruturas de 2010, usadas nas análises, o corte é 0,215.\\Fonte: Elaboração própria a partir dos microdados da amostra dos Censos Demográficos de 2010 e 2022 (IBGE) e da malha de microrregiões do IBGE.}
+\end{figure}
+
+% ------------------------- 4. Descritivas -------------------------
+\section{Quem são os migrantes: estatísticas descritivas de 2022}\label{sec:descritivas}
+
+A Tabela~\ref{tab:desc} compara quatro grupos de pessoas de 18 a 64 anos em 2022. Os \emph{residentes} são os que não mudaram de microrregião nos últimos dez anos; os \emph{migrantes} chegaram ao município de residência há menos de dez anos, vindos de outra microrregião. Os migrantes se dividem em \emph{distantes} e \emph{próximos} pelo par formado pela microrregião de onde vieram e a de residência.
+
+\begin{table}[htb]
+  \caption{Tabela 1 - Residentes e migrantes internos recentes de 18 a 64 anos, 2022}
+  \label{tab:desc}
+  \centering
+  \footnotesize
+  \begin{tabular}{lcccc}
+    \hline\hline
+    & & & \multicolumn{2}{c}{\textbf{Migrantes de pares}} \\
+    \cline{4-5}
+    & \textbf{Residentes} & \textbf{Migrantes} & \textbf{distantes} & \textbf{próximos} \\
+    \hline
+    \multicolumn{5}{l}{\textit{Painel A - perfil}} \\
+    População representada (milhões)        & 116,2 & 14,8  & 4,9   & 9,9   \\
+    Idade média (anos)                      & 39,9  & 35,7  & 35,2  & 35,9  \\
+    Mulheres (\%)                           & 51,6  & 51,5  & 51,9  & 51,2  \\
+    Pretos e pardos (\%)                    & 56,8  & 56,3  & 60,8  & 54,0  \\
+    Sem instrução ou fund. incompleto (\%)  & 27,4  & 20,3  & 22,9  & 19,0  \\
+    Superior completo (\%)                  & 16,9  & 23,4  & 17,5  & 26,3  \\
+    \hline
+    \multicolumn{5}{l}{\textit{Painel B - trabalho}} \\
+    Ocupados, sobre a população (\%)        & 63,2  & 67,5  & 65,5  & 68,5  \\
+    Desocupação (\%)                        & 5,4   & 5,9   & 6,6   & 5,5   \\
+    Formalidade, entre ocupados (\%)        & 68,6  & 68,1  & 64,7  & 69,8  \\
+    Ocupação elementar (\%)                 & 17,8  & 17,5  & 20,5  & 16,1  \\
+    Ocupação qualificada, grupos 1 a 3 (\%) & 24,9  & 30,1  & 23,5  & 33,3  \\
+    Sobre-educação (\%)                     & 18,7  & 20,4  & 19,9  & 20,6  \\
+    Rendimento do trabalho, média (R\$)     & 2.766 & 3.339 & 2.608 & 3.689 \\
+    Rendimento do trabalho, mediana (R\$)   & 1.700 & 1.850 & 1.557 & 2.000 \\
+    \hline
+    \multicolumn{5}{l}{\textit{Painel C - renda e transferências}} \\
+    Renda domiciliar per capita, média (R\$) & 1.693 & 2.145 & 1.688 & 2.375 \\
+    Pobreza (\%)                             & 22,6  & 19,3  & 22,9  & 17,4  \\
+    Domicílio com transferência focalizada (\%) & 20,5 & 18,3 & 22,6 & 16,1 \\
+    \hline
+    \multicolumn{5}{l}{\textit{Painel D - origem}} \\
+    Distância setorial média, $D_{od}$       & ---   & 0,177 & 0,370 & 0,081 \\
+    Origem no Nordeste (\%)                  & ---   & 27,1  & 35,8  & 22,8  \\
+    Origem no Sudeste (\%)                   & ---   & 37,9  & 31,1  & 41,4  \\
+    \hline\hline
+  \end{tabular}\\[4pt]
+  \nota{Estatísticas ponderadas pelo peso amostral; 12,1 milhões de registros de residentes e 1,6 milhão de migrantes (551 mil distantes e 1,04 milhão próximos). Desocupação sobre a força de trabalho. Ocupação elementar: grande grupo 9 da COD. Sobre-educação: escolaridade acima da moda da ocupação (COD de 4 dígitos). Pobreza: renda domiciliar per capita abaixo de R\$ 530. Transferência focalizada: domicílio com algum morador com rendimento de outras fontes inferior a um salário mínimo e renda per capita líquida de até meio salário mínimo, aproximação do Bolsa Família e do Auxílio Brasil validada em 2010. Valores em reais de julho de 2022.\\Fonte: Elaboração própria a partir dos microdados da amostra do Censo Demográfico de 2022 (IBGE).}
+\end{table}
+
+O primeiro resultado é a \textbf{seleção positiva} da migração, prevista desde \citeonline{Sjaastad1962} e \citeonline{Borjas1987} e já documentada para o Brasil \cite{SantosJunior2005}. Em relação aos residentes, os migrantes são mais jovens, mais escolarizados (23,4\% com superior, contra 16,9\%) e mais ocupados (67,5\% contra 63,2\%), ganham 21\% mais na média e 9\% mais na mediana, são menos pobres e vivem menos em domicílios com transferências focalizadas.
+
+O segundo resultado é que a seleção positiva \textbf{se concentra nos migrantes de origens próximas}. Os migrantes de pares distantes têm escolaridade semelhante à dos residentes (17,5\% com superior), ganham menos que eles (mediana de R\$ 1.557, contra R\$ 1.700) e muito menos que os migrantes próximos (22\% a menos na mediana). Estão mais desocupados (6,6\%), menos formalizados (64,7\%), mais em ocupações elementares (20,5\%) e menos em ocupações qualificadas (23,5\%), e vivem mais em domicílios com transferências (22,6\%). Na maior parte dos indicadores, aproximam-se dos residentes e, em alguns, ficam abaixo deles.
+
+Essas diferenças brutas, porém, misturam a distância com a composição dos grupos. Os migrantes distantes são menos escolarizados que os próximos e vêm mais do Nordeste (35,8\% contra 22,8\%). A seção seguinte separa essas dimensões.
+
+% ------------------------- 5. Bloco B -------------------------
+\section{Custo de inserção: regressões do Bloco B}\label{sec:blocob}
+
+Para medir a diferença com os mesmos atributos e no mesmo mercado de trabalho, estima-se, em cada censo e com os indivíduos de 18 a 64 anos,
+\begin{equation}\label{eq:blocob}
+  y_{i} \;=\; \theta_{dist}\,\mathit{Dist}_{i} \;+\; \theta_{prox}\,\mathit{Prox}_{i} \;+\; \mathbf{x}_{i}'\gamma \;+\; \alpha_{d(i)} \;+\; \varepsilon_{i},
+\end{equation}
+onde $\mathit{Dist}_i$ e $\mathit{Prox}_i$ indicam migrantes de pares distantes e próximos, de modo que os residentes do mesmo destino são a referência. Como referência, a equação é estimada também com um único indicador para todos os migrantes, cujo coeficiente $\theta_{mig}$ é a diferença média entre migrantes e residentes, sem distinguir a distância. O vetor $\mathbf{x}_i$ contém escolaridade, idade e seu quadrado, sexo, cor ou raça, condição no domicílio e situação urbana, e $\alpha_{d(i)}$ são efeitos fixos da microrregião de residência. Assim, os migrantes são comparados aos residentes do mesmo mercado local com os mesmos atributos. Desfechos binários são estimados como modelos lineares de probabilidade.
+
+Uma segunda especificação compara só migrantes, com efeitos fixos de origem e de destino:
+\begin{equation}\label{eq:mesmaorigem}
+  y_{i} \;=\; \kappa\,\tilde{D}_{o(i)d(i)} \;+\; \mathbf{x}_{i}'\gamma \;+\; \alpha_{o(i)} \;+\; \alpha_{d(i)} \;+\; \varepsilon_{i},
+\end{equation}
+onde $\tilde{D}_{od}$ é a distância em desvios-padrão. O coeficiente $\kappa$ é identificado por migrantes da mesma origem que foram para destinos diferentes, comparados aos demais migrantes do mesmo destino. Características da origem, como a qualidade da escola ou o nível de desenvolvimento, ficam absorvidas.
+
+\begin{table}[htb]
+  \caption{Tabela 2 - Bloco B: inserção dos migrantes, no conjunto e por distância do par}
+  \label{tab:blocob}
+  \centering
+  \footnotesize
+  \begin{tabular}{lccccc}
+    \hline\hline
+    & \multicolumn{4}{c}{\textbf{Equação (\ref{eq:blocob})}} & \textbf{Eq. (\ref{eq:mesmaorigem})} \\
+    \cline{2-5}
+    & \textbf{Todos os} & \multicolumn{3}{c}{\textbf{Migrantes de pares}} & \\
+    \cline{3-5}
+    \textbf{Desfecho} & \textbf{migrantes}, $\theta_{mig}$ & \textbf{próximos}, $\theta_{prox}$ & \textbf{distantes}, $\theta_{dist}$ & $\theta_{dist}-\theta_{prox}$ & $\kappa$ \\
+    \hline
+    \multicolumn{6}{l}{\textit{Painel A - 2022}} \\
+    Ocupado & $-$0,010\sig{***} & $-$0,014\sig{***} & $-$0,003 & 0,012\sig{***} & $-$0,001 \\
+     & (0,003) & (0,003) & (0,003) & (0,002) & (0,001) \\
+    Formal, entre ocupados & $-$0,026\sig{***} & $-$0,028\sig{***} & $-$0,023\sig{***} & 0,005\sig{*} & $-$0,001 \\
+     & (0,002) & (0,002) & (0,003) & (0,003) & (0,001) \\
+    Log do rendimento & 0,062\sig{***} & 0,086\sig{***} & 0,012\sig{**} & $-$0,073\sig{***} & $-$0,043\sig{***} \\
+     & (0,006) & (0,010) & (0,006) & (0,014) & (0,004) \\
+    Ocupação elementar & 0,009\sig{***} & 0,003\sig{**} & 0,022\sig{***} & 0,018\sig{***} & 0,005\sig{***} \\
+     & (0,001) & (0,002) & (0,003) & (0,003) & (0,001) \\
+    Sobre-educação & $-$0,013\sig{***} & $-$0,020\sig{***} & 0,001 & 0,021\sig{***} & 0,009\sig{***} \\
+     & (0,001) & (0,002) & (0,003) & (0,004) & (0,001) \\
+    Domicílio com TF & $-$0,001 & $-$0,001 & $-$0,001 & 0,000 & 0,000 \\
+     & (0,001) & (0,001) & (0,002) & (0,002) & (0,001) \\
+    \hline
+    \multicolumn{6}{l}{\textit{Painel B - 2010}} \\
+    Ocupado & $-$0,016\sig{***} & $-$0,026\sig{***} & 0,002 & 0,029\sig{***} & 0,003\sig{***} \\
+     & (0,003) & (0,003) & (0,005) & (0,004) & (0,001) \\
+    Formal, entre ocupados & $-$0,010\sig{***} & $-$0,014\sig{***} & $-$0,003 & 0,011\sig{***} & 0,002 \\
+     & (0,002) & (0,002) & (0,003) & (0,004) & (0,002) \\
+    Log do rendimento & 0,071\sig{***} & 0,101\sig{***} & 0,019\sig{*} & $-$0,082\sig{***} & $-$0,032\sig{***} \\
+     & (0,005) & (0,007) & (0,011) & (0,014) & (0,005) \\
+    Ocupação elementar & 0,013\sig{***} & 0,002 & 0,032\sig{***} & 0,030\sig{***} & 0,005\sig{***} \\
+     & (0,002) & (0,001) & (0,004) & (0,004) & (0,001) \\
+    Sobre-educação & 0,000 & $-$0,011\sig{***} & 0,021\sig{***} & 0,032\sig{***} & 0,012\sig{***} \\
+     & (0,002) & (0,001) & (0,004) & (0,005) & (0,001) \\
+    Domicílio com TF & $-$0,016\sig{***} & $-$0,013\sig{***} & $-$0,021\sig{***} & $-$0,008\sig{***} & $-$0,006\sig{***} \\
+     & (0,001) & (0,001) & (0,002) & (0,002) & (0,001) \\
+    \hline\hline
+  \end{tabular}\\[4pt]
+  \nota{Equação (\ref{eq:blocob}): residentes e migrantes recentes de 18 a 64 anos; coeficientes em relação aos residentes do mesmo destino; $\theta_{mig}$ vem da regressão com um único indicador de migrante, e $\theta_{prox}$ e $\theta_{dist}$, da regressão com os dois indicadores; de 8,2 a 13,7 milhões de observações em 2022, conforme o desfecho. Equação (\ref{eq:mesmaorigem}): só migrantes; $\kappa$ é o efeito de um desvio-padrão de $D_{od}$ (0,16). Pesos amostrais; erros-padrão agrupados por microrregião de destino (equação \ref{eq:blocob}) e de origem (equação \ref{eq:mesmaorigem}) entre parênteses. $^{*}$, $^{**}$ e $^{***}$: significância a 10\%, 5\% e 1\%. TF: transferência focalizada.\\Fonte: Elaboração própria a partir dos microdados da amostra dos Censos Demográficos de 2010 e 2022 (IBGE).}
+\end{table}
+
+A Tabela~\ref{tab:blocob} confirma o padrão das descritivas com os controles. Comparados a residentes do mesmo destino com os mesmos atributos, os migrantes em conjunto ganham 6,2\% mais em 2022 (7,1\% em 2010). A média esconde a distância: \textbf{os migrantes de pares próximos ganham 8,6\% mais, e os de pares distantes, só 1,2\% mais}, praticamente o mesmo que os residentes. A diferença entre os dois grupos de migrantes é de 7,3\% em 2022 e de 8,2\% em 2010. Ela corresponde a cerca de um terço da diferença bruta na mediana (22\%, Tabela~\ref{tab:desc}): o restante se explica pela escolaridade e pelos demais atributos dos grupos e pelo destino escolhido. O mesmo vale para a qualidade dos postos. Os migrantes em conjunto estão 0,9 ponto percentual mais em ocupações elementares que os residentes e 1,3 ponto menos sobre-educados. Os próximos ficam a 0,3 e $-$2,0 pontos dos residentes, e os distantes, a 2,2 e 0,1 pontos. Assim, os distantes estão 1,8 ponto mais em ocupações elementares e 2,1 pontos mais sobre-educados que os próximos.
+
+A penalidade é de \textbf{qualidade, e não de quantidade}. Em 2022, os migrantes em conjunto se ocupam 1,0 ponto menos que os residentes e têm formalidade 2,6 pontos menor. Os distantes se ocupam um pouco \emph{mais} que os próximos ($-$0,3 contra $-$1,4 ponto em relação aos residentes) e têm formalidade semelhante ($-$2,3 contra $-$2,8). Nenhum dos grupos difere dos residentes no acesso a transferências focalizadas em 2022. Eles encontram trabalho, mas em postos piores do que a sua escolaridade permitiria.
+
+Três resultados adicionais reforçam a leitura de descasamento. Primeiro, a penalidade sobrevive à comparação entre migrantes da mesma origem (última coluna): um desvio-padrão a mais de distância reduz o rendimento em 4,3\% e eleva a ocupação elementar e a sobre-educação. Segundo, \textbf{ela não diminui com o tempo de residência}. Em 2022, do primeiro ao nono ano após a chegada, o prêmio salarial dos migrantes em conjunto sobre os residentes fica entre 5,9\% e 6,9\%. O dos distantes fica entre 1,0\% e 1,4\%, e o dos próximos, entre 8,1\% e 9,4\%. A ocupação dos distantes converge à dos residentes; a qualidade da inserção, não. Não há, portanto, a assimilação gradual descrita por \citeonline{Chiswick1978}. Terceiro, a taxa de retorno à origem cresce com a distância: 0,8 ponto percentual por desvio-padrão, sobre uma média de 22\%. Os corredores mais distantes devolvem mais migrantes, o que é coerente com uma inserção malsucedida.
+
+A principal ressalva é a seleção. Entre os migrantes de uma mesma origem, os que vão para destinos distantes têm atributos observáveis associados a salários de 4,5\% a 5,7\% menores por desvio-padrão de distância. As regressões controlam esses atributos, mas, se a seleção nos não observáveis seguir o mesmo sentido, parte da penalidade refletirá quem migra para longe, e não o descasamento. O retorno maior nos corredores distantes atua no sentido oposto, pois tende a retirar do destino justamente quem se insere pior.
+
+% ------------------------- 6. Bloco A -------------------------
+\section{Externalidade sobre os residentes: o Bloco A}\label{sec:blocoa}
+
+A segunda pergunta é a que mais aparece no debate catarinense: a chegada de migrantes de estruturas produtivas distantes piora as condições dos residentes? A comparação direta entre regiões que receberam mais e menos migrantes seria enviesada, porque os migrantes escolhem destinos em expansão. O Bloco A estima, para as 558 microrregiões,
+\begin{equation}\label{eq:blocoa}
+  \Delta y_d \;=\; \beta_{dist}\,m^{dist}_d \;+\; \beta_{prox}\,m^{prox}_d \;+\; \mathbf{x}_d'\delta \;+\; \alpha_{u(d)} \;+\; \varepsilon_d,
+\end{equation}
+onde $\Delta y_d$ é a variação de 2010 a 2022 de um desfecho entre os residentes estabelecidos do destino $d$; $m^{dist}_d$ e $m^{prox}_d$ são os migrantes chegados em 2012--2022 de pares distantes e próximos, como fração da população de 18 a 64 anos de 2010; $\mathbf{x}_d$ são características de 2010 do destino; e $\alpha_{u(d)}$ são efeitos fixos de UF. Como referência, a equação é estimada também com um único influxo, $m_d=m^{dist}_d+m^{prox}_d$, cujo coeficiente $\beta_{mig}$ mede o efeito de todos os migrantes, sem distinguir a distância. Os influxos são instrumentados pelo método de assentamento prévio de \citeonline{Card2001}: cada destino recebe uma parcela das saídas de 2012--2022 de cada origem, proporcional à rede de migrantes dessa origem que já se dirigia a ele em 2005--2010, excluídos os fluxos para o próprio destino. A inferência usa os erros-padrão de \citeonline{Adao2019}, que corrigem a correlação entre destinos expostos às mesmas origens, conforme a literatura recente sobre instrumentos \textit{shift-share} \cite{GoldsmithPinkham2020, BorusyakHullJaravel2022}.
+
+Em média, os migrantes de 2012--2022 equivalem a 12,3\% da população de 18 a 64 anos de 2010 do destino: 4,1\% de pares distantes e 8,2\% de pares próximos. Os instrumentos são adequados, com estatísticas $F$ de \citeonline{SandersonWindmeijer2016} de 12,1 para o influxo distante e de 126,1 para o próximo, e $F$ de 93,9 para o influxo agregado.
+
+\begin{table}[!t]
+  \caption{Tabela 3 - Bloco A: MQO e 2SLS dos influxos sobre os residentes, 2010--2022}
+  \label{tab:blocoa}
+  \centering
+  \footnotesize
+  \begin{tabular}{llcccccc}
+    \hline\hline
+    & & \multicolumn{3}{c}{\textbf{Todos os residentes}} & \multicolumn{3}{c}{\textbf{Baixa escolaridade}} \\
+    \cline{3-5}\cline{6-8}
+    \textbf{Desfecho} & & MQO & 2SLS & $p$ AKM & MQO & 2SLS & $p$ AKM \\
+    \hline
+    Formalidade       & $\beta_{mig}$  & 0,100             & 0,080          & 0,73 & 0,084             & 0,035          & 0,85 \\
+                      &                & (0,063)           & (0,114)        &      & (0,066)           & (0,115)        &      \\
+                      & $\beta_{dist}$ & $-$0,097          & 0,083          & 0,87 & $-$0,104          & 0,137          & 0,83 \\
+                      &                & (0,117)           & (0,312)        &      & (0,158)           & (0,415)        &      \\
+                      & $\beta_{prox}$ & 0,146\sig{*}      & 0,080          & 0,81 & 0,128             & 0,028          & 0,94 \\
+                      &                & (0,075)           & (0,116)        &      & (0,081)           & (0,115)        &      \\
+                      & $p$ igualdade  &                   & 0,99           &      &                   & 0,79           &      \\
+                      & $p$ DWH        & \multicolumn{2}{c}{0,80 / 0,48}    &      & \multicolumn{2}{c}{0,57 / 0,26}    &      \\[2pt]
+    Log do rendimento & $\beta_{mig}$  & 0,373\sig{***}    & 0,406\sig{**}  & 0,43 & 0,375\sig{***}    & 0,395\sig{*}   & 0,38 \\
+                      &                & (0,098)           & (0,176)        &      & (0,109)           & (0,203)        &      \\
+                      & $\beta_{dist}$ & 0,196             & 0,060          & 0,98 & $-$0,077          & $-$0,323       & 0,89 \\
+                      &                & (0,187)           & (0,511)        &      & (0,221)           & (0,609)        &      \\
+                      & $\beta_{prox}$ & 0,415\sig{***}    & 0,431\sig{**}  & 0,41 & 0,480\sig{***}    & 0,448\sig{**}  & 0,33 \\
+                      &                & (0,120)           & (0,182)        &      & (0,135)           & (0,211)        &      \\
+                      & $p$ igualdade  &                   & 0,47           &      &                   & 0,22           &      \\
+                      & $p$ DWH        & \multicolumn{2}{c}{0,80 / 0,94}    &      & \multicolumn{2}{c}{0,90 / 0,90}    &      \\[2pt]
+    Ocupação          & $\beta_{mig}$  & 0,130\sig{***}    & 0,093          & 0,78 & 0,129\sig{***}    & 0,068          & 0,84 \\
+                      &                & (0,039)           & (0,100)        &      & (0,037)           & (0,100)        &      \\
+                      & $\beta_{dist}$ & 0,034             & $-$0,030       & 0,92 & $-$0,008          & $-$0,123       & 0,91 \\
+                      &                & (0,100)           & (0,279)        &      & (0,106)           & (0,317)        &      \\
+                      & $\beta_{prox}$ & 0,152\sig{***}    & 0,102          & 0,70 & 0,161\sig{***}    & 0,082          & 0,78 \\
+                      &                & (0,049)           & (0,102)        &      & (0,048)           & (0,101)        &      \\
+                      & $p$ igualdade  &                   & 0,64           &      &                   & 0,52           &      \\
+                      & $p$ DWH        & \multicolumn{2}{c}{0,64 / 0,78}    &      & \multicolumn{2}{c}{0,44 / 0,53}    &      \\[2pt]
+    Domicílio com TF  & $\beta_{mig}$  & $-$0,180\sig{***} & $-$0,145       & 0,62 & $-$0,204\sig{***} & $-$0,134       & 0,68 \\
+                      &                & (0,053)           & (0,131)        &      & (0,051)           & (0,128)        &      \\
+                      & $\beta_{dist}$ & $-$0,041          & 0,229          & 0,84 & $-$0,059          & 0,191          & 0,85 \\
+                      &                & (0,127)           & (0,443)        &      & (0,144)           & (0,493)        &      \\
+                      & $\beta_{prox}$ & $-$0,212\sig{***} & $-$0,172       & 0,46 & $-$0,238\sig{***} & $-$0,158       & 0,47 \\
+                      &                & (0,064)           & (0,133)        &      & (0,061)           & (0,127)        &      \\
+                      & $p$ igualdade  &                   & 0,36           &      &                   & 0,47           &      \\
+                      & $p$ DWH        & \multicolumn{2}{c}{0,73 / 0,75}    &      & \multicolumn{2}{c}{0,51 / 0,67}    &      \\
+    \hline\hline
+  \end{tabular}\\[4pt]
+  \nota{558 microrregiões, ponderadas pela população de 18 a 64 anos de 2010. Desfechos: variação 2010--2022 entre os residentes estabelecidos; rendimento ajustado pela composição. Controles de 2010: log da população, urbanização, escolaridade, emprego na agropecuária, na indústria de transformação e em serviços modernos, informalidade, complexidade econômica, choque setorial previsto, exposição da rede de migrantes e distância média do destino às demais regiões; efeitos fixos de UF. $\beta_{mig}$: regressão com o influxo de todos os migrantes, $m_d=m^{dist}_d+m^{prox}_d$, e os mesmos controles; $\beta_{dist}$ e $\beta_{prox}$: regressão com os dois influxos. MQO: influxos tratados como exógenos. 2SLS: instrumento de assentamento prévio com \textit{leave-one-out}. Erros agrupados por mesorregião (137) entre parênteses. $p$ AKM: valor-$p$ do 2SLS com os erros de \citeonline{Adao2019}. $p$ igualdade: teste de $\beta_{dist}=\beta_{prox}$ no 2SLS. $p$ DWH: teste de Durbin--Wu--Hausman (função de controle), cuja hipótese nula é a exogeneidade dos influxos, isto é, MQO e 2SLS iguais; o primeiro valor refere-se à regressão de $\beta_{mig}$ e o segundo, à de $\beta_{dist}$ e $\beta_{prox}$ (teste conjunto). $^{*}$, $^{**}$ e $^{***}$: 10\%, 5\% e 1\%. Baixa escolaridade: sem ensino médio completo.\\Fonte: Elaboração própria a partir dos microdados da amostra dos Censos Demográficos de 2010 e 2022 (IBGE).}
+\end{table}
+
+\textbf{MQO ingênuo e 2SLS.} As colunas de MQO tratam os influxos como exógenos. Por elas, a chegada de migrantes estaria associada a uma melhora das condições dos residentes. O influxo agregado aparece associado a mais ocupação (0,13), mais rendimento (0,37) e menos domicílios com transferências focalizadas ($-$0,18), todos significativos a 1\%. A associação vem dos influxos de pares próximos, com coeficientes semelhantes: 0,15 na ocupação, 0,41 no rendimento, $-$0,21 nas transferências e 0,15 na formalidade. Os influxos de pares distantes não aparecem associados a nenhum desfecho.
+
+O procedimento de \citeonline{Card2001} prevê um sentido para a diferença entre as duas estimativas. Os migrantes se dirigem a destinos em expansão. Por isso, o MQO captura também a atração exercida pela demanda (\textit{demand pull}) e associa os influxos aos choques favoráveis que os atraíram, o que enviesa as estimativas no sentido de efeitos mais benéficos, ou menos danosos, aos residentes. O instrumento isola o componente de oferta (\textit{supply push}): as saídas de cada origem, distribuídas pelas redes de migrantes formadas antes do período. O 2SLS deveria, portanto, produzir estimativas menos favoráveis que as do MQO. É o que ocorre na maior parte dos casos. No influxo agregado, isso vale para três dos quatro desfechos, nos dois grupos de residentes. Nos influxos separados por distância, vale para seis dos oito coeficientes entre todos os residentes e para sete dos oito entre os de baixa escolaridade. No influxo agregado, o 2SLS reduz o efeito sobre a ocupação de 0,13 para 0,09 e o efeito sobre a formalidade de 0,10 para 0,08, e o efeito sobre as transferências passa de $-$0,18 para $-$0,15. Nos influxos próximos, o efeito sobre a ocupação cai de 0,15 para 0,10 e o efeito sobre a formalidade, de 0,15 para 0,08, e o efeito sobre as transferências passa de $-$0,21 para $-$0,17. Nos distantes, o efeito sobre o rendimento cai de 0,20 para 0,06 e o efeito sobre as transferências passa de $-$0,04 para 0,23. A exceção comum é o rendimento, que fica praticamente igual nas duas estimativas, tanto no influxo agregado (0,37 e 0,41) quanto no próximo (0,41 e 0,43). A outra exceção é a formalidade nos influxos distantes.
+
+A diferença tem, assim, a direção esperada, mas é pequena diante da imprecisão do 2SLS. O teste de Durbin--Wu--Hausman não rejeita a exogeneidade dos influxos em nenhum desfecho nem especificação (valores-$p$ de 0,26 a 0,94). A correção não muda os sinais; o que ela faz é retirar a significância das associações. A melhora das condições dos residentes que o MQO associa aos influxos, agregados ou próximos, é, em boa parte, compatível com a atração dos migrantes por mercados já aquecidos. No caso catarinense, essa leitura conversa com a interpretação do fluxo como resposta ao pleno emprego: comparações ingênuas entre regiões tenderiam a atribuir aos migrantes um dinamismo que os precedeu. Vale uma ressalva sobre o próprio instrumento. Os corredores migratórios brasileiros são muito estáveis: no instrumento de Card usado no projeto, a correlação entre a versão atual e a defasada é de 0,91. Nessas condições, o 2SLS pode misturar o efeito dos influxos recentes com o ajuste, ainda em curso, aos influxos anteriores \cite{JaegerRuistStuhler2018}, o que o enviesaria no mesmo sentido do MQO.
+
+\textbf{Externalidade.} Pelo 2SLS, \textbf{não há evidência de externalidade negativa}. Nenhum coeficiente é significativo com os erros de \citeonline{Adao2019} (valores-$p$ de 0,33 a 0,98), nem o do influxo agregado nem os dos influxos distantes e próximos, e o efeito dos influxos distantes não se distingue do dos próximos em nenhum desfecho. O padrão se repete entre os residentes de baixa escolaridade, os mais expostos à competição nos postos menos qualificados, nos quais os migrantes distantes se concentram. Com erros agrupados, o influxo agregado e o próximo aparecem associados a maior rendimento dos residentes (0,41 e 0,43), na direção da complementaridade \cite{PeriSparber2009}, mas o resultado não resiste à inferência adequada ao desenho. Uma versão contínua, em que o efeito de cada migrante varia com a distância do seu par, leva à mesma conclusão.
+
+O resultado deve ser lido como \textbf{ausência de evidência de dano}, e não como prova de efeito nulo. As estimativas são imprecisas: com os erros agrupados, um influxo distante de um desvio-padrão (3 pontos percentuais da população) é compatível, a 95\% de confiança, com variações do rendimento dos residentes entre $-2{,}9\%$ e $+3{,}2\%$. Para um desvio-padrão do influxo agregado (6 pontos), o intervalo com erros agrupados vai de $+0{,}4\%$ a $+4{,}6\%$, mas o intervalo com os erros AKM inclui o zero. Além disso, o Bloco A trata do mercado de trabalho e das transferências, e não da demanda por serviços públicos, outra dimensão do debate catarinense que este estudo não mede.
+
+% ------------------------- 7. Leitura conjunta -------------------------
+\section{Leitura conjunta e direção de política}\label{sec:leitura}
+
+Os dois blocos respondem a perguntas diferentes, e a combinação de suas respostas define o diagnóstico. O Bloco B indica que \textbf{a distância entre estruturas produtivas impõe um custo de inserção aos migrantes}. Em média, os migrantes ganham mais que residentes comparáveis, mas essa vantagem se concentra nos que vêm de estruturas próximas. Com os mesmos atributos, os vindos de estruturas distantes ganham menos e ocupam postos piores, e essa diferença persiste com o tempo, aparece entre migrantes da mesma origem e é acompanhada de mais retorno. O Bloco A indica que \textbf{esse custo não se transmite aos residentes}: nem o influxo agregado nem o de origens distantes afetam a ocupação, a formalidade, o rendimento ou o acesso a transferências de quem já estava no destino. O custo do descasamento recai, portanto, sobre os próprios migrantes. Isso é coerente com a ideia de que parte do conhecimento produtivo é específica às atividades em que foi adquirida \cite{NeffkeHenning2013}: o que não se transporta é perdido pelo migrante, sem pressionar os salários locais. A escala dos influxos, de cerca de 4\% da população em dez anos para os de origens distantes, também é pequena para mover os preços de um mercado local.
+
+Para Santa Catarina, o diagnóstico tem duas implicações. A primeira é que os resultados não dão suporte a políticas de contenção ou de condicionamento da entrada de migrantes com base nos efeitos sobre o trabalho dos residentes. A segunda é que o problema relevante é o aproveitamento das capacidades dos que chegam, e ele pesa mais no estado do que na média do país, pois 42\% dos migrantes recentes que chegaram às microrregiões catarinenses vieram de estruturas distantes. Em Blumenau e Tijucas, essa proporção passa de 90\%. Como a penalidade não se dissipa com o tempo, o mercado não a corrige sozinho. A direção de política sugerida é amortecer o custo de inserção concentrado nesses migrantes:
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{Intermediação nos primeiros anos.} A penalidade está na qualidade do posto, e não na obtenção de trabalho. O ganho, portanto, vem de um melhor pareamento entre o que o migrante sabe fazer e as vagas do destino. Serviços públicos de intermediação, como o SINE, podem incorporar um atendimento específico a recém-chegados, com o mapeamento de competências trazidas da origem.
+  \item \textbf{Reconhecimento de competências e qualificação ponte.} Certificar saberes adquiridos no trabalho, muitas vezes informal, torna visível ao empregador o que o diploma não registra. Cursos curtos voltados às atividades predominantes do destino, como a agroindústria no Oeste e o têxtil no Vale do Itajaí, podem aproximar as capacidades trazidas das demandadas.
+  \item \textbf{Focalização pelo corredor.} O indicador de distância é uma ferramenta de focalização: identifica, para cada destino, os corredores de origem com fluxos grandes e estruturas produtivas distantes, onde o custo de inserção esperado é maior. Isso permite concentrar os esforços onde o descasamento é mais provável, em vez de tratar todos os migrantes da mesma forma.
+\end{enumerate}
+
+Os resultados são preliminares e têm limites. Há apenas duas datas censitárias, sem período anterior para testar tendências prévias. A seleção nos atributos não observáveis não é medida. O efeito sobre os residentes é estimado com imprecisão. Por fim, a janela de 2012--2022 inclui a recessão de 2014--2016 e a pandemia. O artigo tratará desses pontos com uma grade de testes de robustez.
+
+% ------------------------- Referências -------------------------
+\clearpage
+\bibliography{resultados_executivo}
+
+\end{document}
