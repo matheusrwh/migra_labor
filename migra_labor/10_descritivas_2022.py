@@ -12,7 +12,7 @@
 # São diferenças brutas, sem controles: refletem também a composição de
 # cada grupo (escolaridade, idade etc.).
 #
-# Entrada: harm2022, tf_dom2022, dist_od e data/raw/inpc.xlsx
+# Entrada: harm2022, tf_dom2022 e dist_od
 # Saída:   reports/descritivas/descritivas_2022.csv e .xlsx
 # ==============================================================
 
@@ -20,16 +20,16 @@ import numpy as np
 import pandas as pd
 import polars as pl
 
-from config import pasta_interim, pasta_raw, pasta_reports
+from config import pasta_interim, pasta_reports
 import ferramentas as fe
 
 pasta_saida = pasta_reports / "descritivas"
 pasta_saida.mkdir(parents=True, exist_ok=True)
 
-# ------------------------- Linha de pobreza: meio salário mínimo de 2010 a preços de jul/2022
-inpc = pd.read_excel(pasta_raw / "inpc.xlsx", header=None).dropna()
-indice = dict(zip(inpc[0].astype(str).str.strip().str.lower(), inpc[1].astype(float)))
-linha_pobreza = 255.0 * indice["julho 2022"] / indice["julho 2010"]
+# ------------------------- Linha de pobreza: meio salário mínimo per capita (julho de 2022)
+# a mesma régua da proxy de transferências focalizadas (script 05)
+salario_minimo_2022 = 1212.0
+linha_pobreza = salario_minimo_2022 / 2
 
 # ------------------------- Pessoas de 2022 (só as colunas necessárias)
 colunas = ["d", "o", "id_dom", "peso", "status", "idade", "idade_trab", "anos_mun", "mulher",
@@ -117,7 +117,7 @@ variaveis = [
     ("Setor dos ocupados", "Serviços domésticos (%)", div == "97", com_ativ),
     ("Renda e transferências", "Renda domiciliar per capita, média (R$ de jul/2022)",
      pl.col("ypc_dom"), pl.col("ypc_dom").is_not_null()),
-    ("Renda e transferências", f"Pobreza: renda per capita < R$ {linha_pobreza:.0f} (%)",
+    ("Renda e transferências", f"Pobreza: renda per capita < 1/2 SM, R$ {linha_pobreza:.0f} (%)",
      pl.col("ypc_dom") < linha_pobreza, pl.col("ypc_dom").is_not_null()),
     ("Renda e transferências", "Domicílio com transferência focalizada (TF) (%)",
      pl.col("tf_dom"), pl.col("tf_dom").is_not_null()),
