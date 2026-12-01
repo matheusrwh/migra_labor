@@ -1,11 +1,11 @@
-geopandas
-matplotlib
-numpy
-openpyxl
-pandas
-polars
-pyarrow
-ruff
-scipy
-xlrd
--e .
+# Versões usadas para gerar os resultados (Python 3.14.9)
+geopandas==1.2.0
+matplotlib==3.11.2
+numpy==2.5.4
+openpyxl==3.1.5
+pandas==3.0.6
+polars==2.0.0
+pyarrow==24.0.0
+pyogrio==0.13.0
+scipy==1.18.1
+xlrd==2.0.2

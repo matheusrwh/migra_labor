@@ -1,32 +1,18 @@
-[build-system]
-requires = ["flit_core >=3.2,<4"]
-build-backend = "flit_core.buildapi"
-
 [project]
 name = "migra_labor"
-version = "0.0.1"
-description = "Execu\u00e7\u00e3o do artigo apresentado \u00e0 disciplina de Economia do Trabalho, PPGEco 26.2"
-authors = [
-  { name = "Matheus Rosa" },
-]
-
+version = "1.0.0"
+description = "Migração interna e diferença entre estruturas produtivas no Brasil (Censos 2010 e 2022)"
+authors = [{ name = "Matheus Souza da Rosa" }]
 readme = "README.md"
-classifiers = [
-    "Programming Language :: Python :: 3",
-    
-]
-requires-python = "~=3.10.0"
+requires-python = ">=3.12"
 
-
+# estilo do código (opcional): ruff check / ruff format
 [tool.ruff]
 line-length = 99
-src = ["migra_labor"]
-include = ["pyproject.toml", "migra_labor/**/*.py"]
+include = ["migra_labor/**/*.py"]
 
 [tool.ruff.lint]
-extend-select = ["I"]  # Add import sorting
+extend-select = ["I"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["migra_labor"]
 force-sort-within-sections = true
-

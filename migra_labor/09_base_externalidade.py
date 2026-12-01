@@ -26,8 +26,7 @@ div_svmod = [f"{i:02d}" for i in (*range(58, 67), *range(68, 76))]
 # ------------------------- Tratamentos, instrumentos, choque e mesorregião
 inst = pl.read_parquet(pasta_interim / "instrumentos_d.parquet")
 choques = pl.read_parquet(pasta_interim / "choques.parquet").select("d", B_d="B")
-xw = pl.read_parquet(pasta_interim / "xw_mun.parquet").select(d="unidade", meso="meso_unidade")
-xw = xw.unique()
+xw = pl.read_parquet(pasta_interim / "xw_mun.parquet").select(d="micro", meso="meso").unique()
 assert xw["d"].is_unique().all(), "microrregião em mais de uma mesorregião"
 
 # ------------------------- Controles de 2010
@@ -56,10 +55,10 @@ controles = adultos10.group_by("d").agg(
 del adultos10
 
 # ------------------------- Desfechos: variação 2010-2022 (dy_)
-# nome de cada desfecho: {desfecho}_{grupo}, com sufixo _aj na versão ajustada
+# nome de cada desfecho, com sufixo _aj na versão ajustada por composição
 longo = pl.read_parquet(pasta_interim / "desfechos_long.parquet")
 longo = longo.with_columns(
-    nome=pl.col("desfecho") + "_" + pl.col("grupo")
+    nome=pl.col("desfecho")
     + pl.when(pl.col("versao") == "ajustada").then(pl.lit("_aj")).otherwise(pl.lit(""))
 )  # fmt: skip
 por_ano = longo.pivot(on="ano", index=["d", "nome"], values="valor")

@@ -10,7 +10,7 @@
 #      regressao_ef, regressao_ef_multiplos
 #   3. Regressões entre microrregiões (modelo auxiliar, externalidade):
 #      preparar, mqo, mq2e, primeiros_estagios, residualizar_exposicao,
-#      erros_akm, pesos_rotemberg
+#      erros_akm
 #   4. Matrizes origem-destino e distâncias:
 #      matriz_od, participacoes_linha, matrizes_exposicao,
 #      distancia_cosseno, quantil_ponderado
@@ -308,35 +308,6 @@ def erros_akm(A_res: list[np.ndarray], O: np.ndarray, D: DadosIV, r: Resultado) 
     meio = (R * O[:, None] ** 2).T @ R
     Hi = np.linalg.inv(H)
     return Hi @ meio @ Hi.T
-
-
-def pesos_rotemberg(df: pd.DataFrame, y: str, x: str, controles: list[str], A: np.ndarray,
-                    O: np.ndarray, outros_z: list[str] | None = None) -> pd.DataFrame:  # fmt: skip
-    """Pesos de Rotemberg por origem (Goldsmith-Pinkham, Sorkin e Swift, 2020).
-
-    Modelo exatamente identificado de x com o instrumento sem leave-one-out Z0 = A O,
-    com EF de UF, os controles e os instrumentos de outros_z como controles.
-    A: exposição destino x origem; O: choque de cada origem. O 2SLS se decompõe em
-    beta = soma_o alpha_o beta_o, com alpha_o = O_o z_o'x / soma(O z'x) e
-    beta_o = z_o'y / z_o'x, onde z_o é a coluna de A sem EF e sem controles.
-    Devolve uma linha por origem (alpha, beta_o) e, em todas, o beta implícito.
-    """
-    outros_z = outros_z or []
-    D = preparar(df, y, [x], controles + outros_z)
-    assert len(D.y) == len(df), "a base tem ausentes: a exposição não casaria com as linhas"
-    A_res = residualizar_exposicao(df, A, controles)
-    if outros_z:
-        # os outros instrumentos, já sem EF e sem os controles, também saem da exposição
-        C = tirar_media_por_grupo(df, controles, "uf", "P2010").to_numpy(float)
-        Z_outros = tirar_media_por_grupo(df, outros_z, "uf", "P2010").to_numpy(float)
-        A_res = residualizar(A_res, residualizar(Z_outros, C, D.w), D.w)
-    zx = A_res.T @ (D.w * D.X[:, 0])
-    zy = A_res.T @ (D.w * D.y)
-    numerador = O * zx
-    with np.errstate(divide="ignore", invalid="ignore"):
-        beta_o = zy / zx
-    return pd.DataFrame({"origem": df["d"].to_numpy(), "alpha": numerador / numerador.sum(),
-                         "beta_o": beta_o, "beta": (O * zy).sum() / numerador.sum()})  # fmt: skip
 
 
 # ==============================================================

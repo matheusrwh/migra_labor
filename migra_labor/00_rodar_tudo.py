@@ -29,8 +29,7 @@ etapas = [
     "10_descritivas_2022.py",  # quatro grupos de 2022
     "11_insercao.py",  # modelo básico: custo de inserção
     "12_externalidade.py",  # modelo auxiliar: MQO, 2SLS e AKM
-    "13_externalidade_rotemberg.py",  # modelo auxiliar: pesos de Rotemberg
-    "14_mapa_distancia_2022.py",  # figura do relatório executivo
+    "13_mapa_distancia_2022.py",  # mapa do slide "Pares diferentes e similares"
 ]
 
 inicio_total = time.time()

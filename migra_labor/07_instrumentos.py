@@ -6,7 +6,7 @@
 # O_o = saídas de o em 2012-22 (choque comum de cada origem):
 #   m     influxo 2012-22 / P_d                         (tratamento)
 #   Z     Card: soma_o s_od O_{o,-d} / P_d               (leave-one-out)
-#   Z0    idem com O_o, sem leave-one-out                (erros AKM e Rotemberg)
+#   Z0    idem com O_o, sem leave-one-out                (erros AKM)
 #   W     exposição: soma_o s_od P_o / P_d
 # e as mesmas variáveis só com os pares distantes (_dist) e próximos
 # (_prox), pela classificação do script 04. Dbar_d é a distância média

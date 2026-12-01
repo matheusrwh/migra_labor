@@ -1,42 +1,14 @@
-﻿variavel,bloco,residentes,migrantes,migrantes_distantes,migrantes_proximos,distantes_menos_proximos
-Pessoas na amostra (n),Tamanho,12081843.0,1595021.0,551241.0,1043780.0,-492539.0
-População representada,Tamanho,116171724.4986,14792938.5496,4936506.5396,9856432.01,-4919925.4704
-Idade (anos),Demografia,39.8585,35.69,35.2122,35.9293,-0.7171
-Mulheres (%),Demografia,51.5679,51.4529,51.9112,51.2234,0.6879
-Brancos (%),Demografia,42.2836,42.8157,38.372,45.0413,-6.6693
-Pretos (%),Demografia,11.3521,10.696,10.8859,10.6008,0.285
-Pardos (%),Demografia,45.4551,45.5851,49.9538,43.397,6.5568
-Amarelos ou indígenas (%),Demografia,0.9092,0.9033,0.7883,0.9608,-0.1725
-Sem instrução ou fundamental incompleto (%),Demografia,27.3825,20.3341,22.9428,19.0275,3.9153
-Fundamental completo (%),Demografia,16.3096,16.3459,18.275,15.3797,2.8954
-Médio completo (%),Demografia,39.364,39.941,41.2813,39.2698,2.0115
-Superior completo (%),Demografia,16.944,23.379,17.5008,26.323,-8.8222
-Mora em área urbana (%),Demografia,87.7484,89.9022,88.448,90.6305,-2.1825
-Responsável pelo domicílio (%),Demografia,43.9779,46.6909,45.8108,47.1317,-1.3209
-Na força de trabalho (%),Trabalho,66.7726,71.6923,70.1143,72.4825,-2.3682
-"Ocupados, sobre a população (%)",Trabalho,63.1698,67.4745,65.5002,68.4632,-2.963
-"Desocupação, sobre a força de trabalho (%)",Trabalho,5.3955,5.8832,6.5808,5.5452,1.0355
-"Formalidade, entre ocupados (%)",Trabalho,68.5515,68.1108,64.6601,69.7643,-5.1042
-"Conta própria sem contribuição, entre ocupados (%)",Trabalho,16.8812,15.0995,16.4495,14.4526,1.9969
-"Trabalho doméstico, entre ocupados (%)",Trabalho,3.8702,3.2269,3.983,2.8645,1.1185
-"Ocupação elementar, entre ocupados (%)",Trabalho,17.7925,17.5401,20.4815,16.1241,4.3575
-"Ocupação qualificada (grupos 1-3), entre ocupados (%)",Trabalho,24.8927,30.11,23.503,33.2904,-9.7874
-"Sobre-educação, entre ocupados (%)",Trabalho,18.6686,20.3756,19.9422,20.5832,-0.641
-"Rendimento do trabalho, média (R$ de jul/2022)",Trabalho,2766.0481,3339.1557,2608.4586,3688.5871,-1080.1286
-"Rendimento do trabalho, mediana (R$ de jul/2022)",Trabalho,1700.0,1850.0,1557.0,2000.0,-443.0
-Agropecuária (%),Setor dos ocupados,7.893,6.6898,6.1872,6.933,-0.7458
-Indústria de transformação (%),Setor dos ocupados,10.8171,11.2569,12.0642,10.8662,1.198
-Construção (%),Setor dos ocupados,8.318,9.0169,10.6011,8.2502,2.3509
-Comércio (%),Setor dos ocupados,18.312,17.9369,18.9926,17.4259,1.5667
-Serviços modernos (%),Setor dos ocupados,7.7674,10.0919,7.4788,11.3565,-3.8777
-Serviços domésticos (%),Setor dos ocupados,4.586,3.8542,4.6621,3.4632,1.1989
-"Renda domiciliar per capita, média (R$ de jul/2022)",Renda e transferências,1692.8785,2144.9971,1688.0473,2375.0437,-686.9964
-"Pobreza: renda per capita < 1/2 SM, R$ 606 (%)",Renda e transferências,27.3576,23.7194,28.146,21.4909,6.655
-Domicílio com transferência focalizada (TF) (%),Renda e transferências,20.5197,18.256,22.5662,16.0858,6.4804
-Anos no município de destino,Origem e destino,,3.9555,4.0501,3.9081,0.1421
-"Distância entre estruturas produtivas, D_od",Origem e destino,,0.1772,0.3696,0.0809,0.2887
-Origem no Norte (%),Origem e destino,,10.0248,10.2537,9.9102,0.3436
-Origem no Nordeste (%),Origem e destino,,27.0982,35.7539,22.763,12.9909
-Origem no Sudeste (%),Origem e destino,,37.9424,31.1198,41.3595,-10.2397
-Origem no Sul (%),Origem e destino,,15.3604,16.3471,14.8662,1.4809
-Origem no Centro-Oeste (%),Origem e destino,,9.5742,6.5255,11.1011,-4.5756
+﻿variavel,residentes,migrantes,migrantes_distantes,migrantes_proximos
+População representada (milhões),116.1717,14.7929,4.9365,9.8564
+Idade média (anos),39.8585,35.69,35.2122,35.9293
+Superior completo (%),16.944,23.379,17.5008,26.323
+"Ocupados, sobre a população (%)",63.1698,67.4745,65.5002,68.4632
+"Desocupação, sobre a força de trabalho (%)",5.3955,5.8832,6.5808,5.5452
+"Formalidade, entre ocupados (%)",68.5515,68.1108,64.6601,69.7643
+"Ocupação elementar, grupo 9 da COD (%)",17.7925,17.5401,20.4815,16.1241
+"Ocupação qualificada, grupos 1 a 3 da COD (%)",24.8927,30.11,23.503,33.2904
+"Rendimento do trabalho, mediana (R$ de jul/2022)",1700.0,1850.0,1557.0,2000.0
+"Pobreza: renda domiciliar per capita < 1/2 SM, R$ 606 (%)",27.3576,23.7194,28.146,21.4909
+"Domicílio com transferência focalizada, TF (%)",20.5197,18.256,22.5662,16.0858
+"Rendimento do trabalho, média (R$ de jul/2022)",2766.0481,3339.1557,2608.4586,3688.5871
+"Origem no Nordeste, migrantes (%)",,27.0982,35.7539,22.763

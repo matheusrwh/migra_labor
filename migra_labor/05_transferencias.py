@@ -10,12 +10,16 @@
 # ano. Um domicílio tem TF se algum morador atende à regra.
 #
 # Entrada: harm2010.parquet e harm2022.parquet
-# Saída:   tf_dom{ano}.parquet, tf_validacao.csv e tf_regional.parquet
+# Saída:   tf_dom{ano}.parquet (interim) e
+#          reports/transferencias/validacao.csv (calibração de 2010)
 # ==============================================================
 
 import polars as pl
 
-from config import pasta_interim
+from config import pasta_interim, pasta_reports
+
+pasta_saida = pasta_reports / "transferencias"
+pasta_saida.mkdir(parents=True, exist_ok=True)
 
 # ------------------------- Parâmetros (valores nominais)
 tetos = {"beneficio_max": {2010: 200.0}, "1sm": {2010: 510.0, 2022: 1212.0}}
@@ -78,7 +82,7 @@ for nome_teto, teto in tetos.items():
                       "corr_regional": regional.select(pl.corr("share_bf", "share_tf")).item()})  # fmt: skip # noqa: E501
 
 grade = pl.DataFrame(grade).sort("youden", descending=True)
-grade.write_csv(pasta_interim / "tf_validacao.csv")
+grade.write_csv(pasta_saida / "validacao.csv")
 print(f"Calibração em 2010 (domicílios):\n{grade}")
 
 # ------------------------- Regra escolhida: a de maior índice de Youden
@@ -94,19 +98,14 @@ linha10 = linhas[melhor["linha"]][2010]
 tf10 = pl.col("of_pessoas").list.eval(pl.element() < teto10).list.any()
 tf10 = tf10 & (pl.col("ypc_liq") <= linha10)
 dom10 = dom10.with_columns(tf_dom=tf10)
-dom10.select("id_dom", "tf_dom", "bf_dom").write_parquet(pasta_interim / "tf_dom2010.parquet")
-regional10 = dom10.group_by("d").agg(share_bf=w.filter(pl.col("bf_dom")).sum() / w.sum(),
-                                     share_tf=w.filter(pl.col("tf_dom")).sum() / w.sum(),
-                                     P=w.sum())  # fmt: skip
-regional10.write_parquet(pasta_interim / "tf_regional.parquet")
+dom10.select("id_dom", "tf_dom").write_parquet(pasta_interim / "tf_dom2010.parquet")
 
 # ------------------------- Aplica a regra em 2022 (teto de 1 SM e a linha escolhida)
 linha22 = linhas[melhor["linha"]][2022]
 tf22 = pl.col("of_pessoas").list.eval(pl.element() < teto_2022).list.any()
 tf22 = tf22 & (pl.col("ypc_liq") <= linha22)
 dom22 = domicilios[2022].with_columns(tf_dom=tf22)
-dom22 = dom22.with_columns(bf_dom=pl.lit(None, pl.Boolean))
-dom22.select("id_dom", "tf_dom", "bf_dom").write_parquet(pasta_interim / "tf_dom2022.parquet")
+dom22.select("id_dom", "tf_dom").write_parquet(pasta_interim / "tf_dom2022.parquet")
 
 share10 = dom10.select((w * pl.col("tf_dom")).sum() / w.sum()).item()
 share22 = dom22.select((w * pl.col("tf_dom")).sum() / w.sum()).item()

@@ -15,7 +15,6 @@
 #          reports/distancia/resumo.csv
 # ==============================================================
 
-import numpy as np
 import polars as pl
 
 from config import pasta_interim, pasta_reports
@@ -55,18 +54,13 @@ dist = dist.with_columns(distante=pl.col("D") >= corte)
 dist.write_parquet(pasta_interim / "dist_od.parquet")
 print(f"Distância salva: {dist.height} pares; corte de 'distante' = {corte:.4f}")
 
-# ------------------------- Resumo (vai para o relatório)
-# distribuição de D entre os migrantes e participação dos distantes, no país e em SC
+# ------------------------- Resumo (slide "Pares diferentes e similares")
+# participação dos migrantes de 2012-22 vindos de pares distantes, no país e nos
+# destinos catarinenses
 distante = D >= corte
 em_sc = migrantes["d"].str.starts_with("42").to_numpy()
 resumo = {
     "corte_distante": corte,
-    "p10": fe.quantil_ponderado(D, M, 0.10),
-    "p33": fe.quantil_ponderado(D, M, 1 / 3),
-    "p50": fe.quantil_ponderado(D, M, 0.50),
-    "p90": fe.quantil_ponderado(D, M, 0.90),
-    "media": float(np.average(D, weights=M)),
-    "dp": float(np.sqrt(np.cov(D, aweights=M))),
     "pct_distantes_brasil": float(M[distante].sum() / M.sum()),
     "pct_distantes_destino_sc": float(M[distante & em_sc].sum() / M[em_sc].sum()),
 }
