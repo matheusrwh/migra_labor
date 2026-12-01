@@ -8,19 +8,24 @@
 # O corte de "distante" é recalculado com as distâncias de 2022: terço
 # superior entre os migrantes de 2012-22 (com as de 2010, o corte é 0,215).
 #
-# Duas versões, na paleta "vinho" (a da apresentação da proposta):
+# Paleta divergente: azul para as microrregiões próximas (quanto mais escuro,
+# mais próxima) e vermelho para as distantes (quanto mais escuro, mais
+# distante); a legenda é uma barra com setas para os dois sentidos.
+#
+# Três versões:
 #   completa      título, legenda, exemplos e fonte
-#   minimalista   só o mapa e a legenda
+#   minimalista   só o mapa e a legenda (relatório executivo)
+#   slides        a minimalista com letras maiores
 #
 # Entrada: harm2022.parquet, fluxos_od.parquet e a malha de microrregiões
 #          (config.arquivo_microrregioes)
 # Saída:   dist_od_2022.parquet (interim);
-#          reports/figures/mapa_distancia_{referencia}_2022.png e .pdf
-#          reports/figures/mapa_distancia_{referencia}_2022_min.png e .pdf
+#          reports/figures/mapa_distancia_{referencia}_2022{,_min,_slides}.png e .pdf
 # ==============================================================
 
 import geopandas as gpd
 import matplotlib.pyplot as plt
+from matplotlib.cm import ScalarMappable
 from matplotlib.colors import BoundaryNorm, ListedColormap
 from matplotlib.patches import Circle, Patch
 import numpy as np
@@ -37,15 +42,18 @@ quantil_distante = 2 / 3  # terço superior da distância entre os migrantes de 
 pasta_saida = pasta_reports / "figures"
 pasta_saida.mkdir(parents=True, exist_ok=True)
 
-# ------------------------- Cores: rampa sequencial na paleta "vinho" da apresentação
-# do rosa quase branco (fundo do rodapé, F2E6E8) ao vinho escuro; a 6ª faixa é a
-# cor principal dos slides (7A2E3A). A referência vai em azul-petróleo, fora da rampa.
+# ------------------------- Cores: paleta divergente com o corte no centro
+# as duas rampas têm a mesma claridade junto ao corte (OKLab L = 0,82) e escurecem
+# para as pontas: azul até 0,43 (mais próximas) e vinho, da paleta da apresentação,
+# até 0,30 (mais distantes). A referência vai em dourado, fora das duas rampas.
 superficie = "#ffffff"
 tinta = "#0b0b0b"
 tinta_secundaria = "#52514e"
 contorno_uf = "#8a8784"
-cores = ["#f3e7e9", "#e6c7cc", "#d6a2ab", "#c27a87", "#a85566", "#7a2e3a", "#4d1822"]
-destaque = "#14505c"
+azul = ["#1d4f91", "#4a84c9", "#a6c6ec"]  # até 0,05 | 0,05 a 0,10 | 0,10 ao corte
+vinho = ["#e3b8bf", "#c27a87", "#8f3b4b", "#4d1822"]  # corte a 0,20 | ... | acima de 0,40
+cores = azul + vinho
+destaque = "#e8a317"
 
 # ------------------------- Distância de capacidades com o emprego de 2022 (como no script 04)
 colunas = ["d", "peso", "idade_trab", "ocupado", "ativ"]
@@ -105,10 +113,10 @@ mais_proximas = ", ".join(f"{n} ({uf_sigla[uf]})" for n, uf in zip(ordenadas["no
 mais_distantes = ", ".join(f"{n} ({uf_sigla[uf]})" for n, uf in zip(ordenadas["nomemicro"].tail(3),
                                                                    ordenadas["UF"].tail(3)))  # fmt: skip
 
-# ------------------------- Mapa (comum às duas versões)
+# ------------------------- Mapa (comum às três versões)
 mapa_cores = ListedColormap(cores)
 normalizacao = BoundaryNorm(limites, mapa_cores.N)
-
+rotulos_barra = ["0,05", "0,10", rotulo_corte, "0,20", "0,30", "0,40"]
 
 # a microrregião de referência é pequena na escala do país: um anel em volta a localiza
 centro = ref.geometry.centroid.iloc[0]
@@ -122,29 +130,62 @@ def desenhar_mapa(ax):
                 edgecolor=superficie, linewidth=0.15)  # fmt: skip
     ufs.boundary.plot(ax=ax, color=contorno_uf, linewidth=0.45)
     ref.plot(ax=ax, color=destaque, edgecolor=tinta, linewidth=0.6)
-    ax.add_patch(Circle((centro.x, centro.y), raio_anel, facecolor="none", edgecolor=destaque,
-                        linewidth=1.6))  # fmt: skip
+    ax.add_patch(Circle((centro.x, centro.y), raio_anel, facecolor="none", edgecolor=tinta,
+                        linewidth=1.4))  # fmt: skip
     ax.set_axis_off()
     ax.set_aspect("equal")
 
 
-def itens_legenda():
-    itens = [Patch(facecolor=c, edgecolor="none", label=r) for c, r in zip(cores, rotulos)]
-    itens.append(Patch(facecolor=destaque, edgecolor=tinta, linewidth=0.6,
-                       label=f"{nome_referencia} (referência)"))  # fmt: skip
-    return itens
+def legenda_referencia(ax, rotulo, tamanho):
+    """Item único da legenda dentro do mapa: a microrregião de referência."""
+    item = Patch(facecolor=destaque, edgecolor=tinta, linewidth=0.6, label=rotulo)
+    ax.legend(handles=[item], loc="lower left", frameon=False, fontsize=tamanho,
+              labelcolor=tinta, handlelength=1.4, handleheight=1.1)  # fmt: skip
 
 
-def legenda(ax, tamanho, tamanho_titulo):
-    leg = ax.legend(handles=itens_legenda(), title="Distância de capacidades", loc="lower left",
-                    frameon=False, fontsize=tamanho, title_fontsize=tamanho_titulo,
-                    labelcolor=tinta, handlelength=1.6, handleheight=1.1)  # fmt: skip
-    leg.get_title().set_color(tinta)
-    leg._legend_box.align = "left"
+def legenda_barra(fig, retangulo, tamanho):
+    """Barra divergente sob o mapa, com as faixas na ordem da distância.
+
+    Acima da barra, uma seta azul aponta para as faixas mais próximas e uma vermelha
+    para as mais distantes; o corte entre próximas e distantes vem marcado e em negrito.
+    """
+    cax = fig.add_axes(retangulo)
+    barra = fig.colorbar(ScalarMappable(norm=normalizacao, cmap=mapa_cores), cax=cax,
+                         orientation="horizontal", ticks=limites[1:-1])  # fmt: skip
+    barra.outline.set_visible(False)
+    cax.tick_params(which="both", length=0, pad=0.35 * tamanho)
+    cax.set_xticklabels(rotulos_barra, fontsize=tamanho, color=tinta)
+    cax.get_xticklabels()[rotulos_barra.index(rotulo_corte)].set_fontweight("bold")
+    cax.axvline(corte, color=tinta, linewidth=1.3)
+
+    # setas e rótulos (coordenadas do eixo: as 7 faixas têm a mesma largura na barra)
+    fracao_proximas = len(azul) / len(cores)
+    y_seta, y_texto = 1.55, 2.0
+    seta = {"arrowstyle": "-|>", "linewidth": 1.5, "mutation_scale": 1.1 * tamanho,
+            "shrinkA": 0, "shrinkB": 0}  # fmt: skip
+    cax.annotate("", xy=(0.0, y_seta), xytext=(fracao_proximas - 0.012, y_seta),
+                 xycoords="axes fraction", arrowprops={**seta, "color": azul[0]})  # fmt: skip
+    cax.annotate("", xy=(1.0, y_seta), xytext=(fracao_proximas + 0.012, y_seta),
+                 xycoords="axes fraction", arrowprops={**seta, "color": vinho[-1]})  # fmt: skip
+    cax.text(fracao_proximas / 2, y_texto, "mais próximas", transform=cax.transAxes,
+             ha="center", va="bottom", fontsize=tamanho, color=tinta)  # fmt: skip
+    cax.text((1 + fracao_proximas) / 2, y_texto, "mais distantes", transform=cax.transAxes,
+             ha="center", va="bottom", fontsize=tamanho, color=tinta)  # fmt: skip
+    cax.set_xlabel(f"Distância a {nome_referencia}", fontsize=tamanho, color=tinta,
+                   labelpad=0.5 * tamanho)  # fmt: skip
+
+
+def salvar(fig, saida, dpi):
+    fig.savefig(saida.with_suffix(".png"), dpi=dpi, facecolor=superficie, bbox_inches="tight",
+                pad_inches=0.05)  # fmt: skip
+    fig.savefig(saida.with_suffix(".pdf"), facecolor=superficie, bbox_inches="tight",
+                pad_inches=0.05)  # fmt: skip
+    plt.close(fig)
 
 
 # ------------------------- Versão completa
-fig, ax = plt.subplots(figsize=(8, 8.6), facecolor=superficie)
+fig = plt.figure(figsize=(8, 9.7), facecolor=superficie)
+ax = fig.add_axes([0.02, 0.215, 0.96, 0.70])
 desenhar_mapa(ax)
 # a chamada parte da borda do anel, na direção do rótulo
 deslocamento = np.array([7.0e5, -2.5e5])
@@ -153,38 +194,40 @@ ax.annotate(f"{nome_referencia}\n(referência)", xy=tuple(borda),
             xytext=(centro.x + deslocamento[0], centro.y + deslocamento[1]),
             fontsize=10, color=tinta, ha="left", va="center",
             arrowprops={"arrowstyle": "-", "color": tinta, "linewidth": 0.8})  # fmt: skip
-legenda(ax, 9, 9.5)
+legenda_barra(fig, [0.14, 0.15, 0.72, 0.022], 10)
 
 fig.text(0.06, 0.965, f"Distância da estrutura produtiva em relação a {nome_referencia}, 2022",
          fontsize=14, fontweight="bold", color=tinta, ha="left")  # fmt: skip
-fig.text(0.06, 0.94, "1 − cosseno entre as participações setoriais (divisões CNAE) do emprego, "
+fig.text(0.06, 0.942, "1 − cosseno entre as participações setoriais (divisões CNAE) do emprego, "
          "2022; 558 microrregiões", fontsize=10, color=tinta_secundaria, ha="left")  # fmt: skip
-fig.text(0.06, 0.092, f"Mais próximas: {mais_proximas}.", fontsize=8.5, color=tinta, ha="left")
-fig.text(0.06, 0.070, f"Mais distantes: {mais_distantes}.", fontsize=8.5, color=tinta, ha="left")
-fig.text(0.06, 0.018, f"A faixa a partir de {rotulo_corte} é o terço superior da distância "
-         "entre os migrantes de 2012-22, medida com as estruturas de 2022\n"
-         "(com as de 2010, o corte é 0,215). Fonte: Censo Demográfico 2022 (IBGE); malha de "
-         "microrregiões do IBGE. Elaboração própria.", fontsize=7.5, color=tinta_secundaria,
-         ha="left")  # fmt: skip
-
-fig.subplots_adjust(left=0.02, right=0.98, top=0.93, bottom=0.12)
+fig.text(0.06, 0.068, f"Mais próximas: {mais_proximas}.", fontsize=8.5, color=tinta, ha="left")
+fig.text(0.06, 0.048, f"Mais distantes: {mais_distantes}.", fontsize=8.5, color=tinta, ha="left")
+fig.text(0.06, 0.008, f"Em azul, as microrregiões próximas; em vermelho, as distantes, a partir de "
+         f"{rotulo_corte}: o terço superior da distância entre os migrantes\nde 2012-22, medida com "
+         "as estruturas de 2022 (com as de 2010, o corte é 0,215). Fonte: Censo Demográfico 2022 "
+         "(IBGE). Elaboração própria.", fontsize=7.5, color=tinta_secundaria, ha="left")  # fmt: skip
 saida = pasta_saida / f"mapa_distancia_{referencia}_2022"
-fig.savefig(saida.with_suffix(".png"), dpi=200, facecolor=superficie)
-fig.savefig(saida.with_suffix(".pdf"), facecolor=superficie)
-plt.close(fig)
+salvar(fig, saida, 200)
 
-# ------------------------- Versão minimalista: só o mapa e a legenda
-fig, ax = plt.subplots(figsize=(7, 7), facecolor=superficie)
+# ------------------------- Versão minimalista (relatório): só o mapa e a legenda
+fig = plt.figure(figsize=(7, 7.9), facecolor=superficie)
+ax = fig.add_axes([0, 0.17, 1, 0.83])
 desenhar_mapa(ax)
-legenda(ax, 9, 9.5)
-fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
+legenda_referencia(ax, f"{nome_referencia} (referência)", 11)
+legenda_barra(fig, [0.1, 0.08, 0.8, 0.03], 11)
 saida_min = pasta_saida / f"mapa_distancia_{referencia}_2022_min"
-fig.savefig(saida_min.with_suffix(".png"), dpi=250, facecolor=superficie, bbox_inches="tight",
-            pad_inches=0.05)  # fmt: skip
-fig.savefig(saida_min.with_suffix(".pdf"), facecolor=superficie, bbox_inches="tight",
-            pad_inches=0.05)  # fmt: skip
-plt.close(fig)
+salvar(fig, saida_min, 250)
 
-print(f"Mapas salvos em {saida}.png/.pdf e {saida_min}.png/.pdf")
+# ------------------------- Versão para slides: a mesma, com letras maiores
+# no slide a figura é reduzida a menos da metade
+fig = plt.figure(figsize=(7, 8.2), facecolor=superficie)
+ax = fig.add_axes([0, 0.2, 1, 0.8])
+desenhar_mapa(ax)
+legenda_referencia(ax, nome_referencia, 16)
+legenda_barra(fig, [0.06, 0.09, 0.88, 0.04], 16)
+saida_slides = pasta_saida / f"mapa_distancia_{referencia}_2022_slides"
+salvar(fig, saida_slides, 250)
+
+print(f"Mapas salvos em {saida}, {saida_min} e {saida_slides} (.png/.pdf)")
 print(f"Mais próximas: {mais_proximas}")
 print(f"Mais distantes: {mais_distantes}")

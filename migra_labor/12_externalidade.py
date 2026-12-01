@@ -11,9 +11,8 @@
 # a distância média do destino às demais regiões (Dbar), iguais nas duas
 # especificações. Ponderação por P2010; EF de UF; erros agrupados por
 # mesorregião. Para cada desfecho e grupo de residentes: MQO, 2SLS (com
-# leave-one-out), F de Sanderson-Windmeijer, teste de igualdade
-# b_dist = b_prox e, como robustez, erros AKM (Adão, Kolesár e Morales,
-# 2019) com o choque comum O_o, sem leave-one-out.
+# leave-one-out), F de Sanderson-Windmeijer e, como robustez, erros AKM
+# (Adão, Kolesár e Morales, 2019) com o choque comum O_o, sem leave-one-out.
 #
 # Entrada: base_externalidade.parquet, fluxos_od e dist_od
 # Saída:   reports/externalidade/primeiro_estagio.csv e resultados.csv
@@ -88,7 +87,6 @@ for nome_esp, esp in especificacoes.items():
             D = fe.preparar(df, y, endog, controles, z)
             r_mqo, r = fe.mqo(D), fe.mq2e(D)
             p_cluster = r.tabela()["p"]
-            igualdade_p = r.wald(np.array([[1, -1]]))[1] if len(endog) == 2 else np.nan
 
             # 2SLS com o choque comum (sem LOO) e erros AKM
             D0 = fe.preparar(df, y, endog, controles, z0)
@@ -101,7 +99,7 @@ for nome_esp, esp in especificacoes.items():
                                "mqo_p": r_mqo.tabela()["p"][m], "coef": r.b[j], "ep": r.ep[j],
                                "p": p_cluster[m], "coef_sem_LOO": r0.b[j], "ep_AKM": ep_akm[j],
                                "p_AKM": 2 * stats.norm.sf(abs(r0.b[j] / ep_akm[j])),
-                               "igualdade_p": igualdade_p, "n": r.n})  # fmt: skip
+                               "n": r.n})  # fmt: skip
 
 # ------------------------- Salva
 primeiro_estagio = pd.concat(linhas_fs)
